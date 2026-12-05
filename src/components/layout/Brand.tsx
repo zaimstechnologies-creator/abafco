@@ -9,7 +9,7 @@ export function Brand({ href, sub, className = "" }: { href: string; sub?: strin
       <span className="block rounded-sm bg-paper p-1">
         <Image src={images.brand.abafcoLogo} alt="ABAFCO" className="h-12 w-auto" sizes="80px" priority />
       </span>
-      {sub && <span className="label !text-[0.625rem] opacity-70">{sub}</span>}
+      {sub && <span className="label text-[0.625rem]! opacity-70">{sub}</span>}
     </Link>
   );
 }
