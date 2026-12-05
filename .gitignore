@@ -17,6 +17,14 @@
 /.next/
 /out/
 
+# local tooling artifacts
+/.jury/
+/.playwright-mcp/
+/_backup/
+*.bak
+/CLAUDE.md
+/docs/
+
 # production
 /build
 
