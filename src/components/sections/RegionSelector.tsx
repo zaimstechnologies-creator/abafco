@@ -22,6 +22,21 @@ const STYLE = "https://tiles.openfreemap.org/styles/dark";
 const OFFICE: Record<RegionKey, [number, number]> = { ksa: [50.2083, 26.2794], iraq: [47.7804, 30.5085] };
 const ID: Record<RegionKey, number> = { ksa: 1, iraq: 2 };
 
+function fallbackStyleImage(id: string) {
+  if (id === "circle-11") {
+    const size = 11;
+    const data = new Uint8Array(size * size * 4);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if ((x - 5) ** 2 + (y - 5) ** 2 <= 16) data.set([101, 101, 101, 255], (y * size + x) * 4);
+      }
+    }
+    return { width: size, height: size, data };
+  }
+  if (id === "wood-pattern") return { width: 1, height: 1, data: new Uint8Array([32, 32, 32, 255]) };
+  return null;
+}
+
 /** Bounding box of a country outline, as [[west, south], [east, north]] */
 function bounds(key: RegionKey): [[number, number], [number, number]] {
   const f = shapes.features.find((x) => x.properties.key === key)!;
@@ -123,6 +138,14 @@ export function RegionSelector({
       }
       instance = m;
       map.current = m;
+      m.setMissingStyleImageResolver((id) => {
+        if (id === "circle-11" && m.hasImage("circle_11")) {
+          m.addImage(id, m.getImage("circle_11").data);
+          return;
+        }
+        const image = fallbackStyleImage(id);
+        if (image) m.addImage(id, image);
+      });
       m.touchZoomRotate.disableRotation();
       m.addControl(new maplibregl.NavigationControl({ showCompass: false }), ar ? "bottom-left" : "bottom-right");
       m.addControl(new maplibregl.AttributionControl({ compact: true }), ar ? "bottom-left" : "bottom-right");

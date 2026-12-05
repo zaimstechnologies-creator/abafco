@@ -62,25 +62,27 @@ export function ServiceIndex({
 
       {withImages.length > 0 && (
         <div className="hidden lg:col-span-5 lg:block">
-          <div className="sticky top-28 aspect-[4/5] overflow-hidden bg-night-2">
-            {items.map(
-              (s, i) =>
-                s.image && (
-                  <Image
-                    key={s.id}
-                    src={s.image.src}
-                    alt={i === active ? s.image.alt : ""}
-                    fill
-                    sizes="(min-width: 1024px) 40vw, 0px"
-                    className={`object-cover transition-[opacity,scale] duration-700 ease-out-soft ${
-                      i === active ? "scale-100 opacity-100" : "scale-105 opacity-0"
-                    }`}
-                  />
-                ),
-            )}
-            <span className="label absolute bottom-3 start-3 rounded-sm bg-night/60 px-2 py-1 !text-[0.625rem] text-paper/80">
-              {illustrative}
-            </span>
+          <div className="sticky top-28">
+            <div className="relative aspect-[4/5] overflow-hidden bg-night-2">
+              {items.map(
+                (s, i) =>
+                  s.image && (
+                    <Image
+                      key={s.id}
+                      src={s.image.src}
+                      alt={i === active ? s.image.alt : ""}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 0px"
+                      className={`object-cover transition-[opacity,scale] duration-700 ease-out-soft ${
+                        i === active ? "scale-100 opacity-100" : "scale-105 opacity-0"
+                      }`}
+                    />
+                  ),
+              )}
+              <span className="label absolute bottom-3 start-3 rounded-sm bg-night/60 px-2 py-1 !text-[0.625rem] text-paper/80">
+                {illustrative}
+              </span>
+            </div>
           </div>
         </div>
       )}

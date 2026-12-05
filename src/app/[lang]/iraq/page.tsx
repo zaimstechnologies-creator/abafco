@@ -70,13 +70,13 @@ export default async function IraqHome({ params }: PageProps<"/[lang]/iraq">) {
         </div>
       </section>
 
-      <section className="bg-night-2 py-24 text-paper sm:py-32">
+      <section className="bg-night-2 pt-24 pb-12 text-paper sm:pt-32 sm:pb-16">
         <div className="container-site">
           <ClientList clients={c.clients} pendingLabel={t.pendingLabel} />
         </div>
       </section>
 
-      <ContactBand intro={c.contactIntro} contact={c.contact} t={t} />
+      <ContactBand intro={c.contactIntro} contact={c.contact} t={t} compactTop />
     </>
   );
 }

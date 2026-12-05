@@ -5,13 +5,23 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SectionHead } from "./SectionHead";
 
 /** Closing call to action: quote form, WhatsApp, email and phone — whichever the region has confirmed. */
-export function ContactBand({ intro, contact, t }: { intro: Intro; contact: Contact; t: Shared }) {
+export function ContactBand({
+  intro,
+  contact,
+  t,
+  compactTop = false,
+}: {
+  intro: Intro;
+  contact: Contact;
+  t: Shared;
+  compactTop?: boolean;
+}) {
   const phone = contact.phones.find((p): p is string => !isPending(p));
   return (
     <section className="relative overflow-hidden bg-navy text-paper">
       <div aria-hidden className="absolute -end-40 -top-40 size-[36rem] rounded-full border border-gold/20" />
       <div aria-hidden className="absolute -end-20 -top-20 size-[28rem] rounded-full border border-gold/10" />
-      <div className="container-site relative py-24 sm:py-32">
+      <div className={`container-site relative ${compactTop ? "pt-12 pb-24 sm:pt-16 sm:pb-32" : "py-24 sm:py-32"}`}>
         <SectionHead intro={intro} pendingLabel={t.pendingLabel} tone="dark" />
         <Reveal className="mt-10 flex flex-wrap gap-3">
           {contact.quoteForm && (

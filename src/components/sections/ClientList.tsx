@@ -18,7 +18,7 @@ export function ClientList({ clients, pendingLabel }: { clients: IraqContent["cl
       <p className="label mt-20 text-paper/50">{clients.whyLabel}</p>
       <Reveal className="mt-6 grid gap-px bg-paper/15 sm:grid-cols-2 lg:grid-cols-5" stagger={0.06}>
         {clients.why.map((w, i) => (
-          <div key={w} data-reveal className="bg-night py-8 lg:px-6 lg:first:ps-0">
+          <div key={w} data-reveal className="bg-night py-8 lg:px-6">
             <span className="label text-gold">{String(i + 1).padStart(2, "0")}</span>
             <p className="mt-4 text-xl">{w}</p>
           </div>
