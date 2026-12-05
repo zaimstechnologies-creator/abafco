@@ -164,6 +164,8 @@ export type Shared = {
     title: string;
     subtitle: string;
     enter: string;
+    /** Screen-reader description of the landing map */
+    mapLabel: string;
     sectors: Record<"ksa" | "iraq" | "uae", string>;
     scrollCue: string;
   };

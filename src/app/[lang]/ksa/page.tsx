@@ -48,7 +48,6 @@ export default async function KsaHome({ params }: PageProps<"/[lang]/ksa">) {
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-3">
             <p data-reveal className="label text-navy">
-              <span aria-hidden className="me-3 inline-block h-px w-8 bg-current align-middle" />
               {c.statement.kicker}
             </p>
           </Reveal>

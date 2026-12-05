@@ -4,6 +4,8 @@
  * imported object straight to next/image.
  */
 import brandAbafcoLogo from "./brand/abafco-logo.png";
+import flagsIraq from "./flags/iraq.png";
+import flagsSaudi from "./flags/saudi.png";
 import iraqCampBlocks from "./iraq/camp-blocks.jpg";
 import iraqCatering from "./iraq/catering.jpg";
 import iraqCivil from "./iraq/civil.jpg";
@@ -36,6 +38,10 @@ import uaeWarehouse from "./uae/warehouse.jpg";
 export const images = {
   brand: {
     abafcoLogo: brandAbafcoLogo,
+  },
+  flags: {
+    iraq: flagsIraq,
+    saudi: flagsSaudi,
   },
   iraq: {
     campBlocks: iraqCampBlocks,

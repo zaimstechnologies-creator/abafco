@@ -23,7 +23,6 @@ export function SectionHead({
     <div className={`max-w-4xl ${className}`}>
       <Reveal>
         <p data-reveal className={`label ${kicker}`}>
-          <span aria-hidden className="me-3 inline-block h-px w-8 bg-current align-middle" />
           {intro.kicker}
         </p>
       </Reveal>

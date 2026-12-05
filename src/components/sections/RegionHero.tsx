@@ -151,7 +151,6 @@ export function RegionHero({
         {/* Intro */}
         <div data-hero-intro className="container-site relative flex h-full flex-col justify-end pb-24 pt-28 sm:pb-28">
           <p data-hero-fade className="label text-gold">
-            <span aria-hidden className="me-3 inline-block h-px w-8 bg-current align-middle" />
             {kicker}
           </p>
           <SplitLines onScroll={false} delay={0.15} className="mt-6">

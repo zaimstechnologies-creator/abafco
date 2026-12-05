@@ -37,9 +37,10 @@ export const shared: Shared = {
   notFoundTitle: "Page not found",
   notFoundBody: "The page you are looking for does not exist or has moved.",
   selector: {
-    title: "One company. Three gateways.",
-    subtitle: "Choose a region to enter its dedicated website.",
+    title: "Choose your country.",
+    subtitle: "Select a flag to open that country's ABAFCO website.",
     enter: "Enter",
+    mapLabel: "Map of Saudi Arabia and Iraq with ABAFCO's offices in Al Khobar and Basra",
     sectors: {
       ksa: "Supply · Manpower · Marine · Logistics",
       iraq: "Tanks · Camps · Catering · Fuel · Logistics",
