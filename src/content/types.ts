@@ -129,6 +129,7 @@ export type Shared = {
   explore: string;
   viewAll: string;
   readMore: string;
+  moreDetails: string;
   pendingLabel: string;
   illustrative: string;
   imageryNote: string;

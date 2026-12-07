@@ -4,7 +4,7 @@ import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
 import { Cta, HeroServices, Section } from "@/components/site/blocks";
-import { ServiceRows } from "@/components/site/rows";
+import { IraqServiceCards } from "@/components/site/IraqServiceCards";
 import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/iraq/services">): Promise<Metadata> {
@@ -29,11 +29,11 @@ export default async function IraqServices({ params }: PageProps<"/[lang]/iraq/s
         t={t}
       />
 
-      <Section>
-        <p className="t-lead" data-fx="" style={{ maxWidth: "52rem", marginBottom: "clamp(3rem, 2rem + 3vw, 5rem)" }}>
+      <Section tone="surface">
+        <p className="service-page-lead t-lead" data-fx="">
           {c.services.more}
         </p>
-        <ServiceRows items={c.services.items} cta={{ href: `${base}/contact`, label: c.heroCtas.contact }} t={t} />
+        <IraqServiceCards items={c.services.items} cta={{ href: `${base}/contact`, label: c.heroCtas.contact }} t={t} />
       </Section>
 
       <Cta intro={c.contactIntro} contact={c.contact} t={t} />

@@ -20,6 +20,7 @@ export const shared: Shared = {
   explore: "استكشف",
   viewAll: "عرض الكل",
   readMore: "اقرأ المزيد",
+  moreDetails: "مزيد من التفاصيل",
   pendingLabel: "محتوى بانتظار التأكيد",
   illustrative: "صورة توضيحية",
   imageryNote:

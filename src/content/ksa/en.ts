@@ -619,8 +619,8 @@ export const content = {
   projects: {
     hero: {
       kicker: "Track record",
-      title: "Contracts and purchase orders from leading operators.",
-      body: "A selection of awarded contracts and purchase orders for sewage collection, septic tank management and related services. Each document reflects the trust major operators place in ABAFCO to deliver critical environmental services on schedule.",
+      title: "Contracts, recognition and official registrations.",
+      body: "A selection of awarded contracts, purchase orders, industry recognition and official Saudi registration certificates. These records reflect the trust clients and authorities place in ABAFCO.",
     } satisfies Intro,
     docs: [
       {
@@ -695,6 +695,56 @@ export const content = {
             text: "In recognition of ABAFCO's ongoing contribution towards recruitment as per Ministry of Health guidelines and under the SAMR program, and its continuous contribution to the Saudi Health Employment Office.",
             rows: [["Date", "14 January 2022"], ["Office", "Royal Embassy of Saudi Arabia, Saudi Health Employment Office, New Delhi"], ["Signed by", "Alwan S. AlShmrani"]],
             image: { src: i.docCertMoh, alt: "Certificate of appreciation from the Saudi Ministry of Health to Aswar Bawabat Al-fiha Co." },
+          },
+        ] satisfies TrackDoc[],
+      },
+      {
+        over: "Official registrations",
+        title: "Original certificates and registrations",
+        body: "Saudi registration certificates issued by the relevant authorities. Each certificate includes a QR code for direct verification.",
+        image: { src: i.certCommercialRegistration, alt: "Saudi Commercial Registration certificate issued by the Ministry of Commerce" },
+        items: [
+          {
+            kind: "Registration certificate",
+            issuer: "Ministry of Commerce",
+            title: "Commercial Registration",
+            rows: [["Certificate number", "CR 7051534308"]],
+            image: { src: i.certCommercialRegistration, alt: "Commercial Registration certificate with QR code, Ministry of Commerce" },
+          },
+          {
+            kind: "Registration certificate",
+            issuer: "Zakat, Tax and Customs Authority",
+            title: "VAT Registration",
+            rows: [["Certificate number", "VAT 314204090200003"]],
+            image: { src: i.certVat, alt: "VAT Registration certificate, Zakat, Tax and Customs Authority" },
+          },
+          {
+            kind: "Registration certificate",
+            issuer: "Zakat, Tax and Customs Authority",
+            title: "Zakat Certificate (ZATCA)",
+            rows: [["Certificate number", "No. 60001067746"]],
+            image: { src: i.certZakat, alt: "Zakat certificate issued by ZATCA" },
+          },
+          {
+            kind: "Registration certificate",
+            issuer: "Ministry of Investment",
+            title: "Investment Registration (MISA)",
+            rows: [["Certificate number", "IR 24925234634"]],
+            image: { src: i.certMisa, alt: "Investment Registration certificate, Ministry of Investment" },
+          },
+          {
+            kind: "Membership certificate",
+            issuer: "Chamber of Commerce, Eastern Province",
+            title: "Chamber of Commerce Membership",
+            rows: [["Certificate number", "Membership 1133640"]],
+            image: { src: i.certChamber, alt: "Chamber of Commerce membership certificate" },
+          },
+          {
+            kind: "Registration certificate",
+            issuer: "General Organization for Social Insurance (GOSI)",
+            title: "GOSI Certificate",
+            rows: [["Certificate number", "Code 104065655"]],
+            image: { src: i.certGosi, alt: "GOSI social insurance certificate" },
           },
         ] satisfies TrackDoc[],
       },
