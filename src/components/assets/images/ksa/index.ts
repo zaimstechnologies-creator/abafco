@@ -48,6 +48,10 @@ import transportLogistics from "./transport-logistics.jpg";
 import waste from "./waste.jpg";
 import waterTanker from "./water-tanker.jpg";
 import whoTrucks from "./who-trucks.jpg";
+import improvedDesertStar from "./Desert Star Purchase Order.webp";
+import improvedGulfHorizon from "./Gulf Horizon Contract Award Certificate.webp";
+import improvedProfessionalPurchase from "./Professional Purchase Order Document.webp";
+import improvedGreenNorth from "./Green North Industries Purchase Order.webp";
 
 export const ksaImages = {
   catering,
@@ -98,4 +102,8 @@ export const ksaImages = {
   waste,
   waterTanker,
   whoTrucks,
+  improvedDesertStar,
+  improvedGulfHorizon,
+  improvedProfessionalPurchase,
+  improvedGreenNorth,
 };

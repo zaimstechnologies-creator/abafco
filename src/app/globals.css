@@ -56,7 +56,7 @@
 
 @layer components {
   .container-site {
-    @apply mx-auto w-full max-w-(--container-site) px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
   }
 
   /* Display type: Archivo semi-condensed for Latin */
