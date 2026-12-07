@@ -87,6 +87,9 @@
 
   /* ---------- Stats ---------- */
   .ks-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.5rem; margin: 2.25rem 0 0; }
+  /* Four figures: one even row, or two by two, never three plus one */
+  .ks-stats:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 1200px) { .ks-stats:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
   .ks-stats > div { border-top: 2px solid var(--gold); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.375rem; }
   .ks-stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--navy); }
   .ks-stats dt { font-size: var(--fs-small); color: var(--muted); }
@@ -201,6 +204,47 @@
   .ks-doc.reverse > :first-child { order: 2; }
   .ks-doc h2 { margin-top: 1.25rem; }
   .ks-doc p { margin-top: 1.25rem; }
+  /* Track-record documents: grid of single scans, each opens .ks-dview */
+  .ks-dgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 0.5rem + 0.6vw, 1.125rem); }
+  .ks-dcard { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: start; cursor: zoom-in; display: flex; flex-direction: column; gap: 0.625rem; border-radius: 10px; }
+  .ks-dcard:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+  .ks-dcard-img { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: border-color 0.3s, box-shadow 0.4s var(--ease), translate 0.4s var(--ease); }
+  .ks-dcard-img img { object-fit: contain; padding: 0.5rem; transition: scale 0.5s var(--ease); }
+  .ks-dcard-zoom { position: absolute; inset-inline-end: 0.5rem; bottom: 0.5rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; opacity: 0; translate: 0 0.25rem; transition: opacity 0.3s, translate 0.3s var(--ease); }
+  .ks-dcard-zoom svg { width: 1.0625rem; height: 1.0625rem; }
+  .ks-dcard:is(:hover, :focus-visible) .ks-dcard-img { border-color: var(--navy); box-shadow: var(--shadow); translate: 0 -3px; }
+  .ks-dcard:is(:hover, :focus-visible) .ks-dcard-img img { scale: 1.04; }
+  .ks-dcard:is(:hover, :focus-visible) .ks-dcard-zoom { opacity: 1; translate: 0 0; }
+  @media (hover: none) { .ks-dcard-zoom { opacity: 1; translate: 0 0; } }
+  .ks-dcard-meta { display: grid; gap: 0.125rem; padding-inline: 0.125rem; }
+  .ks-dcard-meta small { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .ks-dcard-meta small:lang(ar) { letter-spacing: 0; text-transform: none; font-size: 0.75rem; }
+  .ks-dcard-meta b { font-size: 0.8125rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+
+  .ks-dview { position: fixed; inset: 0; margin: auto; height: fit-content; padding: 0; border: 0; border-radius: var(--radius-lg); width: min(72rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); background: #fff; color: var(--text); box-shadow: 0 30px 80px rgb(0 0 0 / 0.35); overflow: hidden; }
+  .ks-dview[open] { animation: ks-dview-in 0.35s var(--ease); }
+  .ks-dview::backdrop { background: rgb(6 20 38 / 0.72); backdrop-filter: blur(4px); }
+  .ks-dview-in { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1fr); max-height: calc(100dvh - 2rem); }
+  .ks-dview-img { margin: 0; min-height: 0; background: var(--surface); display: grid; place-items: center; padding: clamp(1rem, 0.5rem + 2vw, 2.5rem); }
+  .ks-dview-img img { width: 100%; height: auto; max-height: calc(100dvh - 7rem); object-fit: contain; animation: ks-dview-in 0.35s var(--ease); }
+  .ks-dview-info { position: relative; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+  .ks-dview-info h3 { margin: 0.75rem 0 0; padding-inline-end: 2.75rem; font-family: var(--font-head); font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); font-weight: 700; line-height: 1.2; color: var(--ink); }
+  .ks-dview-info dl { margin: 1.5rem 0 0; display: grid; }
+  .ks-dview-info dl > div { display: grid; gap: 0.25rem; padding-block: 0.75rem; border-top: 1px solid var(--line); }
+  .ks-dview-info dt { font-size: 0.8125rem; color: var(--muted); }
+  .ks-dview-info dd { margin: 0; font-weight: 500; color: var(--ink); }
+  .ks-dview-info p { margin: 1.25rem 0 0; line-height: 1.6; }
+  .ks-dview-info h4 { margin: 1.5rem 0 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .ks-dview-info h4:lang(ar) { letter-spacing: 0; text-transform: none; font-size: 0.875rem; }
+  .ks-dview-x, .ks-dview-nav button { appearance: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+  .ks-dview-x:hover, .ks-dview-nav button:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .ks-dview-x:focus-visible, .ks-dview-nav button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .ks-dview-x svg, .ks-dview-nav svg { width: 1.125rem; height: 1.125rem; }
+  .ks-dview-x { position: absolute; top: 1rem; inset-inline-end: 1rem; }
+  .ks-dview-nav { margin-top: auto; padding-top: 1.75rem; display: flex; align-items: center; gap: 1rem; }
+  .ks-dview-nav span { font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .ks-dview-nav svg:dir(rtl) { scale: -1 1; }
+
   .ks-doc figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: clamp(0.75rem, 0.5rem + 1vw, 1.5rem); position: relative; }
 
   /* ---------- About ---------- */
@@ -313,6 +357,11 @@
     .ks-cards, .ks-logos { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 900px) {
+    .ks-dview-in { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+    .ks-dview-img img { max-height: 58dvh; }
+    .ks-dview-info { overflow: visible; position: static; }
+    .ks-dview-x { top: 0.75rem; inset-inline-end: 0.75rem; box-shadow: var(--shadow); }
+    .ks-dview-info h3 { padding-inline-end: 0; }
     .ks-hero-in, .ks-dhero-in { grid-template-columns: minmax(0, 1fr); }
     .ks-dhero-desk { max-width: 34rem; }
     .ks-hero-img, .ks-hero-img:dir(rtl) { justify-self: start; max-width: 22rem; margin-inline-end: 1.25rem; }
@@ -347,7 +396,18 @@
     .ks-flow li { padding-top: 0; }
     .ks-flow .dot { inset-inline-start: -2.25rem; }
     .ks-glance dl > div, .ks-office dl > div { grid-template-columns: 1fr; gap: 0.25rem; }
+    .ks-dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ks-record dl > div { flex-direction: column; align-items: flex-start; gap: 0.375rem; }
     .ks-banner-in { min-height: 28rem; }
   }
 }
+
+/* Outside .site { }: nested @keyframes are ignored */
+@keyframes ks-dview-in {
+  from { opacity: 0; translate: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .ks-dview[open], .site .ks-dview-img img { animation: none; }
+}
+/* No page scroll behind an open document preview */
+html:has(.ks-dview[open]) { overflow: hidden; }

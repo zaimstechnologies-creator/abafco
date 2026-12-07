@@ -62,6 +62,8 @@ export type RegionBase<K extends string> = {
 
 /* ---------- KSA site blocks (content from the 2026 KSA company profile PDF) ---------- */
 export type KImg = { src: StaticImageData; alt: string };
+/** One scanned document (contract, purchase order, certificate); details only as read on the scan */
+export type TrackDoc = { kind: string; issuer: string; title: string; text?: string; items?: string[]; rows: [string, string][]; image: KImg };
 export type Item = string | { term: string; text: string };
 export type Group = { title: string; items: Item[] };
 export type Step = { title: string; text: string };

@@ -35,6 +35,15 @@ import technicalSupplies from "./technical-supplies.jpg";
 import towerCranes from "./tower-cranes.jpg";
 import trackContracts from "./track-contracts.jpg";
 import trackRecognition from "./track-recognition.jpg";
+/* The single documents, cut from the two track-record composites above */
+import docAwardGulfHorizon from "./track/award-gulf-horizon.jpg";
+import docPoArabianGulf from "./track/po-arabian-gulf.jpg";
+import docPoDesertStar from "./track/po-desert-star.jpg";
+import docPoGulfNorth from "./track/po-gulf-north.jpg";
+import docPoGreenNorth from "./track/po-green-north.jpg";
+import docCertSkEc from "./track/cert-sk-ec.jpg";
+import docAwardMsc from "./track/award-msc.jpg";
+import docCertMoh from "./track/cert-moh.jpg";
 import transportLogistics from "./transport-logistics.jpg";
 import waste from "./waste.jpg";
 import waterTanker from "./water-tanker.jpg";
@@ -77,6 +86,14 @@ export const ksaImages = {
   towerCranes,
   trackContracts,
   trackRecognition,
+  docAwardGulfHorizon,
+  docPoArabianGulf,
+  docPoDesertStar,
+  docPoGulfNorth,
+  docPoGreenNorth,
+  docCertSkEc,
+  docAwardMsc,
+  docCertMoh,
   transportLogistics,
   waste,
   waterTanker,

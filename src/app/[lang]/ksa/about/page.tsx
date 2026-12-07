@@ -25,7 +25,7 @@ export default async function KsaAbout({ params }: PageProps<"/[lang]/ksa/about"
 
   return (
     <>
-      <KsHero over={a.hero.over} title={a.hero.title} lead={a.hero.lead} image={a.hero.image} facts={a.glance.rows.slice(2, 5)} />
+      <KsHero over={a.hero.over} title={a.hero.title} lead={a.hero.lead} image={a.hero.image} facts={[2, 4, 5].map((i) => a.glance.rows[i])} />
 
       <Section>
         <div className="ks-story" data-fx="kids">
@@ -40,16 +40,28 @@ export default async function KsaAbout({ params }: PageProps<"/[lang]/ksa/about"
           <div className="ks-vm" data-fx="kids">
             <div>
               <h3>{c.labels.vision}</h3>
-              <p>{a.vision}</p>
+              {a.vision.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
             <div>
               <h3>{c.labels.mission}</h3>
-              <p>{a.mission}</p>
+              {a.mission.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
             <div>
               <h3>{c.labels.values}</h3>
               <ul className="pills">
                 {a.values.map((v) => (
+                  <li key={v}>{v}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>{c.labels.reach}</h3>
+              <ul className="pills">
+                {a.reach.map((v) => (
                   <li key={v}>{v}</li>
                 ))}
               </ul>
@@ -65,6 +77,9 @@ export default async function KsaAbout({ params }: PageProps<"/[lang]/ksa/about"
             <h2 className="t-h2">{c.names.main}</h2>
             <p className="t-lead" data-fx="" lang={c.names.otherLang} style={{ marginTop: "1rem" }}>
               {c.names.other}
+            </p>
+            <p data-fx="" style={{ marginTop: "1.5rem" }}>
+              {a.glance.note}
             </p>
           </div>
           <dl data-fx="kids">

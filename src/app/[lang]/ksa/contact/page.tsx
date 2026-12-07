@@ -56,10 +56,17 @@ export default async function KsaContact({ params }: PageProps<"/[lang]/ksa/cont
           <div className="ks-office">
             <Over>{cp.office.over}</Over>
             <h2 className="t-h2">{h(cp.office.title)}</h2>
+            <p className="t-lead" data-fx="" style={{ marginTop: "1rem" }}>
+              {cp.office.thanks}
+            </p>
             <dl data-fx="kids">
               <div>
                 <dt>{c.labels.address}</dt>
                 <dd>{c.contact.location as string}</dd>
+              </div>
+              <div>
+                <dt>{c.labels.headOffice}</dt>
+                <dd>{cp.office.headOffice}</dd>
               </div>
               <div>
                 <dt>{t.phone}</dt>

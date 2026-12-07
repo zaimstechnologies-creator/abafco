@@ -1,9 +1,9 @@
-import { pending, type Contact, type Figure, type Intro, type Line, type Meta, type NavItem, type Step } from "@/content/types";
+import { pending, type Contact, type Figure, type Intro, type Line, type Meta, type NavItem, type Step, type TrackDoc } from "@/content/types";
 import { ksaImages as i } from "@/components/assets/images/ksa";
 
 /*
  * KSA site content (English), taken only from the ABAFCO KSA company profile PDF (2026).
- * UAE references in the PDF are left out on purpose (owner's instruction: no UAE content).
+ * Everything in the PDF is shown, UAE references included (owner's instruction, 2026-12-07).
  */
 
 const contact: Contact = {
@@ -370,7 +370,7 @@ const divisions: Line[] = [
           { title: "Detection and monitoring", items: ["Civil-grade radiation detectors", "Gas leak detectors for H₂S, CH₄ and CO₂", "Seismic and vibration detection kits", "Air, water and soil monitoring kits"] },
           { title: "Fire and hazard control", items: ["Portable and mounted foam suppression kits", "Mobile fire pump trailers", "Automatic extinguishing for kitchens and server rooms", "Fire blankets, extinguishers and PPE packs"] },
           { title: "Vehicle-based equipment", items: ["Armoured cash vans (NIJ Level III)", "Remote response vehicles with surveillance towers", "Mobile command units on pickup or van chassis", "Utility trailers with generator, water or firefighting kit"] },
-          { title: "Technical highlights", items: ["Compliant with Civil Defence and MoI standards in KSA and Iraq", "OEM and ISO-certified brands", "Integration-ready with BMS and SCADA", "Configuration, pre-testing and on-site deployment", "Full documentation, data sheets and warranty"] },
+          { title: "Technical highlights", items: ["Compliant with Civil Defence and MoI standards in Iraq, KSA and UAE", "OEM and ISO-certified brands", "Integration-ready with BMS and SCADA", "Configuration, pre-testing and on-site deployment", "Full documentation, data sheets and warranty"] },
           { title: "Supply and delivery support", items: ["Pre-packaged delivery for rapid mobilisation", "Delivery to remote, guarded or restricted sites", "Export clearance, customs and import certification", "Installation supervision when required"] },
           { title: "Ideal for", items: ["Public and government projects", "Civil defence infrastructure", "Oil and gas security zones", "Construction camps and field offices", "Municipal and smart city projects"] },
         ],
@@ -414,14 +414,14 @@ const divisions: Line[] = [
         items: [
           { term: "Heavy haulage", text: "Oversized equipment, machinery and pre-engineered structures." },
           { term: "Flatbed and lowbed trailers", text: "Bulk cargo, steel, pipes and construction materials." },
-          { term: "Fuel and water tankers", text: "Compliant with Aramco safety guidelines." },
+          { term: "Fuel and water tankers", text: "Compliant with ADNOC and Aramco safety guidelines." },
           { term: "Tippers and dumpers", text: "Excavation, quarry and aggregate projects." },
           { term: "Refrigerated trucks", text: "Temperature-controlled perishables and medicines." },
         ],
       },
       { title: "Workforce mobility", items: ["Staff buses and minibuses", "4x4 and SUV fleets for rough terrain", "Driver-plus-vehicle service contracts"] },
       { title: "Warehousing and distribution", items: ["Short and long-term storage", "Loading, unloading, palletising, repackaging", "GPS-monitored dispatching"] },
-      { title: "Logistics fleet", items: ["80+ light to heavy transport vehicles", "40+ drivers and logistics personnel", "Dispatch centres in KSA and Iraq", "GCC cross-border transport compliance"] },
+      { title: "Logistics fleet", items: ["80+ light to heavy transport vehicles", "40+ drivers and logistics personnel", "Dispatch centres in UAE, KSA and Iraq", "GCC cross-border transport compliance"] },
     ],
   },
 ];
@@ -453,6 +453,8 @@ export const content = {
     address: "Address",
     web: "Web",
     cr: "CR",
+    reach: "Geographical reach",
+    headOffice: "Head office",
   },
   /** Legal name in the page language, then in the other language */
   names: { main: "Aswar Bawabat Alfiha Company", other: "شركة أسوار بوابة الفيحاء", otherLang: "ar" },
@@ -473,6 +475,7 @@ export const content = {
       image: { src: i.whoTrucks, alt: "Tipper truck and water tanker parked on a desert road" },
     },
     figures: [
+      { value: "5", label: "Countries of operation" },
       { value: "50+", label: "Major projects" },
       { value: "150", label: "Fleet units" },
       { value: "500+", label: "Staff deployed" },
@@ -513,12 +516,21 @@ export const content = {
     story: [
       "We supply the trucks, materials and site services that keep road and construction work on programme: dump truck haulage, fine sand, aggregates and base course, sewerage works, and reliable delivery to site.",
       "Alongside this core, we support projects with civil works, waste and sewage removal, water supply, equipment rental and general site supply, so a contractor can cover several needs through one accountable partner.",
-      "ABAFCO is registered with the Ministry of Investment and draws on the supplier network of an established trading group, combined with the speed of a local Eastern Province operator.",
+      "ABAFCO is wholly owned by Prioritize General Trading LLC of the United Arab Emirates and is registered with the Ministry of Investment. That gives us the backing and supplier network of an established group, combined with the speed of a local Eastern Province operator.",
       "Our clients are main contractors, subcontractors, developers and facility owners who need materials on site on the day promised, in the quantity ordered, with paperwork that stands up to audit.",
     ],
-    vision: "To be the first call for contractors in the Eastern Province when a project needs material moved, supplied or removed.",
-    mission: "To deliver every load, service and document on time, safely, and exactly as agreed with the client.",
-    values: ["Safety on every site", "Doing what we say", "Clear pricing and paperwork", "Respect for the environment", "Long-term partnerships"],
+    /* Profile page 3, then page 4 (waste and sewage) */
+    vision: [
+      "To be the first call for contractors in the Eastern Province when a project needs material moved, supplied or removed.",
+      "To be the trusted partner for waste and sewage services in the Kingdom, setting new benchmarks for safety, sustainability and operational efficiency.",
+    ],
+    mission: [
+      "To deliver every load, service and document on time, safely, and exactly as agreed with the client.",
+      "To deliver reliable, compliant and environmentally responsible waste and sewage solutions that improve community well-being and industrial performance.",
+    ],
+    values: ["Safety on every site", "Doing what we say", "Clear pricing and paperwork", "Respect for the environment", "Long-term partnerships", "Safety first", "Integrity", "Operational excellence", "Sustainability", "Client satisfaction"],
+    /* Profile page 4 */
+    reach: ["Kingdom of Saudi Arabia", "United Arab Emirates", "Iraq", "Qatar and Oman"],
     vmImage: { src: i.towerCranes, alt: "Building under construction wrapped in green safety netting with tower cranes" },
     glance: {
       over: "Company at a glance",
@@ -526,10 +538,12 @@ export const content = {
         ["Legal name", "Aswar Bawabat Alfiha Company"],
         ["Legal form", "Limited Liability Company (single shareholder)"],
         ["Commercial Registration", "7051534308"],
+        ["Shareholder", "Prioritize General Trading LLC, UAE (100%)"],
         ["Registered capital", "SAR 7,000,000"],
         ["Head office", "Ath Thuqbah District, Al Khobar"],
         ["Licensed by", "Ministry of Commerce and Ministry of Investment (MISA)"],
       ] as [string, string][],
+      note: "Saudi-registered, Al Khobar based, and backed by an established UAE trading group.",
     },
     where: {
       over: "Where we work",
@@ -566,6 +580,7 @@ export const content = {
         ["National Address", "EEDB3761", "Saudi Post (SPL)"],
       ],
       address: { label: "Registered address", text: "Building 3761, Al Ishreen Street, Ath Thuqbah District, Al Khobar 34624, Kingdom of Saudi Arabia" },
+      shareholder: { label: "Shareholder", text: "Prioritize General Trading LLC, United Arab Emirates (100%)" },
     },
     certs: {
       over: "Official certificates",
@@ -613,14 +628,78 @@ export const content = {
         title: "Awarded contracts and purchase orders",
         body: "An award of contract for sewage collection and septic tank management, alongside purchase orders from industrial and contracting clients.",
         image: { src: i.trackContracts, alt: "Award of contract for sewage collection and septic tank management, and purchase orders from Arabian Gulf Industrial Supplies, Desert Star, Gulf North and Green North" },
+        items: [
+          {
+            kind: "Award of contract",
+            issuer: "Gulf Horizon Contracting & Industrial Services L.L.C.",
+            title: "Sewage Collection & Septic Tank Management",
+            rows: [["Date", "02/09/2023"], ["Reference", "GHC/PO/2023/014"], ["Issued from", "Dammam, Saudi Arabia"]],
+            image: { src: i.docAwardGulfHorizon, alt: "Award of contract for sewage collection and septic tank management from Gulf Horizon Contracting & Industrial Services" },
+          },
+          {
+            kind: "Purchase order",
+            issuer: "Arabian Gulf Industrial Supplies FZC",
+            title: "Sewage, waste and RO water services",
+            items: ["Sewage suction tanker service (weekly, 6 months)", "Compactor truck waste removal, industrial zone", "Supply of RO water tankers (10,000 L/day, 3 months)"],
+            rows: [["Date", "14/05/2024"]],
+            image: { src: i.docPoArabianGulf, alt: "Purchase order from Arabian Gulf Industrial Supplies FZC" },
+          },
+          {
+            kind: "Purchase order",
+            issuer: "Desert Star",
+            title: "Purchase order No. 0200",
+            rows: [["Number", "0200"]],
+            image: { src: i.docPoDesertStar, alt: "Purchase order No. 0200 from Desert Star" },
+          },
+          {
+            kind: "Purchase order",
+            issuer: "Gulf North",
+            title: "Supply of construction materials",
+            rows: [],
+            image: { src: i.docPoGulfNorth, alt: "Purchase order from Gulf North for construction materials" },
+          },
+          {
+            kind: "Purchase order",
+            issuer: "Green North Supply Co.",
+            title: "Purchase order",
+            rows: [],
+            image: { src: i.docPoGreenNorth, alt: "Purchase order from Green North Supply Co." },
+          },
+        ] satisfies TrackDoc[],
       },
       {
         over: "Recognition",
         title: "Recognised by industry and government",
         body: "Industrial purchase orders alongside certificates of recognition and appreciation, including recognition from SK Engineering and Construction and a certificate of appreciation from the Saudi Ministry of Health for our contribution to its health employment programme.",
         image: { src: i.trackRecognition, alt: "SK Engineering and Construction certificate of recognition, MSC Shipping notice to award, and Ministry of Health certificate of appreciation" },
+        items: [
+          {
+            kind: "Certificate of recognition",
+            issuer: "SK Engineering & Construction",
+            title: "Certificate of Recognition",
+            text: "Presented to Aswar Bawabat Alfiha (KSA) for outstanding services in the provision of competent manpower to the MProject.",
+            rows: [["Date", "10 August 2021"], ["Signed by", "Mr. Tae Su Kim, Admin/HR Manager, SK E&C M Project"]],
+            image: { src: i.docCertSkEc, alt: "Certificate of recognition from SK Engineering & Construction to Aswar Bawabat Alfiha (KSA)" },
+          },
+          {
+            kind: "Notice to award",
+            issuer: "MSC Shipping",
+            title: "Upgrade of navigational radar",
+            rows: [["Addressed to", "Mr. Arif Hussain, Aswar Bawabat Alfiha Co. (ABAFCO)"]],
+            image: { src: i.docAwardMsc, alt: "Notice to award from MSC Shipping for the upgrade of navigational radar" },
+          },
+          {
+            kind: "Certificate of appreciation",
+            issuer: "Ministry of Health",
+            title: "Certificate of Appreciation",
+            text: "In recognition of ABAFCO's ongoing contribution towards recruitment as per Ministry of Health guidelines and under the SAMR program, and its continuous contribution to the Saudi Health Employment Office.",
+            rows: [["Date", "14 January 2022"], ["Office", "Royal Embassy of Saudi Arabia, Saudi Health Employment Office, New Delhi"], ["Signed by", "Alwan S. AlShmrani"]],
+            image: { src: i.docCertMoh, alt: "Certificate of appreciation from the Saudi Ministry of Health to Aswar Bawabat Al-fiha Co." },
+          },
+        ] satisfies TrackDoc[],
       },
     ],
+    viewer: { open: "View details", close: "Close", prev: "Previous document", next: "Next document", issuedBy: "Issued by", scope: "Scope" },
     gallery: {
       over: "Operations in pictures",
       title: "Haulage, loading and material handling in operation.",
@@ -646,6 +725,9 @@ export const content = {
     office: {
       over: "Office",
       title: "Visit us in Al Khobar",
+      /* Profile page 37 */
+      headOffice: "25th Yanbu St., Al Khobar, Saudi Arabia",
+      thanks: "Thank you for taking the time to review ABAFCO's company profile. With a strong regional presence, a commitment to excellence and a proven record of end-to-end industrial and logistics solutions, we look forward to being your trusted partner on future projects.",
       image: { src: i.contactSite, alt: "Articulated dump truck, tanker and excavator on a hillside site" },
     },
   },

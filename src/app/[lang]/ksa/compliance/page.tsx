@@ -32,6 +32,7 @@ export default async function KsaCompliance({ params }: PageProps<"/[lang]/ksa/c
         cols={registration.cols}
         rows={registration.rows}
         address={registration.address}
+        shareholder={registration.shareholder}
       />
 
       <Section tone="surface">

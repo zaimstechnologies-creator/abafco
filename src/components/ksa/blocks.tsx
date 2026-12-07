@@ -428,6 +428,7 @@ export function KsRecordHero({
   cols,
   rows,
   address,
+  shareholder,
 }: {
   over: string;
   title: string;
@@ -435,6 +436,7 @@ export function KsRecordHero({
   cols: string[];
   rows: string[][];
   address: { label: string; text: string };
+  shareholder: { label: string; text: string };
 }) {
   return (
     <section className="ks-rhero">
@@ -466,6 +468,10 @@ export function KsRecordHero({
             <b>{address.label}</b>
             {address.text}
           </p>
+          <p className="addr">
+            <b>{shareholder.label}</b>
+            {shareholder.text}
+          </p>
         </div>
       </div>
     </section>
@@ -473,12 +479,14 @@ export function KsRecordHero({
 }
 
 /** A scanned document shown whole on a white card */
-export function KsDoc({ image, children, reverse = false, id }: { image?: KImg; children: React.ReactNode; reverse?: boolean; id?: string }) {
+export function KsDoc({ image, media, children, reverse = false, id }: { image?: KImg; media?: React.ReactNode; children: React.ReactNode; reverse?: boolean; id?: string }) {
   return (
     <div id={id} className={`ks-doc${reverse ? " reverse" : ""}`}>
       <div>{children}</div>
       <figure data-fx="">
-        {image ? (
+        {media ? (
+          media
+        ) : image ? (
           <Image src={image.src} alt={image.alt} sizes="(max-width: 900px) 100vw, 560px" placeholder="blur" style={{ width: "100%", height: "auto" }} />
         ) : (
           <div className="ks-blank" aria-hidden="true" />

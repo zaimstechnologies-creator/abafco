@@ -6,6 +6,7 @@ import { getKsa, getShared } from "@/content";
 import { Cta, Section } from "@/components/site/blocks";
 import { h, Over } from "@/components/site/ui";
 import { KsDoc, KsDocsHero, KsGallery } from "@/components/ksa/blocks";
+import { KsDocGrid } from "@/components/ksa/DocGrid";
 import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ksa/projects">): Promise<Metadata> {
@@ -33,7 +34,7 @@ export default async function KsaTrackRecord({ params }: PageProps<"/[lang]/ksa/
 
       <Section>
         {p.docs.map((d, k) => (
-          <KsDoc key={d.title} id={`doc-${k + 1}`} image={d.image} reverse={k % 2 === 1}>
+          <KsDoc key={d.title} id={`doc-${k + 1}`} image={d.image} media={<KsDocGrid items={d.items} labels={p.viewer} />} reverse={k % 2 === 1}>
             <Over>{d.over}</Over>
             <h2 className="t-h2">{h(d.title)}</h2>
             <p className="t-lead" data-fx="">
