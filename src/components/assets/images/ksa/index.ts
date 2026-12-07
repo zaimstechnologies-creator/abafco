@@ -1,4 +1,22 @@
-/* KSA site images, taken from the ABAFCO KSA company profile PDF (2026). */
+/* Client logos cut from the company profile's client sheet (pdf-page-33). Keyed by the client name used in content. */
+import oilserv from "./oilserv.png";
+import jgc from "./jgc.png";
+import group77 from "./77-group.png";
+import lukoil from "./lukoil.png";
+import samsung from "./samsung-engineering.png";
+import gazprom from "./gazprom.png";
+import halliburton from "./halliburton.png";
+import shell from "./shell.png";
+import soc from "./soc.png";
+import exxonmobil from "./exxonmobil.png";
+import hyundai from "./hyundai-ec.png";
+import fluor from "./fluor.png";
+import almco from "./almco.png";
+import chemieTech from "./chemie-tech.png";
+import petrochina from "./petrochina.png";
+import daewoo from "./daewoo-ec.png";
+import eni from "./eni.png";
+import schlumberger from "./schlumberger.png";
 import catering from "./catering.jpg";
 import certChamber from "./cert-chamber.jpg";
 import certCommercialRegistration from "./cert-commercial-registration.jpg";
@@ -27,7 +45,6 @@ import opsQuarryUnload from "./ops-quarry-unload.jpg";
 import opsSandDelivery from "./ops-sand-delivery.jpg";
 import opsSandProcessing from "./ops-sand-processing.jpg";
 import roWater from "./ro-water.jpg";
-import sewage from "./sewage.jpg";
 import sewerageValve from "./sewerage-valve.jpg";
 import siteSupport from "./site-support.jpg";
 import steelTank from "./steel-tank.jpg";
@@ -35,15 +52,6 @@ import technicalSupplies from "./technical-supplies.jpg";
 import towerCranes from "./tower-cranes.jpg";
 import trackContracts from "./track-contracts.jpg";
 import trackRecognition from "./track-recognition.jpg";
-/* The single documents, cut from the two track-record composites above */
-import docAwardGulfHorizon from "./track/award-gulf-horizon.jpg";
-import docPoArabianGulf from "./track/po-arabian-gulf.jpg";
-import docPoDesertStar from "./track/po-desert-star.jpg";
-import docPoGulfNorth from "./track/po-gulf-north.jpg";
-import docPoGreenNorth from "./track/po-green-north.jpg";
-import docCertSkEc from "./track/cert-sk-ec.jpg";
-import docAwardMsc from "./track/award-msc.jpg";
-import docCertMoh from "./track/cert-moh.jpg";
 import transportLogistics from "./transport-logistics.jpg";
 import waste from "./waste.jpg";
 import waterTanker from "./water-tanker.jpg";
@@ -52,6 +60,27 @@ import improvedDesertStar from "./Desert Star Purchase Order.webp";
 import improvedGulfHorizon from "./Gulf Horizon Contract Award Certificate.webp";
 import improvedProfessionalPurchase from "./Professional Purchase Order Document.webp";
 import improvedGreenNorth from "./Green North Industries Purchase Order.webp";
+
+export const clientLogos: Record<string, typeof oilserv> = {
+  OilServ: oilserv,
+  JGC: jgc,
+  "77 Group": group77,
+  Lukoil: lukoil,
+  "Samsung Engineering": samsung,
+  Gazprom: gazprom,
+  Halliburton: halliburton,
+  Shell: shell,
+  "S.O.C.": soc,
+  ExxonMobil: exxonmobil,
+  "Hyundai Engineering & Construction": hyundai,
+  Fluor: fluor,
+  ALMCO: almco,
+  "Chemie-Tech": chemieTech,
+  PetroChina: petrochina,
+  "Daewoo E&C": daewoo,
+  Eni: eni,
+  Schlumberger: schlumberger,
+};
 
 export const ksaImages = {
   catering,
@@ -82,7 +111,7 @@ export const ksaImages = {
   opsSandDelivery,
   opsSandProcessing,
   roWater,
-  sewage,
+  sewage: sewerageValve,
   sewerageValve,
   siteSupport,
   steelTank,
@@ -90,14 +119,14 @@ export const ksaImages = {
   towerCranes,
   trackContracts,
   trackRecognition,
-  docAwardGulfHorizon,
-  docPoArabianGulf,
-  docPoDesertStar,
-  docPoGulfNorth,
-  docPoGreenNorth,
-  docCertSkEc,
-  docAwardMsc,
-  docCertMoh,
+  docAwardGulfHorizon: improvedGulfHorizon,
+  docPoArabianGulf: improvedProfessionalPurchase,
+  docPoDesertStar: improvedDesertStar,
+  docPoGulfNorth: trackContracts,
+  docPoGreenNorth: improvedGreenNorth,
+  docCertSkEc: trackRecognition,
+  docAwardMsc: trackRecognition,
+  docCertMoh: trackRecognition,
   transportLogistics,
   waste,
   waterTanker,
