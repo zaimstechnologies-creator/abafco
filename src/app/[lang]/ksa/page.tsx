@@ -26,7 +26,7 @@ export default async function KsaHome({ params }: PageProps<"/[lang]/ksa">) {
   // Original "Panorama" hero: one tab per service line, photo and first sentence from that service
   const slides = home.lines.items.map((l, k) => {
     const s = c.services.items.find((x) => l.href.endsWith(`#${x.id}`))!;
-    return { title: l.title, body: s.body!.split(/(?<=\.)\s/)[0], image: k === 0 ? home.hero.image : s.image! };
+    return { title: l.title, body: s.body!.split(/(?<=\.)\s/)[0], image: k === 0 ? home.hero.image : s.image!, href: `${base}${l.href}` };
   });
 
   return (
