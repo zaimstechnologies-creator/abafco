@@ -1707,9 +1707,9 @@
   .service-dialog {
     display: flex;
     flex-direction: column;
-    width: min(64rem, calc(100vw - 2rem));
+    width: min(50rem, calc(100vw - 3rem));
     max-width: none;
-    max-height: min(88dvh, 58rem);
+    max-height: min(76dvh, 46rem);
     margin: auto;
     padding: 0;
     overflow: hidden;
@@ -1797,8 +1797,8 @@
   }
   .sdetail .lists {
     margin-top: 0;
-    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-    gap: 2rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: 1.75rem 1rem;
   }
   .sdetail .lists h3 {
     color: var(--navy);
@@ -1895,6 +1895,12 @@
   }
   .sgallery img {
     object-fit: cover;
+  }
+  @media (max-width: 560px) {
+    .service-dialog {
+      width: calc(100vw - 1rem);
+      max-height: 90dvh;
+    }
   }
   @media (max-width: 1000px) {
     .service-card-grid {
