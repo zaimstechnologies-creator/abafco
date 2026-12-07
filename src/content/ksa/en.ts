@@ -17,8 +17,8 @@ const nav: NavItem[] = [
   { href: "", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/capabilities", label: "Divisions" },
-  { href: "/projects", label: "Track record" },
+  { href: "/projects", label: "Projects" },
+  { href: "/clients", label: "Clients" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -432,7 +432,9 @@ export const content = {
     about: { title: "About us, Saudi Arabia", description: "Aswar Bawabat Alfiha Company: a Saudi limited liability company in Al Khobar supplying trucks, materials and site services." },
     services: { title: "Core services, Saudi Arabia", description: "Dump trucks, sand and aggregates, material delivery, sewerage works, civil works and steel tanks, waste and water, and site support." },
     capabilities: { title: "Specialist divisions, Saudi Arabia", description: "Waste management, sewage, RO water, steel tanks, EPC, civil engineering, supply, catering, technical supplies, equipment rental and logistics." },
-    projects: { title: "Track record, Saudi Arabia", description: "Contracts, purchase orders, recognition and clients of ABAFCO in Saudi Arabia." },
+    projects: { title: "Track record, Saudi Arabia", description: "Contracts, purchase orders and recognition for ABAFCO projects in Saudi Arabia." },
+    clients: { title: "Our clients, Saudi Arabia", description: "Organisations that have trusted ABAFCO across sectors and regions." },
+    compliance: { title: "Registration and compliance, Saudi Arabia", description: "ABAFCO's company registrations and official Saudi certificates." },
     contact: { title: "Contact, Saudi Arabia", description: "Send us the material, quantity and site location, or the service you need. Al Khobar, Eastern Province." },
   } satisfies Record<string, Meta>,
   nav,

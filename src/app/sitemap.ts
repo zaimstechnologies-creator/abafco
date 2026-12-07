@@ -10,6 +10,8 @@ const paths = [
   "/ksa/about",
   "/ksa/services",
   "/ksa/projects",
+  "/ksa/clients",
+  "/ksa/compliance",
   "/ksa/capabilities",
   "/ksa/contact",
   "/iraq",

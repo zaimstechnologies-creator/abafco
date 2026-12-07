@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getKsa, getShared } from "@/content";
-import { Cta, HeroDark, Section } from "@/components/site/blocks";
+import { Cta, Section } from "@/components/site/blocks";
 import { h, Over } from "@/components/site/ui";
-import { KsDoc, KsGallery } from "@/components/ksa/blocks";
+import { KsDoc, KsDocsHero, KsGallery } from "@/components/ksa/blocks";
 import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ksa/projects">): Promise<Metadata> {
@@ -24,13 +24,16 @@ export default async function KsaTrackRecord({ params }: PageProps<"/[lang]/ksa/
 
   return (
     <>
-      <HeroDark intro={p.hero} t={t}>
-        <div className="ks-pad" />
-      </HeroDark>
+      <KsDocsHero
+        over={p.hero.kicker}
+        title={p.hero.title}
+        lead={p.hero.body ?? ""}
+        docs={p.docs.map((d, k) => ({ id: `doc-${k + 1}`, label: d.title, image: d.image }))}
+      />
 
       <Section>
         {p.docs.map((d, k) => (
-          <KsDoc key={d.title} image={d.image} reverse={k % 2 === 1}>
+          <KsDoc key={d.title} id={`doc-${k + 1}`} image={d.image} reverse={k % 2 === 1}>
             <Over>{d.over}</Over>
             <h2 className="t-h2">{h(d.title)}</h2>
             <p className="t-lead" data-fx="">
@@ -46,23 +49,6 @@ export default async function KsaTrackRecord({ params }: PageProps<"/[lang]/ksa/
           <h2 className="t-h2">{h(p.gallery.title)}</h2>
         </div>
         <KsGallery items={p.gallery.items} />
-      </Section>
-
-      <Section>
-        <div className="head">
-          <Over>{p.clients.over}</Over>
-          <h2 className="t-h2">{h(p.clients.title)}</h2>
-          <p className="t-lead" data-fx="">
-            {p.clients.body}
-          </p>
-        </div>
-        <ul className="names" data-fx="kids">
-          {p.clients.names.map((n) => (
-            <li key={n}>
-              <bdi>{n}</bdi>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <Cta intro={c.quote} contact={c.contact} t={t} />

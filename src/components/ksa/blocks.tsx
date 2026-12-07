@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Block, Contact, Figure, Group, KImg, Line, Shared, Step } from "@/content/types";
 import { A, Arrow, h, T } from "@/components/site/ui";
+import { clientLogos } from "@/components/assets/images/ksa/clients";
 import "./ksa.css";
 
 /* KSA site building blocks. No numbered labels anywhere: order is shown by layout, lines and arrows. */
@@ -12,7 +13,7 @@ function Pic({ img, sizes, priority = false }: { img?: KImg; sizes: string; prio
   return <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} placeholder="blur" />;
 }
 
-/** Split hero: text on navy, photo filling the other half */
+/** Hero: text on a navy grid, the photo held in a framed portrait card */
 export function KsHero({
   over,
   title,
@@ -20,6 +21,7 @@ export function KsHero({
   image,
   ctas,
   meta,
+  facts,
 }: {
   over: string;
   title: string;
@@ -27,9 +29,11 @@ export function KsHero({
   image?: KImg;
   ctas?: { href: string; label: string; primary?: boolean }[];
   meta?: string[];
+  facts?: string[][];
 }) {
   return (
     <section className="ks-hero on-dark">
+      <div className="wrap ks-hero-in">
       <div className="ks-hero-text">
         <span className="t-over">{over}</span>
         <h1 className="t-h1 ks-display">{h(title)}</h1>
@@ -53,9 +57,22 @@ export function KsHero({
             ))}
           </ul>
         )}
+        {facts && (
+          <dl className="ks-facts" data-fx="kids">
+            {facts.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
-      <div className="ks-hero-img" data-fx="img">
-        <Pic img={image} sizes="(max-width: 900px) 100vw, 50vw" priority />
+      <div className="ks-hero-img">
+        <div className="ks-hero-pic" data-fx="img">
+          <Pic img={image} sizes="(max-width: 900px) 90vw, 440px" priority />
+        </div>
+      </div>
       </div>
     </section>
   );
@@ -328,10 +345,137 @@ export function KsGallery({ items }: { items: { caption: string; image?: KImg }[
   );
 }
 
-/** A scanned document shown whole on a white card */
-export function KsDoc({ image, children, reverse = false }: { image?: KImg; children: React.ReactNode; reverse?: boolean }) {
+/** Track record hero: light page, the real documents laid out like papers on a desk, each linking to its section */
+export function KsDocsHero({ over, title, lead, docs }: { over: string; title: string; lead: string; docs: { id: string; label: string; image?: KImg }[] }) {
   return (
-    <div className={`ks-doc${reverse ? " reverse" : ""}`}>
+    <section className="ks-dhero">
+      <div className="wrap ks-dhero-in">
+        <div className="ks-dhero-text">
+          <span className="t-over">{over}</span>
+          <h1 className="t-h1 ks-display">{h(title)}</h1>
+          <p className="t-lead" data-fx="">
+            {lead}
+          </p>
+        </div>
+        <div className="ks-dhero-desk" data-fx="kids">
+          {docs.map((d) => (
+            <a key={d.id} href={`#${d.id}`} className="ks-dhero-doc">
+              <span className="paper">
+                {d.image ? <Image src={d.image.src} alt={d.image.alt} sizes="(max-width: 900px) 60vw, 340px" placeholder="blur" priority /> : <span className="ks-blank" aria-hidden="true" />}
+              </span>
+              <span className="tag">
+                {d.label}
+                <Arrow />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** A client's official logo; falls back to the name in text if no logo is on file */
+function ClientLogo({ name, sizes }: { name: string; sizes: string }) {
+  const logo = clientLogos[name];
+  if (!logo) return <bdi className="ks-logo-name">{name}</bdi>;
+  return <Image src={logo} alt={name} sizes={sizes} />;
+}
+
+/** Client logos in a grid of white tiles */
+export function KsLogos({ names }: { names: string[] }) {
+  return (
+    <ul className="ks-logos" data-fx="kids">
+      {names.map((n) => (
+        <li key={n}>
+          <ClientLogo name={n} sizes="200px" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Clients hero: brand navy editorial page, wide headline over a gold rule, lead beside an index of the sectors served */
+export function KsClientsHero({ over, title, lead, sectors }: { over: string; title: string; lead: string; sectors: { title: string; items: string[] } }) {
+  return (
+    <section className="ks-chero on-dark">
+      <div className="wrap">
+        <span className="t-over">{over}</span>
+        <h1 className="t-h1 ks-display">{h(title)}</h1>
+        <div className="ks-chero-foot">
+          <p className="t-lead" data-fx="">
+            {lead}
+          </p>
+          <div data-fx="">
+            <h2 className="ks-chero-label">{sectors.title}</h2>
+            <ul className="ks-chero-index">
+              {sectors.items.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Compliance hero: white ledger page, every registration number on one navy record card */
+export function KsRecordHero({
+  over,
+  title,
+  lead,
+  cols,
+  rows,
+  address,
+}: {
+  over: string;
+  title: string;
+  lead: string;
+  cols: string[];
+  rows: string[][];
+  address: { label: string; text: string };
+}) {
+  return (
+    <section className="ks-rhero">
+      <div className="wrap ks-rhero-in">
+        <div className="ks-rhero-text">
+          <span className="t-over">{over}</span>
+          <h1 className="t-h1 ks-display">{h(title)}</h1>
+          <p className="t-lead" data-fx="">
+            {lead}
+          </p>
+        </div>
+        <div className="ks-record" data-fx="">
+          <div className="ks-record-top">
+            <span>{cols[0]}</span>
+            <span>{cols[1]}</span>
+          </div>
+          <dl>
+            {rows.map(([name, num, by]) => (
+              <div key={name}>
+                <dt>
+                  <b>{name}</b>
+                  <small>{by}</small>
+                </dt>
+                <dd dir="ltr">{num}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="addr">
+            <b>{address.label}</b>
+            {address.text}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** A scanned document shown whole on a white card */
+export function KsDoc({ image, children, reverse = false, id }: { image?: KImg; children: React.ReactNode; reverse?: boolean; id?: string }) {
+  return (
+    <div id={id} className={`ks-doc${reverse ? " reverse" : ""}`}>
       <div>{children}</div>
       <figure data-fx="">
         {image ? (

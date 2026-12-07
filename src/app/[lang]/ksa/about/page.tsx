@@ -5,8 +5,8 @@ import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getKsa, getShared } from "@/content";
 import { Cta, Section } from "@/components/site/blocks";
-import { h, Over } from "@/components/site/ui";
-import { KsFlow, KsHero, KsSplit, KsTable } from "@/components/ksa/blocks";
+import { A, Arrow, h, Over } from "@/components/site/ui";
+import { KsFlow, KsHero, KsSplit } from "@/components/ksa/blocks";
 import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ksa/about">): Promise<Metadata> {
@@ -25,7 +25,7 @@ export default async function KsaAbout({ params }: PageProps<"/[lang]/ksa/about"
 
   return (
     <>
-      <KsHero over={a.hero.over} title={a.hero.title} lead={a.hero.lead} image={a.hero.image} />
+      <KsHero over={a.hero.over} title={a.hero.title} lead={a.hero.lead} image={a.hero.image} facts={a.glance.rows.slice(2, 5)} />
 
       <Section>
         <div className="ks-story" data-fx="kids">
@@ -122,42 +122,17 @@ export default async function KsaAbout({ params }: PageProps<"/[lang]/ksa/about"
         </div>
       </Section>
 
-      <Section>
-        <div className="ks-reg">
-          <div>
-            <Over>{a.registration.over}</Over>
-            <h2 className="t-h2">{h(a.registration.title)}</h2>
-            <p className="lede" data-fx="">
-              {a.registration.body}
-            </p>
-            <p className="addr" data-fx="">
-              <b>{a.registration.address.label}</b>
-              {a.registration.address.text}
-            </p>
-          </div>
-          <KsTable cols={a.registration.cols} rows={a.registration.rows} />
-        </div>
-      </Section>
-
       <Section tone="surface">
         <div className="head">
-          <Over>{a.certs.over}</Over>
-          <h2 className="t-h2">{h(a.certs.title)}</h2>
+          <Over>{a.registration.over}</Over>
+          <h2 className="t-h2">{h(a.registration.title)}</h2>
           <p className="t-lead" data-fx="">
-            {a.certs.body}
+            {a.registration.body}
           </p>
-        </div>
-        <div className="ks-certs" data-fx="kids">
-          {a.certs.items.map((x) => (
-            <figure key={x.title}>
-              <div className="frame">
-                <Image src={x.image.src} alt={x.image.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 400px" placeholder="blur" />
-              </div>
-              <b>{x.title}</b>
-              <small lang={c.names.otherLang}>{x.ar}</small>
-              <small>{x.number}</small>
-            </figure>
-          ))}
+          <A href={`/${lang}/ksa/compliance`} className="btn btn-accent" data-fx="">
+            {a.registration.over}
+            <Arrow />
+          </A>
         </div>
       </Section>
 

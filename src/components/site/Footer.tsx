@@ -25,6 +25,7 @@ export function Footer({
   const year = 2026; // static: cacheComponents forbids new Date() in a prerendered component
   return (
     <footer className="footer">
+      <Image className="footer-mark" src={images.brand.abafcoLogo} alt="" aria-hidden="true" sizes="420px" />
       <div className="wrap">
         <div className="cols" data-fx="kids">
           <div>
@@ -80,10 +81,12 @@ export function Footer({
           </div>
         </div>
         <div className="bottom">
-          <span>
-            © {year} ABAFCO, {t.companyName}. {t.rights}
-          </span>
-          <span>{t.imageryNote}</span>
+          <div className="legal">
+            <span>
+              © {year} ABAFCO, {t.companyName}. {t.rights}
+            </span>
+            {t.imageryNote && <span>{t.imageryNote}</span>}
+          </div>
         </div>
       </div>
     </footer>

@@ -26,22 +26,28 @@ export default async function KsaContact({ params }: PageProps<"/[lang]/ksa/cont
 
   return (
     <>
-      <section className="ks-contact on-dark">
-        <div className="ks-contact-img">
-          <Image src={cp.image.src} alt="" fill sizes="100vw" priority placeholder="blur" />
-        </div>
-        <div className="wrap row">
-          <div>
-            <Over>{c.labels.contact}</Over>
-            <h1 className="t-h1">{h(cp.hero.title)}</h1>
-            <p className="t-lead" data-fx="">
-              {cp.hero.body as string}
-            </p>
-            <p className="addr" data-fx="">
-              {c.contact.location as string}
-            </p>
+      <section className="ks-cohero">
+        <div className="wrap">
+          <div className="ks-cohero-head">
+            <div>
+              <Over>{c.labels.contact}</Over>
+              <h1 className="t-h1 ks-display">{h(cp.hero.title)}</h1>
+            </div>
+            <div>
+              <p className="t-lead" data-fx="">
+                {cp.hero.body as string}
+              </p>
+              <p className="addr" data-fx="">
+                {c.contact.location as string}
+              </p>
+            </div>
           </div>
-          <KsContactCard contact={c.contact} extraEmail={c.extraEmail} t={t} />
+          <div className="ks-cohero-stage">
+            <div className="ks-cohero-img" data-fx="img">
+              <Image src={cp.image.src} alt={cp.image.alt} fill sizes="(max-width: 1320px) 100vw, 1240px" priority placeholder="blur" />
+            </div>
+            <KsContactCard contact={c.contact} extraEmail={c.extraEmail} t={t} />
+          </div>
         </div>
       </section>
 

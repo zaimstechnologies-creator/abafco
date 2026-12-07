@@ -153,6 +153,99 @@ export function Motion() {
           gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true } });
         });
 
+        /* ---------- Scroll-linked concepts ---------- */
+        const scrub = (trigger: Element, start = "top top", end = "bottom top") => ({ trigger, start, end, scrub: true });
+
+        // Reading progress: a gold line across the top fills as the page scrolls
+        all(".scroll-progress").forEach((bar) => {
+          gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
+        });
+
+        // Inner heroes: the text drifts up slower than the page and fades as you leave
+        all(".ks-hero-text, .ks-dhero-text, .ks-chero .wrap, .ks-rhero-text, .ks-cohero-head, .ph-services .wrap, .ph-projects .wrap, .ph-about .row").forEach((el) => {
+          const hero = el.closest("section") ?? el;
+          gsap.to(el, { yPercent: -12, autoAlpha: 0.15, ease: "none", scrollTrigger: scrub(hero, "top top", "bottom 20%") });
+        });
+
+        // About: photo card and its gold frame part ways as you scroll
+        all(".ks-hero-img").forEach((el) => {
+          const hero = el.closest("section")!;
+          gsap.fromTo(el, { y: 0, "--frame": "0rem" }, { y: -60, "--frame": "1.5rem", ease: "none", scrollTrigger: scrub(hero) });
+        });
+
+        // Projects: the papers on the desk fan apart
+        all(".ks-dhero-desk").forEach((el) => {
+          gsap.fromTo(el, { "--spread": 0 }, { "--spread": 1, ease: "none", scrollTrigger: scrub(el.closest("section")!, "top top", "bottom 30%") });
+        });
+
+        // Clients: the gold rule draws across, then the sector index arrives line by line
+        all(".ks-chero-foot").forEach((el) => {
+          gsap.set(el, { "--rule": 0 });
+          gsap.to(el, { "--rule": 1, duration: 1.6, ease: "expo.inOut", delay: 0.3 });
+          gsap.from(el.querySelectorAll(".ks-chero-index li"), { autoAlpha: 0, x: rtl ? -24 : 24, duration: 0.9, ease: EASE, stagger: 0.07, delay: 0.7, clearProps: CLEAR });
+        });
+
+        // Compliance: rows arrive in order and each number decodes digit by digit
+        all(".ks-record").forEach((card) => {
+          const rows = card.querySelectorAll("dl > div");
+          gsap.from(rows, { autoAlpha: 0, y: 14, duration: 0.7, ease: EASE, stagger: 0.09, delay: 0.4, clearProps: CLEAR });
+          card.querySelectorAll<HTMLElement>("dd").forEach((dd, k) => {
+            // Keep the real value on the element: a second run (revisit, dev re-mount) must not read a half-decoded one
+            const final = (dd.dataset.v ??= dd.textContent ?? "");
+            dd.textContent = final;
+            const state = { p: 0 };
+            gsap.to(state, {
+              p: 1,
+              duration: 1.1,
+              delay: 0.5 + k * 0.09,
+              ease: "power2.out",
+              onUpdate: () => {
+                const fixed = Math.floor(state.p * final.length);
+                dd.textContent = final.slice(0, fixed) + final.slice(fixed).replace(/[0-9A-Z]/g, () => String(Math.floor(Math.random() * 10)));
+              },
+              onComplete: () => void (dd.textContent = final),
+            });
+          });
+        });
+
+        // Contact: the photo strip widens from an inset frame to full width
+        all(".ks-cohero-img").forEach((el) => {
+          gsap.fromTo(el, { clipPath: "inset(0% 7% 0% 7% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 16px)", ease: "none", scrollTrigger: scrub(el, "top 95%", "center 55%") });
+        });
+
+        // Process steps: the joining line draws itself as you scroll through
+        all(".ks-flow").forEach((el) => {
+          gsap.fromTo(el, { "--flow": 0 }, { "--flow": 1, ease: "none", scrollTrigger: scrub(el, "top 85%", "bottom 55%") });
+        });
+
+        // Operations gallery: photos move at different speeds
+        all(".ks-gallery figure img").forEach((img, k) => {
+          const d = [6, 10, 4, 8, 12][k % 5];
+          gsap.fromTo(img, { yPercent: -d / 2, scale: 1.15 }, { yPercent: d / 2, scale: 1.15, ease: "none", scrollTrigger: scrub(img.closest("figure")!, "top bottom", "bottom top") });
+        });
+
+        // Photo bands: the picture moves slower than the page
+        all(".ks-banner-img img").forEach((img) => {
+          gsap.fromTo(img, { yPercent: -8, scale: 1.18 }, { yPercent: 8, scale: 1.18, ease: "none", scrollTrigger: scrub(img.closest("section")!, "top bottom", "bottom top") });
+        });
+
+        // Plain-number figures count up when they arrive (text like "SAR 7,000,000" or "24/7" is left as written)
+        all(".ks-stats dd").forEach((dd) => {
+          const m = (dd.dataset.v ??= dd.textContent ?? "").match(/^(\D{0,4})(\d{1,3}(?:,\d{3})*|\d+)(\+?%?)$/);
+          if (!m) return;
+          const target = Number(m[2].replace(/,/g, ""));
+          const state = { v: 0 };
+          dd.textContent = m[1] + "0" + m[3];
+          gsap.to(state, {
+            v: target,
+            duration: 1.8,
+            ease: "power3.out",
+            scrollTrigger: { trigger: dd, start: "top 90%", once: true },
+            onUpdate: () => void (dd.textContent = m[1] + Math.round(state.v).toLocaleString("en-US") + m[3]),
+            onComplete: () => void (dd.textContent = dd.dataset.v!),
+          });
+        });
+
         // Everything else marked data-fx: fade and lift, in batches
         const rest = all("[data-fx]").filter(
           (el) => !el.dataset.fx && !inHero(el) && !el.matches(".card, .project, .cta, .cert figure, .t-h1, .t-h2, .t-over"),
@@ -180,5 +273,5 @@ export function Motion() {
     { dependencies: [] },
   );
 
-  return null;
+  return <div className="scroll-progress" aria-hidden="true" />;
 }
