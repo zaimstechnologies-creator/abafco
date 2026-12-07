@@ -12,7 +12,7 @@ export const content: IraqContent = {
   tagline: "Engineering · Logistics · Infrastructure",
   meta: {
     home: {
-      title: "Iraq — Infrastructure, Logistics & Industrial Support",
+      title: "Iraq | Infrastructure, Logistics & Industrial Support",
       description:
         "ABAFCO provides tank construction, waste management, civil engineering, camps and life support, technical supplies, catering, fuel management, equipment rental, facility management and transport.",
     },
@@ -21,15 +21,15 @@ export const content: IraqContent = {
       description: "Vision, mission and core values of Aswar Bawabat Al-Fayhaa General Trading & Contracting Co. Ltd.",
     },
     services: {
-      title: "Services — Iraq",
+      title: "Services | Iraq",
       description: "A comprehensive suite of industrial services for the oil & gas, infrastructure, logistics and defense sectors.",
     },
     reach: {
-      title: "Reach — Iraq",
+      title: "Reach | Iraq",
       description: "Geographical reach and milestones of ABAFCO.",
     },
     contact: {
-      title: "Contact — Iraq",
+      title: "Contact | Iraq",
       description: "Head office in Basra, Iraq. Phone, email and address of ABAFCO.",
     },
   },

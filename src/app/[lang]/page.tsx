@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   if (!hasLocale(lang)) return {};
   const t = getShared(lang);
   return {
-    title: { absolute: `ABAFCO — ${t.companyName}` },
+    title: { absolute: `ABAFCO | ${t.companyName}` },
     description: `${t.selector.title} ${t.selector.subtitle}`,
     alternates: alternates(lang),
   };

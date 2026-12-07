@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const t = getShared(lang);
   return {
     metadataBase: new URL("http://localhost:3000"),
-    title: { default: t.companyName, template: `%s — ABAFCO` },
+    title: { default: t.companyName, template: `%s | ABAFCO` },
   };
 }
 

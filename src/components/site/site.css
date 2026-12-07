@@ -1731,10 +1731,12 @@
     top: 0;
     z-index: 1;
     display: flex;
+    flex: none;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1.5rem;
     padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    padding-block-end: 1rem;
     border-bottom: 1px solid var(--line);
     background: #fff;
   }
@@ -1765,6 +1767,7 @@
     flex: 1 1 auto;
     min-height: 0;
     padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    padding-block-start: 1.25rem;
     overflow-y: auto;
     overscroll-behavior: contain;
     overflow-anchor: none;
