@@ -3,45 +3,70 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getKsa, getShared } from "@/content";
-import { PageHero } from "@/components/sections/PageHero";
-import { ProjectCases } from "@/components/sections/ProjectCases";
-import { Recognition } from "@/components/sections/Recognition";
-import { ContactBand } from "@/components/sections/ContactBand";
-import { Reveal } from "@/components/motion/Reveal";
+import { Cta, HeroDark, Section } from "@/components/site/blocks";
+import { h, Over } from "@/components/site/ui";
+import { KsDoc, KsGallery } from "@/components/ksa/blocks";
+import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ksa/projects">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const c = getKsa(lang);
-  return pageMeta(lang, c.meta.projects, "/ksa/projects", c.projects.items[0].image.src);
+  return pageMeta(lang, c.meta.projects, "/ksa/projects", c.projects.gallery.items[0].image.src.src);
 }
 
-export default async function KsaProjects({ params }: PageProps<"/[lang]/ksa/projects">) {
+export default async function KsaTrackRecord({ params }: PageProps<"/[lang]/ksa/projects">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const c = getKsa(lang);
   const t = getShared(lang);
+  const p = c.projects;
 
   return (
     <>
-      <PageHero intro={c.projects.intro} pendingLabel={t.pendingLabel} illustrative={t.illustrative} />
-      <section className="bg-night pb-24 text-paper">
-        <Reveal className="container-site grid gap-px bg-paper/10 md:grid-cols-3">
-          {c.projects.segments.map((s) => (
-            <div key={s.title} data-reveal className="bg-night p-8 md:first:ps-0">
-              <h2 className="display text-2xl text-gold">{s.title}</h2>
-              <p className="mt-4 text-paper/70">{s.body}</p>
-            </div>
-          ))}
-        </Reveal>
-      </section>
-      <section className="py-8">
-        <div className="container-site">
-          <ProjectCases items={c.projects.items} t={t} />
+      <HeroDark intro={p.hero} t={t}>
+        <div className="ks-pad" />
+      </HeroDark>
+
+      <Section>
+        {p.docs.map((d, k) => (
+          <KsDoc key={d.title} image={d.image} reverse={k % 2 === 1}>
+            <Over>{d.over}</Over>
+            <h2 className="t-h2">{h(d.title)}</h2>
+            <p className="t-lead" data-fx="">
+              {d.body}
+            </p>
+          </KsDoc>
+        ))}
+      </Section>
+
+      <Section tone="surface">
+        <div className="head">
+          <Over>{p.gallery.over}</Over>
+          <h2 className="t-h2">{h(p.gallery.title)}</h2>
         </div>
-      </section>
-      <Recognition data={c.recognition} t={t} />
-      <ContactBand intro={c.contactIntro} contact={c.contact} t={t} />
+        <KsGallery items={p.gallery.items} />
+      </Section>
+
+      <Section>
+        <div className="head">
+          <Over>{p.clients.over}</Over>
+          <h2 className="t-h2">{h(p.clients.title)}</h2>
+          <p className="t-lead" data-fx="">
+            {p.clients.body}
+          </p>
+        </div>
+        <ul className="names" data-fx="kids">
+          {p.clients.names.map((n) => (
+            <li key={n}>
+              <bdi>{n}</bdi>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Cta intro={c.quote} contact={c.contact} t={t} />
+      <Motion />
     </>
   );
 }

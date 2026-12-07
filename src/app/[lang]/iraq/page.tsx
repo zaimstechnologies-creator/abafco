@@ -3,14 +3,12 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
-import { RegionHero } from "@/components/sections/RegionHero";
-import { SectionHead } from "@/components/sections/SectionHead";
-import { ServiceIndex } from "@/components/sections/ServiceIndex";
-import { VisionMission } from "@/components/sections/VisionMission";
-import { FactsGrid } from "@/components/sections/FactsGrid";
-import { ContactBand } from "@/components/sections/ContactBand";
-import { ClientList } from "@/components/sections/ClientList";
-import { LinkButton } from "@/components/ui/LinkButton";
+import type { Img } from "@/content/types";
+import { IqHero } from "@/components/site/IqHero";
+import { Cta, HeadRow, Section, ServiceCards } from "@/components/site/blocks";
+import { Names, VisionMission } from "@/components/site/rows";
+import { Checks, Head, h, More, Over, T } from "@/components/site/ui";
+import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/iraq">): Promise<Metadata> {
   const { lang } = await params;
@@ -25,58 +23,58 @@ export default async function IraqHome({ params }: PageProps<"/[lang]/iraq">) {
   const c = getIraq(lang);
   const t = getShared(lang);
   const base = `/${lang}/iraq`;
+  const withImage = c.services.items.filter((s): s is typeof s & { image: Img } => !!s.image);
+  const featured = withImage.filter((s) => s.id in c.heroServices);
 
   return (
     <>
-      <RegionHero
-        kicker={c.hero.kicker}
-        title={c.hero.title}
-        body={c.hero.body}
+      <IqHero
+        over={`${c.name} · ${c.place}`}
+        title={h(c.hero.title)}
+        lead={c.hero.body}
         image={c.hero.image}
-        illustrative={t.illustrative}
-        chapters={["tanks", "camps", "catering", "fuel"].flatMap((id) => {
-          const s = c.services.items.find((x) => x.id === id);
-          return s && typeof s.summary === "string" ? [{ label: s.title, statement: s.summary, image: s.image }] : [];
-        })}
-        scrollCue={t.selector.scrollCue}
-        exitTone="night"
-      >
-        <LinkButton href={`${base}/services`}>{t.explore}</LinkButton>
-      </RegionHero>
+       
+        primary={{ href: `${base}/services`, label: c.heroCtas.services }}
+        second={{ href: `${base}/contact`, label: c.heroCtas.contact }}
+        services={featured.map((s) => ({ href: `${base}/services#${s.id}`, title: s.title, note: c.heroServices[s.id], image: s.image }))}
+      />
 
-      <section className="bg-night py-24 text-paper sm:py-32">
-        <div className="container-site">
-          <SectionHead intro={c.about.intro} pendingLabel={t.pendingLabel} tone="dark" className="mb-20" />
+      <section className="section surface">
+        <div className="wrap split top">
+          <div>
+            <Over>{c.about.intro.kicker}</Over>
+            <h2 className="t-h2" style={{ marginTop: "1.25rem" }}>
+              {h(c.about.intro.title)}
+            </h2>
+            {c.about.intro.body && (
+              <p data-fx="" style={{ marginTop: "1.25rem" }}>
+                <T v={c.about.intro.body} label={t.pendingLabel} />
+              </p>
+            )}
+            <p style={{ marginTop: "2rem" }} data-fx="">
+              <More href={`${base}/about`}>{t.readMore}</More>
+            </p>
+          </div>
           <VisionMission about={c.about} />
         </div>
       </section>
 
-      <section className="bg-night-2 py-24 text-paper sm:py-32">
-        <div className="container-site">
-          <SectionHead intro={c.services.intro} pendingLabel={t.pendingLabel} tone="dark" className="mb-16" />
-          <ServiceIndex items={c.services.items} href={`${base}/services`} illustrative={t.illustrative} pendingLabel={t.pendingLabel} tone="dark" />
-        </div>
-      </section>
+      <Section>
+        <HeadRow over={c.services.intro.kicker} title={c.services.intro.title} action={{ href: `${base}/services`, label: t.viewAll }} />
+        <ServiceCards items={withImage} href={(s) => `${base}/services#${s.id}`} t={t} />
+      </Section>
 
-      <section className="bg-night py-24 text-paper sm:py-32">
-        <div className="container-site">
-          <SectionHead intro={c.figures.intro} pendingLabel={t.pendingLabel} tone="dark" className="mb-14" />
-          <FactsGrid items={c.figures.items} pendingLabel={t.pendingLabel} tone="dark" />
-          <div className="mt-14">
-            <LinkButton href={`${base}/reach`} variant="ghost-light">
-              {c.reach.intro.kicker}
-            </LinkButton>
-          </div>
+      <Section tone="surface">
+        <Head over={c.clients.intro.kicker} title={c.clients.intro.title} lead={c.clients.intro.body} pendingLabel={t.pendingLabel} />
+        <Names names={c.clients.names} />
+        <div className="split top" style={{ marginTop: "clamp(3rem, 2rem + 3vw, 4.5rem)" }}>
+          <h3 className="t-h3">{c.clients.whyLabel}</h3>
+          <Checks items={c.clients.why} pendingLabel={t.pendingLabel} />
         </div>
-      </section>
+      </Section>
 
-      <section className="bg-night-2 pt-24 pb-12 text-paper sm:pt-32 sm:pb-16">
-        <div className="container-site">
-          <ClientList clients={c.clients} pendingLabel={t.pendingLabel} />
-        </div>
-      </section>
-
-      <ContactBand intro={c.contactIntro} contact={c.contact} t={t} compactTop />
+      <Cta intro={c.contactIntro} contact={c.contact} t={t} />
+      <Motion />
     </>
   );
 }

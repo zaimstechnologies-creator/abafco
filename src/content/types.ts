@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 /**
  * Content model. Every factual string that is not verified by the owner or the
  * old site (docs/content-inventory.md) must be a `Pending` value, which renders
@@ -37,19 +38,6 @@ export type Service = {
   image?: Img;
 };
 
-export type Project = {
-  id: string;
-  segment: string;
-  title: string;
-  client: string;
-  location: Text;
-  status: Text;
-  summary: string;
-  listA: { title: string; items: string[] };
-  listB: { title: string; items: string[] };
-  image: Img;
-};
-
 export type Figure = { value: Text; label: string };
 
 export type Intro = { kicker: string; title: string; body?: Text };
@@ -60,14 +48,6 @@ export type Meta = { title: string; description: string };
 export type PageMeta<K extends string> = Record<K, Meta>;
 
 export type Cta = { label: string; href: string };
-
-export type HeroSlide = {
-  kicker: string;
-  title: string;
-  body: string;
-  image: Img;
-  cta: Cta;
-};
 
 /** Pieces every regional site has */
 export type RegionBase<K extends string> = {
@@ -80,34 +60,33 @@ export type RegionBase<K extends string> = {
   footerNote: string;
 };
 
-export type KsaContent = RegionBase<"home" | "about" | "services" | "projects" | "capabilities" | "contact"> & {
-  hero: HeroSlide[];
-  statement: { kicker: string; title: string; body: string };
-  about: {
-    intro: Intro;
-    image: Img;
-    points: string[];
-    partner: { title: string; body: string };
-    facts: Figure[];
-  };
-  services: { intro: Intro; items: Service[] };
-  projects: { intro: Intro; segments: { title: string; body: string }[]; items: Project[] };
-  recognition: {
-    intro: Intro;
-    certificate: { image: Img; caption: string };
-    pendingSlots: string[];
-  };
-  capabilities: {
-    intro: Intro;
-    image: Img;
-    pillars: { title: string; body: string }[];
-    items: Service[];
-  };
-  contactImage: Img;
+/* ---------- KSA site blocks (content from the 2026 KSA company profile PDF) ---------- */
+export type KImg = { src: StaticImageData; alt: string };
+export type Item = string | { term: string; text: string };
+export type Group = { title: string; items: Item[] };
+export type Step = { title: string; text: string };
+
+/** Detail blocks a service or division can carry */
+export type Block = {
+  title?: string;
+  body?: string;
+  groups?: Group[];
+  table?: { cols: string[]; rows: string[][] };
+  points?: Step[];
+  flow?: Step[];
+  pills?: string[];
+  stats?: Figure[];
+  note?: { label: string; text: Text };
 };
+/** One service or division: photo, heading, intro and any of the detail blocks */
+export type Line = Block & { id: string; nav: string; kicker: string; title: string; image?: KImg; wideImage?: boolean; more?: Block[] };
 
 export type IraqContent = RegionBase<"home" | "about" | "services" | "reach" | "contact"> & {
   hero: { kicker: string; title: string; body: string; image: Img };
+  /** Home hero: office city, the two buttons, and a short descriptor per featured service id */
+  place: string;
+  heroCtas: { services: string; contact: string };
+  heroServices: Record<string, string>;
   about: {
     intro: Intro;
     vision: string;
@@ -122,12 +101,6 @@ export type IraqContent = RegionBase<"home" | "about" | "services" | "reach" | "
   clients: { intro: Intro; names: string[]; whyLabel: string; why: string[] };
 };
 
-export type UaeContent = RegionBase<"home" | "about" | "services" | "contact"> & {
-  hero: { kicker: string; title: string; body: string; image: Img };
-  about: { intro: Intro; image: Img; facts: Figure[] };
-  services: { intro: Intro; image: Img; items: Service[] };
-};
-
 /** UI strings shared by all regions */
 export type Shared = {
   langName: string;
@@ -136,8 +109,8 @@ export type Shared = {
   menu: string;
   close: string;
   regionsLabel: string;
-  regionNames: Record<"ksa" | "iraq" | "uae", string>;
-  regionShort: Record<"ksa" | "iraq" | "uae", string>;
+  regionNames: Record<"ksa" | "iraq", string>;
+  regionShort: Record<"ksa" | "iraq", string>;
   requestQuote: string;
   whatsapp: string;
   email: string;
@@ -158,6 +131,12 @@ export type Shared = {
   status: string;
   segment: string;
   serviceLine: string;
+  /** KSA hero slideshow controls */
+  pause: string;
+  play: string;
+  serviceLines: string;
+  onlineForm: string;
+  company: string;
   notFoundTitle: string;
   notFoundBody: string;
   selector: {
@@ -166,7 +145,7 @@ export type Shared = {
     enter: string;
     /** Screen-reader description of the landing map */
     mapLabel: string;
-    sectors: Record<"ksa" | "iraq" | "uae", string>;
+    sectors: Record<"ksa" | "iraq", string>;
     scrollCue: string;
   };
 };

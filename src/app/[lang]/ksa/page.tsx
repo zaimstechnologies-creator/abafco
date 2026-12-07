@@ -3,22 +3,17 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getKsa, getShared } from "@/content";
-import { RegionHero } from "@/components/sections/RegionHero";
-import { SectionHead } from "@/components/sections/SectionHead";
-import { ServiceIndex } from "@/components/sections/ServiceIndex";
-import { ProjectStrip } from "@/components/sections/ProjectStrip";
-import { Recognition } from "@/components/sections/Recognition";
-import { ContactBand } from "@/components/sections/ContactBand";
-import { SplitLines } from "@/components/motion/SplitLines";
-import { Reveal } from "@/components/motion/Reveal";
-import { LinkButton } from "@/components/ui/LinkButton";
-import { Media } from "@/components/ui/Media";
+import { Cta, HeadRow, Section } from "@/components/site/blocks";
+import { h, Over } from "@/components/site/ui";
+import { KsBanner, KsCards, KsLines, KsSplit, KsStats } from "@/components/ksa/blocks";
+import { SaHero } from "@/components/site/SaHero";
+import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ksa">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const c = getKsa(lang);
-  return pageMeta(lang, c.meta.home, "/ksa", c.hero[0].image.src);
+  return pageMeta(lang, c.meta.home, "/ksa", c.home.hero.image.src.src);
 }
 
 export default async function KsaHome({ params }: PageProps<"/[lang]/ksa">) {
@@ -27,99 +22,58 @@ export default async function KsaHome({ params }: PageProps<"/[lang]/ksa">) {
   const c = getKsa(lang);
   const t = getShared(lang);
   const base = `/${lang}/ksa`;
+  const home = c.home;
+  // Original "Panorama" hero: one tab per service line, photo and first sentence from that service
+  const slides = home.lines.items.map((l, k) => {
+    const s = c.services.items.find((x) => l.href.endsWith(`#${x.id}`))!;
+    return { title: l.title, body: s.body!.split(/(?<=\.)\s/)[0], image: k === 0 ? home.hero.image : s.image! };
+  });
 
   return (
     <>
-      <RegionHero
-        kicker={c.name}
-        title={c.hero[0].title}
-        body={c.tagline}
-        image={c.hero[0].image}
-        illustrative={t.illustrative}
-        chapters={c.hero.map((s) => ({ label: s.kicker, statement: s.body, image: s.image }))}
-        scrollCue={t.selector.scrollCue}
-        exitTone="sand"
-      >
-        <LinkButton href={`${base}/contact`}>{t.requestQuote}</LinkButton>
-      </RegionHero>
+      <SaHero
+        over={home.hero.over}
+        title={home.hero.title}
+        lead={home.hero.lead}
+        quote={{ href: `${base}/contact`, label: t.requestQuote }}
+        second={{ href: `${base}/services`, label: c.labels.ourServices }}
+        slides={slides}
+        clientsLabel={c.projects.clients.over}
+        clients={c.projects.clients.names}
+        labels={{ pause: t.pause, play: t.play, tablist: t.serviceLines }}
+      />
 
-      {/* Statement */}
-      <section className="py-24 sm:py-36">
-        <div className="container-site grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-3">
-            <p data-reveal className="label text-navy">
-              {c.statement.kicker}
-            </p>
-          </Reveal>
-          <div className="lg:col-span-9">
-            <SplitLines>
-              <h2 className="display text-4xl sm:text-5xl lg:text-6xl">{c.statement.title}</h2>
-            </SplitLines>
-            <Reveal className="mt-10 grid gap-10 md:grid-cols-2">
-              <p data-reveal className="text-lg text-ink/75">
-                {c.statement.body}
-              </p>
-              <ul data-reveal className="space-y-3 border-t border-ink/15 pt-6 md:border-t-0 md:border-s md:ps-8 md:pt-0">
-                {c.about.points.map((p) => (
-                  <li key={p} className="flex gap-3 text-ink/80">
-                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 bg-gold" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal className="mt-10">
-              <span data-reveal className="inline-block">
-                <LinkButton href={`${base}/about`} variant="ghost-dark">
-                  {c.nav[1].label}
-                </LinkButton>
-              </span>
-            </Reveal>
-          </div>
+      <Section>
+        <KsSplit image={home.who.image}>
+          <Over>{home.who.over}</Over>
+          <h2 className="t-h2">{h(home.who.title)}</h2>
+          <p className="t-lead" data-fx="">
+            {home.who.body}
+          </p>
+          <KsStats items={home.figures} t={t} />
+        </KsSplit>
+      </Section>
+
+      <Section tone="surface">
+        <div className="head">
+          <Over>{home.lines.over}</Over>
+          <h2 className="t-h2">{h(home.lines.title)}</h2>
+          <p className="t-lead" data-fx="">
+            {home.lines.body}
+          </p>
         </div>
-      </section>
+        <KsLines items={home.lines.items.map((l) => ({ ...l, href: base + l.href }))} />
+      </Section>
 
-      {/* Services */}
-      <section className="bg-paper py-24 sm:py-32">
-        <div className="container-site">
-          <SectionHead intro={c.services.intro} pendingLabel={t.pendingLabel} className="mb-16" />
-          <ServiceIndex items={c.services.items} href={`${base}/services`} illustrative={t.illustrative} pendingLabel={t.pendingLabel} />
-          <div className="mt-12 flex flex-wrap gap-3">
-            <LinkButton href={`${base}/services`} variant="dark">
-              {t.viewAll}
-            </LinkButton>
-            <LinkButton href={`${base}/capabilities`} variant="ghost-dark">
-              {c.capabilities.intro.kicker}
-            </LinkButton>
-          </div>
-        </div>
-      </section>
+      <Section>
+        <HeadRow over={home.core.over} title={home.core.title} action={{ href: `${base}/services`, label: home.core.link }} />
+        <KsCards items={c.services.items} href={(l) => `${base}/services#${l.id}`} />
+      </Section>
 
-      {/* Projects */}
-      <section className="bg-night text-paper">
-        <div className="container-site pt-24 sm:pt-32">
-          <SectionHead intro={c.projects.intro} pendingLabel={t.pendingLabel} tone="dark" />
-        </div>
-        <div className="py-16">
-          <ProjectStrip
-            items={c.projects.items}
-            href={`${base}/projects`}
-            labels={{ client: t.client, status: t.status, illustrative: t.illustrative, pendingLabel: t.pendingLabel }}
-          />
-        </div>
-        <div className="container-site pb-24">
-          <LinkButton href={`${base}/projects`} variant="ghost-light">
-            {t.viewAll}
-          </LinkButton>
-        </div>
-      </section>
+      <KsBanner {...home.divisions} link={{ href: `${base}/capabilities`, label: home.divisions.link }} />
 
-      <Recognition data={c.recognition} t={t} />
-
-      {/* Image interlude */}
-      <Media img={c.about.image} label={t.illustrative} parallax className="h-[70svh]" />
-
-      <ContactBand intro={c.contactIntro} contact={c.contact} t={t} />
+      <Cta intro={home.cta} contact={c.contact} t={t} />
+      <Motion />
     </>
   );
 }

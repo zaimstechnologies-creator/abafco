@@ -1,0 +1,84 @@
+/* KSA site images, taken from the ABAFCO KSA company profile PDF (2026). */
+import catering from "./catering.jpg";
+import certChamber from "./cert-chamber.jpg";
+import certCommercialRegistration from "./cert-commercial-registration.jpg";
+import certGosi from "./cert-gosi.jpg";
+import certMisa from "./cert-misa.jpg";
+import certVat from "./cert-vat.jpg";
+import certZakat from "./cert-zakat.jpg";
+import civilEarthworks from "./civil-earthworks.jpg";
+import civilEngineering from "./civil-engineering.jpg";
+import contactSite from "./contact-site.jpg";
+import contactTruck from "./contact-truck.jpg";
+import coverDumpTruck from "./cover-dump-truck.jpg";
+import delivery from "./delivery.jpg";
+import deploymentSupport from "./deployment-support.jpg";
+import divisionsCrew from "./divisions-crew.jpg";
+import epc from "./epc.jpg";
+import equipmentRental from "./equipment-rental.jpg";
+import generalSupply from "./general-supply.jpg";
+import haulage from "./haulage.jpg";
+import khobarCoast from "./khobar-coast.jpg";
+import khobarFlyover from "./khobar-flyover.jpg";
+import materialsSand from "./materials-sand.jpg";
+import opsExcavator from "./ops-excavator.jpg";
+import opsHaulRoad from "./ops-haul-road.jpg";
+import opsQuarryUnload from "./ops-quarry-unload.jpg";
+import opsSandDelivery from "./ops-sand-delivery.jpg";
+import opsSandProcessing from "./ops-sand-processing.jpg";
+import roWater from "./ro-water.jpg";
+import sewage from "./sewage.jpg";
+import sewerageValve from "./sewerage-valve.jpg";
+import siteSupport from "./site-support.jpg";
+import steelTank from "./steel-tank.jpg";
+import technicalSupplies from "./technical-supplies.jpg";
+import towerCranes from "./tower-cranes.jpg";
+import trackContracts from "./track-contracts.jpg";
+import trackRecognition from "./track-recognition.jpg";
+import transportLogistics from "./transport-logistics.jpg";
+import waste from "./waste.jpg";
+import waterTanker from "./water-tanker.jpg";
+import whoTrucks from "./who-trucks.jpg";
+
+export const ksaImages = {
+  catering,
+  certChamber,
+  certCommercialRegistration,
+  certGosi,
+  certMisa,
+  certVat,
+  certZakat,
+  civilEarthworks,
+  civilEngineering,
+  contactSite,
+  contactTruck,
+  coverDumpTruck,
+  delivery,
+  deploymentSupport,
+  divisionsCrew,
+  epc,
+  equipmentRental,
+  generalSupply,
+  haulage,
+  khobarCoast,
+  khobarFlyover,
+  materialsSand,
+  opsExcavator,
+  opsHaulRoad,
+  opsQuarryUnload,
+  opsSandDelivery,
+  opsSandProcessing,
+  roWater,
+  sewage,
+  sewerageValve,
+  siteSupport,
+  steelTank,
+  technicalSupplies,
+  towerCranes,
+  trackContracts,
+  trackRecognition,
+  transportLogistics,
+  waste,
+  waterTanker,
+  whoTrucks,
+};

@@ -109,20 +109,6 @@ html.lenis body {
   }
 }
 
-/* Region hero: start states (RegionHero scrubs the scenes in).
-   These are also the reduced-motion / no-JS states: intro only. */
-[data-hero-photo]:not([data-hero-photo="0"]),
-[data-hero-chapter] {
-  opacity: 0;
-  visibility: hidden;
-}
-[data-hero-glyph] {
-  opacity: 0;
-}
-[data-hero-lid] {
-  transform: translateY(100%);
-}
-
 /* Landing map: pulsing ring on the head-office pin */
 @keyframes map-ping {
   0% {

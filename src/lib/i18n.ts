@@ -2,7 +2,7 @@ export const locales = ["en", "ar"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
-export const regions = ["ksa", "iraq", "uae"] as const;
+export const regions = ["ksa", "iraq"] as const;
 export type Region = (typeof regions)[number];
 
 export function hasLocale(value: string): value is Locale {

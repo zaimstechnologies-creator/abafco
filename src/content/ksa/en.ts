@@ -1,391 +1,652 @@
-import { pending, type KsaContent } from "../types";
-import { images } from "@/components/assets/images";
+import { pending, type Contact, type Figure, type Intro, type Line, type Meta, type NavItem, type Step } from "@/content/types";
+import { ksaImages as i } from "@/components/assets/images/ksa";
 
-/**
- * KSA — English. Source: the previous KSA English pages (home, services, projects),
- * see docs/content-inventory.md. Anything not on those pages is `pending(...)`.
+/*
+ * KSA site content (English), taken only from the ABAFCO KSA company profile PDF (2026).
+ * UAE references in the PDF are left out on purpose (owner's instruction: no UAE content).
  */
-export const content: KsaContent = {
-  name: "ABAFCO Saudi Arabia",
-  tagline: "Industrial supply, manpower and marine procurement — Eastern Province, KSA",
-  meta: {
-    home: {
-      title: "Saudi Arabia — Industrial Supply, Manpower & Marine",
-      description:
-        "ABAFCO supplies construction and industrial materials, skilled manpower, marine navigation systems and project procurement support across Saudi Arabia.",
-    },
-    about: {
-      title: "About ABAFCO Saudi Arabia",
-      description:
-        "A Saudi company based in the Eastern Province serving industrial, energy, marine and infrastructure clients.",
-    },
-    services: {
-      title: "Services — Saudi Arabia",
-      description:
-        "Construction material supply, oilfield supplies, marine systems, manpower, civil works support and project logistics in KSA.",
-    },
-    projects: {
-      title: "Projects — Saudi Arabia",
-      description: "Selected industrial, oilfield, power transmission and marine references in Saudi Arabia and the GCC.",
-    },
-    capabilities: {
-      title: "Capabilities — Saudi Arabia",
-      description: "Fourteen additional multi-sector service lines offered by ABAFCO in Saudi Arabia.",
-    },
-    contact: {
-      title: "Contact — Saudi Arabia",
-      description: "Request a quotation for materials, manpower or marine systems. Al Khobar, Eastern Province.",
-    },
-  },
-  nav: [
-    { href: "", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/services", label: "Services" },
-    { href: "/projects", label: "Projects" },
-    { href: "/capabilities", label: "Capabilities" },
-    { href: "/contact", label: "Contact" },
-  ],
-  hero: [
-    {
-      kicker: "Industrial & construction supply",
-      title: "Reliable material supply across Saudi Arabia",
-      body: "Steel, fencing, pipes, valves and engineered components for EPC contractors and industrial projects across the Kingdom.",
-      image: { src: images.ksa.heroSteelYard.src, alt: "Steel pipes and structural sections stacked in an industrial yard at golden hour" },
-      cta: { label: "View projects", href: "/projects" },
-    },
-    {
-      kicker: "Skilled manpower",
-      title: "Qualified workforce for oilfield & infrastructure",
-      body: "Skilled, semi-skilled and unskilled manpower for construction, oil and gas and infrastructure projects across Saudi Arabia.",
-      image: { src: images.ksa.manpowerSite.src, alt: "Aerial view of a large industrial construction site at dawn" },
-      cta: { label: "Request manpower", href: "/contact" },
-    },
-    {
-      kicker: "Marine & navigation",
-      title: "Radar and navigation system procurement",
-      body: "Supporting port authorities, shipyards and marine operators with radar upgrades and navigation systems aligned with international marine safety standards.",
-      image: { src: images.ksa.marineRadar.src, alt: "Marine radar antenna on a vessel mast at blue hour with port cranes behind" },
-      cta: { label: "Marine services", href: "/services#marine" },
-    },
-    {
-      kicker: "Project support & procurement",
-      title: "End-to-end project support, from sourcing to site",
-      body: "Sourcing, technical evaluation, inspection, documentation and logistics for industrial, marine and infrastructure projects in KSA.",
-      image: { src: images.ksa.logisticsTrucks.src, alt: "Flatbed trucks carrying pipe bundles on a desert highway" },
-      cta: { label: "Explore services", href: "/services" },
-    },
-  ],
-  statement: {
-    kicker: "About ABAFCO",
-    title: "A trusted partner in industrial supply, contracting and workforce solutions in KSA.",
-    body: "Aswar Bawabat Al-Fayhaa Co. (ABAFCO) is a Saudi company serving industrial, energy, marine and infrastructure clients from its base in the Eastern Province. We combine material supply, marine systems, manpower and project support tailored to EPC requirements.",
-  },
-  about: {
-    intro: {
-      kicker: "About ABAFCO Saudi Arabia",
-      title: "Industrial supply, contracting and workforce — from the Eastern Province.",
-      body: "Aswar Bawabat Al-Fayhaa Co. (ABAFCO) is a Saudi company serving industrial, energy, marine and infrastructure clients from its base in the Eastern Province. We provide integrated solutions that combine material supply, marine systems, manpower and project support tailored to EPC requirements.",
-    },
-    image: { src: images.ksa.aboutCoastline.src, alt: "Aerial view of an industrial zone and port on the Gulf coast" },
-    points: [
-      "Operational experience across Jubail and key industrial hubs in the Eastern Province.",
-      "Recognition from regional and international EPC and marine contractors.",
-      "Flexible sourcing from approved local and overseas manufacturers and stockists.",
-      "A dedicated project team following each order from enquiry, technical review and documentation to site delivery.",
-    ],
-    partner: {
-      title: "An extension of your procurement and project teams",
-      body: "ABAFCO works alongside EPC contractors, marine operators and industrial clients as a reliable extension of their procurement and project teams, supporting both local and regional projects.",
-    },
-    facts: [
-      { value: pending("Year established"), label: "Established" },
-      { value: pending("Commercial registration number"), label: "Commercial registration" },
-      { value: pending("Team size"), label: "Team" },
-      { value: "Al Khobar", label: "Head office" },
-    ],
-  },
-  services: {
-    intro: {
-      kicker: "Core service lines",
-      title: "Industrial supply, manpower and contracting — built around safe, timely execution.",
-      body: "ABAFCO supports EPC contractors, ship owners and industrial operators with a focused portfolio of industrial material supply, manpower services and project support.",
-    },
-    items: [
-      {
-        id: "materials",
-        title: "Construction Material Supply",
-        summary: "Cement, rebar, fencing systems, plywood, scaffolding and other site materials for civil, industrial and infrastructure projects across Saudi Arabia.",
-        image: { src: images.ksa.materialsYard.src, alt: "Construction materials yard with timber, pipes and steel stock" },
-      },
-      {
-        id: "oilfield",
-        title: "Industrial Equipment & Oilfield Supplies",
-        summary: "Pipes, valves, fittings and engineered steel items aligned with project specifications and client standards for oil and gas, utilities and industrial facilities.",
-        image: { src: images.ksa.valvesFlanges.src, alt: "Industrial gate valves and flanges on pallets in a warehouse" },
-      },
-      {
-        id: "marine",
-        title: "Marine & Navigation Systems",
-        summary: "Radar upgrades and navigation equipment supply for vessels, offshore units and port facilities, including compliant marine electronics and accessories.",
-        image: { src: images.ksa.marineRadar.src, alt: "Marine radar antenna on a vessel mast at blue hour" },
-      },
-      {
-        id: "manpower",
-        title: "Skilled & Unskilled Manpower",
-        summary: "Skilled, semi-skilled and general labour for construction, industrial, oilfield and shutdown projects, including supervisors and technicians.",
-        image: { src: images.ksa.manpowerSite.src, alt: "Aerial view of an industrial construction site at dawn" },
-      },
-      {
-        id: "civil",
-        title: "Contracting & Civil Works Support",
-        summary: "Temporary and permanent fencing, concrete foundations and associated civil works to support site safety, equipment installation and project progress.",
-        image: { src: images.ksa.substationFence.src, alt: "Chain-link security fence around an electrical substation in the desert" },
-      },
-      {
-        id: "logistics",
-        title: "Project Logistics & Procurement Support",
-        summary: "Coordination of sourcing, inspection, documentation and delivery to site, including international procurement and shipping support where required.",
-        image: { src: images.ksa.logisticsTrucks.src, alt: "Flatbed trucks carrying pipe bundles on a desert highway" },
-      },
-    ],
-  },
-  projects: {
-    intro: {
-      kicker: "Projects & case studies",
-      title: "Selected references — industrial, oilfield, power and marine.",
-      body: "A selection of projects that show our work in industrial, oilfield, power transmission and marine environments across Saudi Arabia and the wider GCC.",
-    },
-    segments: [
-      { title: "Steel, fencing & construction materials", body: "Industrial farms, substations, HVDC corridors and infrastructure works in the Eastern Province and across Saudi Arabia." },
-      { title: "Piping, valves & oilfield materials", body: "Carbon steel piping, valves, fittings and project-specific materials for energy, petrochemical and process-industry contractors." },
-      { title: "Navigation systems & skilled workforce", body: "Navigation upgrades for vessels and multi-discipline manpower for industrial, energy and marine projects." },
-    ],
-    items: [
-      {
-        id: "jubail",
-        segment: "Industrial / Infrastructure",
-        title: "Industrial material supply for farm & utility expansion",
-        client: "Green North Supply Co.",
-        location: "Jubail Industrial Area, Saudi Arabia",
-        status: "Completed",
-        summary: "ABAFCO supported the expansion of an industrial farm and utility facilities in Jubail, supplying carbon steel pipes, plates, fencing materials and accessories aligned with client specifications and timelines.",
-        listA: {
-          title: "Scope of supply",
-          items: ["Carbon steel pipe and flanges", "Steel plates and structural profiles", "Chain-link fencing systems and posts", "Concrete blocks and foundation accessories"],
-        },
-        listB: {
-          title: "ABAFCO role",
-          items: ["Sourcing from approved mills and stockists", "Matching technical specs to project requirements", "Coordinating inspection, documentation and delivery", "Optimising delivery batches to suit the site schedule"],
-        },
-        image: { src: images.ksa.projectJubail.src, alt: "Pipe bundles being loaded onto a trailer in an industrial area" },
-      },
-      {
-        id: "skec",
-        segment: "Oil & Gas / Manpower",
-        title: "Multi-discipline manpower support — ADNOC-linked EPC project",
-        client: "SK Engineering & Construction",
-        location: "GCC (ADNOC-linked project)",
-        status: "Ongoing / Repeat",
-        summary: "ABAFCO provided multi-discipline manpower for a large-scale EPC development in the energy sector. The client recognised our performance with an official Certificate of Recognition for safety, reliability and responsiveness.",
-        listA: {
-          title: "Key roles supplied",
-          items: ["Skilled technicians and supervisors", "General labour for construction support", "Safety assistants and permit coordinators", "Logistics and material handlers"],
-        },
-        listB: {
-          title: "Outcome",
-          items: ["Timely mobilisation and demobilisation of staff", "Positive HSE and performance feedback from the site team", "Formal Certificate of Recognition from SK E&C", "A strengthened relationship for future manpower phases"],
-        },
-        image: { src: images.ksa.projectEpc.src, alt: "Workers in silhouette at an energy-sector construction site at sunset" },
-      },
-      {
-        id: "hvdc",
-        segment: "Power Transmission / Infrastructure",
-        title: "Temporary & permanent fencing — HVDC transmission project",
-        client: "Desert Star Contracting",
-        location: "Eastern Province, KSA",
-        status: pending("Project status"),
-        summary: "ABAFCO supplied temporary and permanent fencing systems for a high-voltage DC transmission project, including design coordination, portable steel panels, chain-link sections and concrete foundations to secure the corridor.",
-        listA: {
-          title: "Scope components",
-          items: ["Portable steel fence panels and posts", "Chain-link fence with accessories", "Precast concrete bases and supports", "Fixings and site installation materials"],
-        },
-        listB: {
-          title: "Key deliverables",
-          items: ["Material compliance with project specifications", "Phased deliveries according to site priorities", "Coordination with the contractor's construction schedule", "Documentation for site and consultant approvals"],
-        },
-        image: { src: images.ksa.projectHvdc.src, alt: "Aerial view of a high-voltage transmission corridor across desert dunes" },
-      },
-      {
-        id: "msc",
-        segment: "Marine & Navigation",
-        title: "Navigation & radar system procurement — commercial vessels",
-        client: "MSC Shipping",
-        location: pending("Project location"),
-        status: "Notice to Award",
-        summary: "ABAFCO supported a shipping operator with the sourcing and proposal of marine radar and navigation packages for vessel upgrades: technical matching, liaison with international OEMs and consolidated commercial offers.",
-        listA: {
-          title: "ABAFCO involvement",
-          items: ["Collecting and reviewing vessel technical data", "Shortlisting suitable radar and navigation systems", "Coordinating OEM quotations and compliance notes", "Preparing consolidated commercial proposals"],
-        },
-        listB: {
-          title: "Value to client",
-          items: ["A single point of contact for multiple OEMs", "Clear comparison of options, costs and lead times", "Alignment with class and regulatory requirements", "Faster decisions for the vessel upgrade programme"],
-        },
-        image: { src: images.ksa.projectVessel.src, alt: "Aerial view of a container vessel at sea at dusk" },
-      },
-    ],
-  },
-  recognition: {
-    intro: {
-      kicker: "Quality & recognition",
-      title: "Recognised by the contractors we work with.",
-      body: "Our manpower and supply work has been recognised by regional and international contractors. Further certificates and approvals will be published here once confirmed.",
-    },
-    certificate: {
-      image: { src: images.ksa.certSkec.src, alt: "Certificate of Recognition issued to ABAFCO by SK Engineering & Construction" },
-      caption: "Certificate of Recognition — SK Engineering & Construction, 10 August 2021",
-    },
-    pendingSlots: ["Certificate or approval", "Certificate or approval"],
-  },
-  capabilities: {
-    intro: {
-      kicker: "Capabilities",
-      title: "Fourteen further service lines, across sectors.",
-      body: "Beyond our core industrial work, ABAFCO supports public and private clients with a broad portfolio of services — from aquaculture and mining to power, logistics, real estate, facility management and personal services.",
-    },
-    image: { src: images.ksa.capabilitiesZone.src, alt: "Aerial view of a mixed industrial zone on the Gulf coast" },
-    pillars: [
-      { title: "End-to-end support", body: "From extraction and production to logistics, operations and aftercare." },
-      { title: "Multi-sector expertise", body: "Aquaculture, mining, industrial, infrastructure, real estate and services." },
-      { title: "Flexible engagement", body: "Long-term contracts, project-based scopes or stand-alone support services." },
-    ],
-    items: [
-      {
-        id: "aquaculture",
-        title: "Aquaculture & Fisheries",
-        summary: "Practical services that connect production, operations and trading for marine and freshwater aquaculture projects.",
-        scope: ["Marine and freshwater fish farming support", "Fish breeding, rearing and harvesting operations", "Trading and supply support for aquaculture projects"],
-        applications: ["Commercial fish farms and hatcheries", "Integrated food supply and distribution chains", "Coastal and inland aquaculture developments"],
-        note: "Can be packaged with logistics, cold-chain and facility services.",
-      },
-      {
-        id: "mining",
-        title: "Mining, Quarrying & Industrial Minerals",
-        summary: "Field services combined with material supply and logistics for safe, efficient extraction and processing.",
-        scope: ["Operation of quarries and extraction sites", "Mining of metallic and non-metallic ores", "Support services for mining and raw-material supply"],
-        applications: ["Cement, aggregate and industrial mineral projects", "Feedstock supply for industrial plants", "Long-term quarrying concessions and leases"],
-        note: "Can be linked to transport, storage and environmental support.",
-      },
-      {
-        id: "metal",
-        title: "Metal & Mechanical Industries",
-        summary: "Support for metalworking, component manufacturing and light mechanical industries.",
-        scope: ["Metal fabrication and forming", "Manufacturing of machines, tools and industrial parts", "Light and special-purpose mechanical industries"],
-        applications: ["Industrial plants and workshops", "Custom mechanical assemblies and components", "Maintenance, modification and retrofit"],
-        note: "Can be combined with sourcing of raw materials, spares and tooling.",
-      },
-      {
-        id: "power",
-        title: "Power, Energy & Fuel Distribution",
-        summary: "Services that bridge generation, distribution and fuel logistics.",
-        scope: ["Power generation and energy supply services", "Electricity distribution and related support", "Gas, steam and hot-air supply systems", "Fuel and gas transportation through pipelines"],
-        applications: ["Industrial power plants and utility providers", "District energy, steam and hot-air systems", "Pipeline fuel distribution to industrial users"],
-        note: "Integration with civil, mechanical and control systems can be explored per project.",
-      },
-      {
-        id: "water",
-        title: "Water, Wastewater & Environmental Services",
-        summary: "Supply, operations and material recovery for water, wastewater and environmental responsibilities.",
-        scope: ["Potable and process water supply", "Design, operation and support of sewage and drainage systems", "Collection and transport of non-hazardous and hazardous waste", "Treatment, recycling and safe disposal of waste", "Recovery of materials from waste streams"],
-        applications: ["Municipal and industrial water systems", "Industrial estates, camps and remote facilities", "Environmental compliance and sustainability programmes"],
-        note: "Aligned with local regulations and client HSE frameworks.",
-      },
-      {
-        id: "civil-infra",
-        title: "Civil Construction & Infrastructure",
-        summary: "Coordinated, multi-discipline execution from buildings to infrastructure networks.",
-        scope: ["Residential, commercial and industrial buildings", "Roads, rail and infrastructure networks", "Special civil and industrial construction", "Demolition and site preparation", "Electrical, plumbing, HVAC and mechanical works", "Finishing, fit-out and completion"],
-        applications: ["Industrial plants, logistics hubs and warehouses", "Housing, commercial and mixed-use developments", "Infrastructure corridors and utility networks"],
-        note: "Can be integrated with material supply, manpower and logistics.",
-      },
-      {
-        id: "transport",
-        title: "Transport, Logistics & Storage",
-        summary: "Land, marine and logistics support to keep materials, equipment and people moving.",
-        scope: ["Land transport of passengers and freight", "Marine and coastal transport of passengers and cargo", "Inland waterway transport", "Air cargo and passenger transport support (with partners)", "Cargo handling, loading and warehousing"],
-        applications: ["Project logistics for EPC and industrial projects", "Workforce and crew movement between sites", "Storage and distribution for trading and supply"],
-        note: "Tailored to specific routes, timelines and cargo types.",
-      },
-      {
-        id: "accommodation",
-        title: "Accommodation, Catering & Hospitality",
-        summary: "Accommodation and catering designed for comfort, hygiene and operational continuity.",
-        scope: ["Short-term accommodation and camp services", "Staff, workforce and site-based accommodation", "Catering for events, camps and corporate clients", "Food and beverage service management"],
-        applications: ["Construction camps and industrial sites", "Corporate canteens and staff facilities", "Events, conferences and temporary deployments"],
-        note: "Can be integrated with facility management, cleaning and logistics.",
-      },
-      {
-        id: "travel",
-        title: "Travel, Tourism & Booking Services",
-        summary: "Travel coordination and booking support for business and leisure.",
-        scope: ["Travel agency services and itinerary support", "Tour operation and organised group trips", "Reservation and booking coordination"],
-        applications: ["Corporate travel for staff and executives", "Group tours and incentive trips", "Travel for project mobilisation and events"],
-        note: "Can be connected with accommodation and transport.",
-      },
-      {
-        id: "real-estate",
-        title: "Real Estate & Property Services",
-        summary: "Management of income-generating properties, aligned with owner and tenant expectations.",
-        scope: ["Leasing and management of owned or leased real estate", "Operational management of income-generating properties", "Contract-based and fee-based real-estate services"],
-        applications: ["Residential, commercial and mixed-use properties", "Industrial and logistics facilities", "Long-term leasing and portfolio management"],
-        note: "Can be combined with facility management and maintenance.",
-      },
-      {
-        id: "facility",
-        title: "Facility Management, Cleaning & Support",
-        summary: "Integrated facility services that keep buildings, sites and workplaces clean and efficient.",
-        scope: ["Integrated facility management", "General and industrial cleaning", "Landscaping and external maintenance", "Office support and document preparation", "Exhibitions, conferences and events", "B2B payment follow-up services", "Packing and packaging"],
-        applications: ["Offices, commercial centres and public facilities", "Industrial plants, warehouses and yards", "Events, exhibitions and temporary venues"],
-        note: "Packages can be customised to SLA, schedule and budget.",
-      },
-      {
-        id: "rental",
-        title: "Vehicles, Equipment & Asset Rental",
-        summary: "Flexible rental and leasing so clients can scale without heavy upfront investment.",
-        scope: ["Motor vehicles and commercial fleets", "Sports, leisure and entertainment equipment", "Machinery, tools and industrial equipment", "Leasing of real assets and selected licensed rights"],
-        applications: ["Project-based equipment mobilisation", "Temporary fleet expansion", "Events, sports and leisure deployments"],
-        note: "Terms defined by project duration and utilisation.",
-      },
-      {
-        id: "it",
-        title: "Technical, IT & Electronics Services",
-        summary: "Repair and maintenance that keeps IT and electronic systems running.",
-        scope: ["Computers and peripherals", "Telecommunication equipment", "Consumer electronics and electrical appliances"],
-        applications: ["Offices, shops and small businesses", "Residential and personal-use equipment", "Facility-wide IT and electronic assets"],
-        note: "Can be combined with facility management and on-site support.",
-      },
-      {
-        id: "laundry",
-        title: "Laundry & Personal Services",
-        summary: "Laundry and personal-care services for individuals, camps and facilities.",
-        scope: ["Laundry and dry-cleaning", "Carpet, upholstery and furnishing care", "Personal care and grooming services"],
-        applications: ["Staff housing, camps and residential buildings", "Hotels and serviced apartments", "Events, hospitality and VIP services"],
-        note: "Can be integrated into accommodation and facility packages.",
-      },
-    ],
-  },
-  contactIntro: {
-    kicker: "Get a quote",
-    title: "Share your material list, manpower requirement or marine scope.",
-    body: "Our team will respond with a tailored proposal aligned with your project schedule and specifications.",
-  },
-  contact: {
-    location: "Al Khobar, Eastern Province, Saudi Arabia",
-    email: "info@abaf.co",
-    phones: ["+966 53 510 9403"],
-    whatsapp: "966535109403",
-    quoteForm: "https://forms.gle/aj24xqQmDfx4VDzc9",
-  },
-  contactImage: { src: images.ksa.contactSkyline.src, alt: "Gulf coastal city skyline at dusk" },
-  footerNote: "Industrial supply, manpower and marine procurement in Saudi Arabia.",
+
+const contact: Contact = {
+  location: "Building 3761, Al Ishreen Street, Ath Thuqbah District, Al Khobar 34624, Saudi Arabia",
+  email: "info@abaf.co",
+  phones: ["+966 53 805 3384"],
+  quoteForm: "https://forms.gle/aj24xqQmDfx4VDzc9",
 };
+
+const nav: NavItem[] = [
+  { href: "", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/capabilities", label: "Divisions" },
+  { href: "/projects", label: "Track record" },
+  { href: "/contact", label: "Contact" },
+];
+
+const quote: Intro = {
+  kicker: "Request a quotation",
+  title: "Tell us what your project needs this week.",
+  body: "Send us the material, quantity and site location, or the service you need, and we will come back with a clear quotation and schedule.",
+};
+
+/* ---------------- Core services (profile pages 6 to 12) ---------------- */
+const services: Line[] = [
+  {
+    id: "haulage",
+    nav: "Dump trucks",
+    kicker: "Materials and haulage",
+    title: "Dump trucks that keep the haul moving, week after week",
+    body: "Our dump truck operation moves sand, aggregates, base course, fill and excavated material between quarries, stockpiles and project sites. We are currently hauling on live projects, working to weekly trip schedules agreed with each site team so the client always knows what is arriving and when.",
+    image: { src: i.haulage, alt: "Tipper truck and trailer on an earthworks site with soil stockpiles" },
+    groups: [
+      { title: "What we haul", items: ["Fine sand and fill sand", "Aggregates and base course", "Excavated soil and backfill", "Construction and demolition debris"] },
+      { title: "How we run it", items: ["Trip plan agreed per site, per week", "Every load recorded with a delivery note", "Licensed, site-inducted drivers", "Daily inspection of every truck"] },
+    ],
+    stats: [{ value: pending("trips per week"), label: "Regular capacity" }],
+    note: { label: "Fleet expansion", text: "We are adding our own dump trucks to the fleet. More owned capacity means higher weekly trip numbers and firmer scheduling for clients on long-running projects." },
+  },
+  {
+    id: "materials",
+    nav: "Sand and aggregates",
+    kicker: "Materials and haulage",
+    title: "The right material, to specification, delivered by our own trucks",
+    body: "We supply construction materials for road layers, building works and commercial requirements. Orders range from a single load for a commercial site to continuous supply scheduled against a road programme. Material is sourced from established quarries and graded to the project specification.",
+    image: { src: i.materialsSand, alt: "Stockpile of fine sand under a conveyor at a quarry" },
+    table: {
+      cols: ["Material", "Typical use", "Supplied for"],
+      rows: [
+        ["Fine sand", "Road layers, pipe bedding, backfill, block and plaster work", "Road projects, construction sites, commercial orders"],
+        ["Aggregates", "Concrete, asphalt, drainage layers, landscaping", "Contractors, batching plants, developers"],
+        ["Base course and subbase", "Road base, pavements, yards, platforms", "Road and infrastructure works"],
+        ["Fill material", "Site levelling, embankments, backfill", "Site preparation and earthworks"],
+      ],
+    },
+    points: [
+      { title: "Graded to spec", text: "Grading agreed before the first load." },
+      { title: "Scheduled supply", text: "Daily or weekly call-offs to suit the works." },
+      { title: "Documented", text: "Source and delivery records on request." },
+    ],
+  },
+  {
+    id: "delivery",
+    nav: "Transport and delivery",
+    kicker: "Materials and haulage",
+    title: "Deliveries planned around the site, not the depot",
+    body: "We transport materials, equipment and supplies to project sites for construction contractors and corporate clients. Each delivery is planned around site access, unloading space and working hours, so crews are not left waiting and gates are not blocked.",
+    image: { src: i.delivery, alt: "Dump truck parked on a muddy construction site beside an industrial building" },
+    groups: [
+      { title: "What we move", items: ["Bulk materials to site", "Steel, pipes and building materials by flatbed", "Plant and equipment by lowbed", "Water by tanker"] },
+      { title: "Who we deliver for", items: ["Main contractors and subcontractors", "Road and infrastructure projects", "Developers and facility managers", "Corporate and commercial clients"] },
+    ],
+    flow: [
+      { title: "Order", text: "Quantity, site location, access and timing confirmed." },
+      { title: "Schedule", text: "Truck, driver and delivery slot assigned." },
+      { title: "Deliver", text: "Unloaded on site and signed off with a delivery note." },
+    ],
+  },
+  {
+    id: "sewerage",
+    nav: "Sewerage works",
+    kicker: "Infrastructure and construction",
+    title: "Sewerage, from the first trench to the last tanker run",
+    body: "We build sewer networks as part of infrastructure and construction projects, and we keep existing systems working through scheduled and emergency tanker services.",
+    image: { src: i.sewerageValve, alt: "Blue gate valve on a water main in an open trench" },
+    groups: [
+      { title: "Network construction", items: ["Trench excavation, pipe laying and backfill", "Manholes and inspection chambers", "Property and building connections", "Septic tanks and soakaways", "Line testing, reinstatement and handover"] },
+      { title: "Tanker and maintenance services", items: ["Scheduled and emergency sewage collection", "Septic tank emptying and cleaning", "Sludge suction for camps and facilities", "Sewage removal from construction sites", "Disposal at authorised facilities, with records"] },
+    ],
+  },
+  {
+    id: "civil",
+    nav: "Civil works and steel tanks",
+    kicker: "Infrastructure and construction",
+    title: "Civil and earthworks",
+    body: "Site preparation and civil works for industrial, commercial and public projects, carried out with our own haulage and material supply behind them.",
+    image: { src: i.civilEarthworks, alt: "Aerial view of an excavator loading broken concrete into a dump truck" },
+    wideImage: true,
+    groups: [
+      {
+        title: "Civil works",
+        items: ["Site clearing and grading", "Excavation and compaction", "Subgrade, subbase and base layers", "Drainage and stormwater", "Concrete works and foundations", "Steel structures and PEB sheds"],
+      },
+    ],
+    more: [
+      {
+        title: "Fabrication and erection of above-ground tanks",
+        body: "Storage tanks for water, fuel and process liquids, designed and built to API 650 and API 620 and inspected before handover.",
+        pills: ["Fixed cone roof", "Dome roof", "Floating roof"],
+        flow: [
+          { title: "Design", text: "Design, material selection and foundation." },
+          { title: "Fabricate", text: "Plate fabrication and coating." },
+          { title: "Erect", text: "Erection, welding and fit-out." },
+          { title: "Test and hand over", text: "Weld inspection, hydrostatic test and handover." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "waste",
+    nav: "Waste collection",
+    kicker: "Environmental and water",
+    title: "Waste collection and removal",
+    body: "Collection programmes for construction sites, labour camps, industrial facilities and municipal contracts.",
+    image: { src: i.waste, alt: "Waste truck unloading mixed construction waste under a shade structure" },
+    groups: [{ title: "Services", items: ["Routine and scheduled collection", "Construction and demolition waste", "Skips and containers on site", "Segregation for recycling", "Disposal at authorised landfills"] }],
+  },
+  {
+    id: "water",
+    nav: "RO and potable water",
+    kicker: "Environmental and water",
+    title: "RO and potable water supply",
+    body: "Drinking and process water for camps, construction sites and industrial users, delivered and stored hygienically.",
+    image: { src: i.waterTanker, alt: "Water tanker spraying water along a site road" },
+    groups: [{ title: "Services", items: ["Bulk water delivery by tanker", "Mobile RO units for remote sites", "On-site storage and distribution", "Regular water quality testing", "Emergency and short-notice supply"] }],
+  },
+  {
+    id: "site-support",
+    nav: "Site support and supply",
+    kicker: "Site support and supply",
+    title: "Everything else a site needs to keep working",
+    body: "Plant, supplies and services that clients can add to a haulage or materials contract, or order on their own.",
+    image: { src: i.siteSupport, alt: "Yellow wheel loader on a sandy site at sunset" },
+    points: [
+      { title: "Equipment rental", text: "Excavators, loaders, graders, rollers, cranes, generators and light towers. With or without operators, on daily, weekly or monthly terms." },
+      { title: "Construction and general supply", text: "Cement, blocks, rebar, formwork, pipes and fittings, electrical and mechanical items, sourced and delivered to site." },
+      { title: "Safety and technical supply", text: "PPE, firefighting equipment, spill kits, site radios, temporary fencing and barriers for contractors and public projects." },
+      { title: "Catering and workforce transport", text: "Meals for camps and sites, prepared on site or delivered, plus buses and vehicles for daily crew movement." },
+    ],
+    note: { label: "One order, one invoice", text: "Combine trucks, materials, equipment and site services under a single ABAFCO purchase order and a single point of contact." },
+  },
+];
+
+/* ---------------- Specialist divisions (profile pages 13 to 28) ---------------- */
+const divisions: Line[] = [
+  {
+    id: "waste-management",
+    nav: "Waste management",
+    kicker: "Environmental services",
+    title: "End-to-end waste logistics for industry, municipalities and remote sites",
+    body: "Rapid urban and industrial growth across the GCC makes effective waste management more critical than ever. ABAFCO partners with oil refineries, construction zones, EPC contractors, municipalities and military field bases, delivering complete waste logistics with a firm focus on environmental responsibility and regulatory compliance. More than 200 trained personnel and a specialised fleet of 150+ vehicles keep daily operations running and emergency response ready, in line with ISO 14001, OSHA and regional municipal regulations.",
+    image: { src: i.waste, alt: "Waste truck unloading mixed construction waste under a shade structure" },
+    groups: [
+      {
+        title: "Service categories",
+        items: [
+          { term: "Routine and scheduled collection", text: "Daily, weekly and custom-frequency pickups across industrial zones and camps." },
+          { term: "Construction and demolition waste", text: "On-site segregation, heavy debris handling and landfill coordination." },
+          { term: "Hazardous waste logistics", text: "Medical, chemical and oil-based waste moved under strict containment." },
+          { term: "Sewage and septic", text: "Mechanical suction, sludge dewatering and septic tank maintenance." },
+          { term: "Camp and remote operations", text: "Integrated field waste support for military and exploration camps." },
+          { term: "Landfill and transfer stations", text: "Documentation, transport and authorised disposal." },
+          { term: "Recycling programmes", text: "Segregated recycling of plastics, paper, metals and organic waste." },
+          { term: "Compliance services", text: "Waste manifests, audit support and traceability reporting." },
+        ],
+      },
+      { title: "Fleet and equipment", items: ["Compactor trucks, 7 m³ to 18 m³", "Skip loaders and containers, 5 to 20 yd³", "Suction and sludge tankers with high-capacity vacuum systems", "Rear loaders with hydraulic bin lifts", "GPS route optimisation and RFID bin tracking", "Spill control kits and on-board safety equipment"] },
+      { title: "Tools, monitoring and reporting", items: ["RFID smart tags for container management", "Real-time GPS tracking for optimised routing", "Smart scheduling software for efficient pickups", "Waste audit dashboards and compliance documentation"] },
+      { title: "Compliance and safety", items: ["ISO 14001 environmental management", "OSHA hazard communication", "Municipality and Environment Authority certified", "PPE and spill response protocols", "Environmental impact reduction plans"] },
+      { title: "Clients we serve", items: ["Oil and gas fields and refineries", "EPC and civil contractors", "Military bases and government camps", "Hospitals and hazardous waste generators", "Urban municipalities"] },
+    ],
+    note: { label: "Vision 2030", text: "By combining GPS fleet monitoring, RFID-enabled bins and digital reporting with field expertise, ABAFCO supports the sustainability goals of Saudi Vision 2030." },
+  },
+  {
+    id: "sewage",
+    nav: "Sewage and wastewater",
+    kicker: "Environmental services",
+    title: "Safe, compliant sewage collection, transport and treatment",
+    body: "Our sewage division handles the collection, transportation and treatment of sewage water across urban, industrial and remote camp operations, with full traceability from pickup to disposal.",
+    image: { src: i.sewage, alt: "Blue gate valve on a pipeline in an open trench" },
+    groups: [
+      { title: "Service scope", items: ["Scheduled and emergency sewage collection", "Septic tank cleaning and maintenance", "Sludge suction and dewatering", "Wastewater treatment support, temporary and permanent", "Remote-site sewage for oil and gas, defence and construction camps", "Digital compliance documentation and traceability"] },
+      { title: "Fleet and equipment", items: ["High-capacity vacuum suction tankers", "Mobile sludge dewatering units", "GPS-monitored sewage trucks", "Confined space safety kits and emergency response systems"] },
+      { title: "Compliance and standards", items: ["Ministry of Environment, Water and Agriculture (MEWA) standards", "ISO 45001 occupational health and safety", "Aramco environmental and HSE guidelines", "PPE, confined space entry and spill containment procedures"] },
+      { title: "Who we serve", items: ["Municipalities and government projects", "Oil and gas fields and refineries", "Industrial zones and factories", "Construction and EPC contractors", "Defence camps and military bases", "Hospitals and hazardous waste generators"] },
+    ],
+  },
+  {
+    id: "ro-water",
+    nav: "RO water supply",
+    kicker: "Water",
+    title: "Reliable potable and process water, wherever the project is",
+    body: "ABAFCO supplies Reverse Osmosis (RO) water to industrial, commercial and remote operations across the Kingdom. Our water solutions meet the highest quality, safety and environmental standards, ensuring a consistent supply of potable and process water.",
+    image: { src: i.roWater, alt: "Stainless steel pipework and pump in a water treatment plant" },
+    groups: [
+      {
+        title: "Capabilities",
+        items: [
+          { term: "Bulk RO water supply", text: "Potable and process-grade water to camps, sites, oilfields and industrial zones." },
+          { term: "Mobile RO units", text: "Quick-deploy containerised systems for remote or emergency work." },
+          { term: "On-site production", text: "Temporary or permanent RO plants for long-term projects." },
+          { term: "Storage and distribution", text: "Tanker supply with safe, hygienic storage." },
+          { term: "Emergency response", text: "Rapid deployment for crisis and contingency needs." },
+        ],
+      },
+      { title: "Fleet and equipment", items: ["Hygienically maintained stainless steel RO tankers", "Containerised mobile RO plants, 50 to 500 m³/day", "Pumping and distribution systems with filtration", "Real-time water quality monitoring equipment"] },
+      { title: "Quality standards", items: ["MEWA approvals", "WHO and GCC drinking water standards", "ISO 22000 food safety and hygiene", "Regular water quality testing and reporting"] },
+      { title: "Target sectors", items: ["Oil and gas camps and refineries", "EPC and civil construction projects", "Remote camps and defence bases", "Municipal and industrial facilities", "Emergency and disaster relief operations"] },
+    ],
+  },
+  {
+    id: "steel-tanks",
+    nav: "Steel tanks",
+    kicker: "Engineering",
+    title: "Above-ground storage tanks built to API standards",
+    body: "ABAFCO designs, fabricates and erects above-ground storage tanks (ASTs) for the oil, gas, water and process industries. We build fixed and floating roof tanks to API 650, 620 and 653, delivering operational reliability and full regulatory compliance.",
+    image: { src: i.steelTank, alt: "Welder in a protective mask working with sparks flying" },
+    groups: [
+      { title: "Core capabilities", items: ["API 650 / 620 / 653 certified tank construction", "Fixed cone roof, dome roof and floating roof designs", "Stainless steel, carbon steel and clad materials", "Tanks for crude oil, fuel, chemicals and water", "Turnkey engineering, procurement and construction"] },
+      {
+        title: "Method, from site to commissioning",
+        items: [
+          { term: "Design and engineering", text: "3D modelling and stress analysis; seismic and wind-load calculations; materials to ASTM/API/ASME." },
+          { term: "Detailing", text: "Nozzle and manway layout; protective coating specification." },
+          { term: "Construction and erection", text: "Bottom plate laying and shell erection to proven methods." },
+          { term: "Inspection and commissioning", text: "RT weld testing, MPI, hydrostatic testing to API 650/653 and leak testing." },
+        ],
+      },
+    ],
+    more: [
+      {
+        title: "From 500 m³ diesel tanks to 100,000 m³ crude terminals",
+        body: "Every tank is engineered to API 650, 620 or 653 with precise allowance for seismic zones, temperature ranges and site conditions. Foam chambers, emergency vents and internal floating roofs make our tanks suitable for hazardous and non-hazardous service alike, and we ensure structural integrity, compliance and long-term reliability from design through commissioning.",
+        table: {
+          cols: ["Capacity", "Diameter", "Height", "Application"],
+          rows: [
+            ["500 m³", "8 m", "10 m", "Diesel storage"],
+            ["5,000 m³", "20 m", "15 m", "Crude oil terminal"],
+            ["15,000 m³", "35 m", "20 m", "Aviation fuel or chemicals"],
+            ["100,000 m³+", "80 m+", "20 m+", "National reserve and strategic use"],
+          ],
+        },
+        groups: [
+          { title: "Industry applications", items: ["Oil refineries and depots", "Petrochemical terminals", "Desalination plants", "Power and energy facilities", "Emergency firefighting water tanks"] },
+          { title: "Safety and compliance", items: ["Earthquake-resistant anchoring", "Lightning protection systems", "API 2000-compliant venting", "Foam systems for fire suppression"] },
+        ],
+      },
+    ],
+  },
+  {
+    id: "epc",
+    nav: "Integrated EPC",
+    kicker: "Engineering",
+    title: "One partner from concept to commissioning",
+    body: "ABAFCO offers complete Engineering, Procurement and Construction (EPC) services for bulk liquid storage systems. As a single-point provider with multidisciplinary project management, we coordinate every phase, from conceptual design and procurement logistics to civil and mechanical commissioning, delivering on time, within budget and to API/ASME standards.",
+    image: { src: i.epc, alt: "Engineer checking technical drawings beside a toolbox" },
+    groups: [
+      {
+        title: "Key EPC capabilities",
+        items: [
+          { term: "Design and FEED studies", text: "3D CAD and FEA analysis, foundation and ring wall design, piping and manifold layout." },
+          { term: "Procurement and fabrication", text: "Vendor sourcing, plate rolling, robotic welding and prefabricated panel delivery." },
+          { term: "Civil and mechanical construction", text: "Earthworks, pad compaction, anchor bolts, nozzle, ladder and railing fitment." },
+          { term: "Commissioning and handover", text: "UT/RT/MP testing, hydrostatic tests, HSE audit, calibration and documentation." },
+          { term: "Instrumentation and integration", text: "SCADA compatibility, tank gauging, floating roof seals and vents." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "civil-engineering",
+    nav: "Civil engineering",
+    kicker: "Construction",
+    title: "Greenfield and brownfield construction to international codes",
+    body: "ABAFCO delivers civil engineering and construction for industrial, commercial and defence infrastructure. Certified engineers, modern equipment and long field experience let us take on greenfield and brownfield projects in full compliance with international construction codes and safety standards.",
+    image: { src: i.civilEngineering, alt: "Workers in hard hats and high-visibility vests tying rebar on a concrete deck" },
+    groups: [
+      { title: "Our services", items: ["Site grading, surveying and earthworks", "Structural design and foundation engineering", "Concrete works: slabs, beams, retaining walls", "Drainage and stormwater systems", "Utility infrastructure: water, sewage, electrical", "Road and paving construction", "Industrial sheds and pre-engineered buildings", "Steel structure erection and cladding", "MEP works and fire safety installations"] },
+      { title: "Project scope", items: ["Industrial complexes", "Oil and gas installations", "Government and municipal buildings", "Storage yards and warehousing", "Border and security infrastructure"] },
+      { title: "Technical strengths", items: ["In-house CAD and structural design teams", "Licensed HSE engineers on site", "Modern surveying, excavation and formwork equipment", "Rapid mobilisation across regions", "ISO/QS quality assurance protocols"] },
+    ],
+  },
+  {
+    id: "general-supply",
+    nav: "General items supply",
+    kicker: "Supporting construction and oilfield projects",
+    title: "Everything a site needs, sourced and delivered on time",
+    body: "We supply construction sites, oilfields and industrial operations through a network of trusted manufacturers and distributors, ensuring timely delivery, competitive pricing and compliance with international quality standards.",
+    image: { src: i.generalSupply, alt: "Warehouse racking stocked with cartons and yellow parts bins" },
+    groups: [
+      { title: "Construction materials", items: ["Cement, aggregates, sand and building blocks", "Reinforcement and structural steel, rebar", "Scaffolding, shuttering plywood and formwork accessories", "Paints, coatings and waterproofing"] },
+      { title: "Oilfield and industrial consumables", items: ["Carbon and stainless steel pipes, fittings, flanges", "Valves, gaskets and seals", "Welding rods, electrodes and industrial fasteners", "Lubricants, greases and hydraulic oils"] },
+      { title: "Safety and PPE", items: ["Helmets, safety shoes, coveralls and gloves", "High-visibility jackets and harnesses", "Fire extinguishers, spill kits and first aid"] },
+      { title: "Electrical, mechanical and site support", items: ["Power cables, switches, sockets and control panels", "Motors, pumps, compressors and spares", "LED, flood and tower lighting", "Generators, light towers, water and fuel tanks", "Hand and power tools, temporary fencing and barriers"] },
+    ],
+  },
+  {
+    id: "catering",
+    nav: "Catering services",
+    kicker: "Camp and site support",
+    title: "Safe, nutritious meals at scale, on any site",
+    body: "ABAFCO provides large-scale catering that meets the nutritional and cultural needs of diverse workforces across industrial, defence and remote operations. We deliver safe, hygienic, timely meals with the flexibility to suit dietary preferences, religious requirements and operating conditions.",
+    image: { src: i.catering, alt: "Smiling chef in a black jacket and tall white hat" },
+    stats: [
+      { value: "Zero", label: "Foodborne illness incidents since inception" },
+      { value: "98%", label: "Average on-time delivery rate" },
+      { value: "Daily", label: "Inspections and digital dashboard reporting" },
+    ],
+    groups: [
+      {
+        title: "Core offerings and capabilities",
+        items: [
+          { term: "Bulk meal production", text: "Up to 25,000 meals per day across multiple kitchens." },
+          { term: "Menu customisation", text: "Arabic, Indian, Western, Continental and vegetarian options tailored to each site." },
+          { term: "Nutrition planning", text: "Balanced menus designed by qualified dieticians and food safety experts." },
+          { term: "Mobile and remote kitchens", text: "Deployable field kitchens for quick-serve or mess-style setups." },
+          { term: "Ration supply and food logistics", text: "Chilled and dry storage, transport and supply continuity." },
+          { term: "24/7 dining", text: "Shift-based service, midnight meals, hydration stations and snack counters." },
+        ],
+      },
+      { title: "Technical infrastructure", items: ["HACCP-compliant central kitchens", "ISO 22000 certified food safety management", "Hot and cold chain vans with temperature monitoring", "Steamers, combi-ovens and hot-holding units", "Pest-free storage and FIFO inventory", "Kitchen staff with food handling certification"] },
+      { title: "Safety and hygiene protocols", items: ["Daily sanitisation of all preparation zones", "Regular health checks for food handlers", "Monitoring of critical control points", "Colour-coded equipment against cross-contamination", "Strict allergen labelling and storage"] },
+      {
+        title: "Service models",
+        items: [
+          { term: "On-site catering", text: "Full meal production at the client location." },
+          { term: "Off-site catering", text: "Prepared in our central kitchen, delivered hot and fresh." },
+          { term: "Event and VIP catering", text: "High-standard presentation and international buffets." },
+        ],
+      },
+      { title: "Target sectors", items: ["Oil and gas camps and refineries", "Military and defence installations", "Remote construction projects", "Emergency response camps (UN/NGOs)", "Educational and government institutions"] },
+      { title: "Value-added services", items: ["Monthly health and nutrition campaigns", "Food waste management", "Kitchen design consultancy for new camps"] },
+    ],
+    note: { label: "Our promise", text: "With a deep understanding of logistics, dietary needs and cultural nuance, our catering division is a complete food service partner, delivering consistency, quality and satisfaction at scale." },
+  },
+  {
+    id: "technical-supplies",
+    nav: "Technical supplies",
+    kicker: "Public infrastructure solutions",
+    title: "Certified equipment for safety, security and continuity",
+    body: "ABAFCO supplies certified technical equipment and infrastructure solutions for public and commercial use, from surveillance and communications to emergency response. Products come from trusted manufacturers, fully compliant with safety and technical standards, and every order, whether tendered or direct, is backed by documentation, logistics and technical support.",
+    image: { src: i.technicalSupplies, alt: "Painted security camera sign on a weathered wall" },
+    groups: [
+      { title: "Communication and command", items: ["VHF/UHF radios (Motorola, Hytera and others)", "Emergency dispatch consoles and field units", "Satellite phones for remote operations", "Public address systems for evacuation zones"] },
+      { title: "Emergency response", items: ["Mobile lighting towers", "Portable generators, 5 to 125 kVA", "Rescue tools: cutters, spreaders, hydraulic jacks", "Search and rescue drones (commercial models)"] },
+      { title: "Perimeter protection", items: ["Portable fencing and vehicle barriers", "Anti-ram bollards and spike barriers", "Laser motion detectors and proximity sensors", "Night-vision surveillance systems"] },
+      { title: "Tactical and operational gear", items: ["Safety helmets, civilian-grade ballistic vests", "Tactical boots and non-military uniforms", "Civil-use riot shields and batons", "Weatherproof field tents and command posts"] },
+    ],
+    more: [
+      {
+        title: "Monitoring, fire control and vehicle-based solutions",
+        groups: [
+          { title: "Detection and monitoring", items: ["Civil-grade radiation detectors", "Gas leak detectors for H₂S, CH₄ and CO₂", "Seismic and vibration detection kits", "Air, water and soil monitoring kits"] },
+          { title: "Fire and hazard control", items: ["Portable and mounted foam suppression kits", "Mobile fire pump trailers", "Automatic extinguishing for kitchens and server rooms", "Fire blankets, extinguishers and PPE packs"] },
+          { title: "Vehicle-based equipment", items: ["Armoured cash vans (NIJ Level III)", "Remote response vehicles with surveillance towers", "Mobile command units on pickup or van chassis", "Utility trailers with generator, water or firefighting kit"] },
+          { title: "Technical highlights", items: ["Compliant with Civil Defence and MoI standards in KSA and Iraq", "OEM and ISO-certified brands", "Integration-ready with BMS and SCADA", "Configuration, pre-testing and on-site deployment", "Full documentation, data sheets and warranty"] },
+          { title: "Supply and delivery support", items: ["Pre-packaged delivery for rapid mobilisation", "Delivery to remote, guarded or restricted sites", "Export clearance, customs and import certification", "Installation supervision when required"] },
+          { title: "Ideal for", items: ["Public and government projects", "Civil defence infrastructure", "Oil and gas security zones", "Construction camps and field offices", "Municipal and smart city projects"] },
+        ],
+      },
+    ],
+  },
+  {
+    id: "equipment-rental",
+    nav: "Equipment rental",
+    kicker: "Plant and machinery",
+    title: "A modern fleet, ready when your project scales",
+    body: "Our rental division offers industrial and construction equipment on short and long terms for oil and gas, infrastructure, utilities and remote developments, so clients can scale quickly without the burden of ownership.",
+    image: { src: i.equipmentRental, alt: "Close view of a yellow wheel loader tyre and bucket on sand" },
+    groups: [
+      {
+        title: "Rental fleet",
+        items: [
+          { term: "Earthmoving", text: "Excavators, bulldozers, graders, backhoe loaders." },
+          { term: "Lifting", text: "Mobile cranes 25 to 200 t, boom trucks, forklifts, telehandlers." },
+          { term: "Transport", text: "Flatbeds, lowbeds, water and diesel tankers." },
+          { term: "Power", text: "Diesel generators 30 kVA to 1,000+ kVA, load banks." },
+          { term: "Lighting", text: "LED light towers for construction and emergency sites." },
+          { term: "Compaction", text: "Rollers and plate compactors." },
+          { term: "Site support", text: "Welding machines, compressors, pumps." },
+        ],
+      },
+      { title: "Scope of services", items: ["Rental with or without operators", "Full maintenance and technical support", "Mobilisation and demobilisation logistics", "On-site standby technicians for critical work", "24/7 emergency call-out"] },
+      { title: "Operational benefits", items: ["Well-maintained fleet, minimum downtime", "GPS-enabled usage tracking", "Replacement guarantee for breakdowns", "Flexible daily, weekly or monthly terms", "Scalable across multiple sites"] },
+    ],
+  },
+  {
+    id: "transport-logistics",
+    nav: "Transport and logistics",
+    kicker: "Logistics",
+    title: "From the first mile to the last, with precision",
+    body: "ABAFCO provides dependable, scalable and regionally compliant transport and logistics for construction, oil and gas, infrastructure and humanitarian projects, covering everything from goods movement to workforce transport.",
+    image: { src: i.transportLogistics, alt: "Aerial view of a container terminal with gantry cranes" },
+    groups: [
+      {
+        title: "Core transport solutions",
+        items: [
+          { term: "Heavy haulage", text: "Oversized equipment, machinery and pre-engineered structures." },
+          { term: "Flatbed and lowbed trailers", text: "Bulk cargo, steel, pipes and construction materials." },
+          { term: "Fuel and water tankers", text: "Compliant with Aramco safety guidelines." },
+          { term: "Tippers and dumpers", text: "Excavation, quarry and aggregate projects." },
+          { term: "Refrigerated trucks", text: "Temperature-controlled perishables and medicines." },
+        ],
+      },
+      { title: "Workforce mobility", items: ["Staff buses and minibuses", "4x4 and SUV fleets for rough terrain", "Driver-plus-vehicle service contracts"] },
+      { title: "Warehousing and distribution", items: ["Short and long-term storage", "Loading, unloading, palletising, repackaging", "GPS-monitored dispatching"] },
+      { title: "Logistics fleet", items: ["80+ light to heavy transport vehicles", "40+ drivers and logistics personnel", "Dispatch centres in KSA and Iraq", "GCC cross-border transport compliance"] },
+    ],
+  },
+];
+
+export const content = {
+  meta: {
+    home: { title: "Saudi Arabia: haulage, materials and infrastructure services", description: "Dump truck haulage, fine sand, aggregates and base course, sewerage works and site services for projects across the Kingdom. Al Khobar, Eastern Province." },
+    about: { title: "About us, Saudi Arabia", description: "Aswar Bawabat Alfiha Company: a Saudi limited liability company in Al Khobar supplying trucks, materials and site services." },
+    services: { title: "Core services, Saudi Arabia", description: "Dump trucks, sand and aggregates, material delivery, sewerage works, civil works and steel tanks, waste and water, and site support." },
+    capabilities: { title: "Specialist divisions, Saudi Arabia", description: "Waste management, sewage, RO water, steel tanks, EPC, civil engineering, supply, catering, technical supplies, equipment rental and logistics." },
+    projects: { title: "Track record, Saudi Arabia", description: "Contracts, purchase orders, recognition and clients of ABAFCO in Saudi Arabia." },
+    contact: { title: "Contact, Saudi Arabia", description: "Send us the material, quantity and site location, or the service you need. Al Khobar, Eastern Province." },
+  } satisfies Record<string, Meta>,
+  nav,
+  contact,
+  extraEmail: "ksa@abaf.co",
+  footerNote: "Haulage, materials and infrastructure services for projects across the Kingdom.",
+  /** Footer: legal name from the PDF; no "AI imagery" notice, the photos are the company's own */
+  footer: { companyName: "Aswar Bawabat Alfiha Company", imageryNote: "" },
+  labels: {
+    ourServices: "Our services",
+    vision: "Vision",
+    mission: "Mission",
+    values: "Values",
+    onThisPage: "On this page",
+    contact: "Contact",
+    address: "Address",
+    web: "Web",
+    cr: "CR",
+  },
+  /** Legal name in the page language, then in the other language */
+  names: { main: "Aswar Bawabat Alfiha Company", other: "شركة أسوار بوابة الفيحاء", otherLang: "ar" },
+  quote,
+
+  home: {
+    hero: {
+      over: "Aswar Bawabat Alfiha Company",
+      title: "Haulage, materials and infrastructure services for projects across the Kingdom",
+      lead: "We supply the trucks, materials and site services that keep road and construction work on programme.",
+      image: { src: i.coverDumpTruck, alt: "Large orange dump truck driving along a quarry haul road" },
+      meta: ["Al Khobar, Eastern Province", "CR 7051534308"],
+    },
+    who: {
+      over: "Who we are",
+      title: "We handle the groundwork that every project depends on.",
+      body: "Aswar Bawabat Alfiha Company (ABAFCO) is a Saudi limited liability company based in Al Khobar. We supply the trucks, materials and site services that keep road and construction work on programme: dump truck haulage, fine sand, aggregates and base course, sewerage works, and reliable delivery to site.",
+      image: { src: i.whoTrucks, alt: "Tipper truck and water tanker parked on a desert road" },
+    },
+    figures: [
+      { value: "50+", label: "Major projects" },
+      { value: "150", label: "Fleet units" },
+      { value: "500+", label: "Staff deployed" },
+    ] satisfies Figure[],
+    lines: {
+      over: "Scope of services",
+      title: "Four service lines, one point of contact.",
+      body: "Our work is organised around what a project needs from start to handover. Materials and haulage lead our offer. The other lines let clients add services without bringing in another supplier.",
+      items: [
+        { kicker: "Core business", title: "Materials and haulage", items: ["Dump trucks and heavy transport", "Fine sand supply", "Aggregates and base course", "Transport and material delivery"], href: "/services#haulage" },
+        { kicker: "Contracting", title: "Infrastructure and construction", items: ["Sewerage works", "Earthworks and site preparation", "Road layers and drainage", "Concrete and structural works", "Steel storage tanks"], href: "/services#sewerage" },
+        { kicker: "Site services", title: "Environmental and water", items: ["Waste collection and removal", "Sewage and septic tanker services", "RO and potable water supply"], href: "/services#waste" },
+        { kicker: "Project support", title: "Site support and supply", items: ["Equipment rental", "Construction and general supply", "Safety and technical supply", "Camp catering", "Workforce transport"], href: "/services#site-support" },
+      ],
+    },
+    core: { over: "Core services", title: "The trucks, materials and site services behind every programme.", link: "All core services" },
+    divisions: {
+      over: "Specialist divisions",
+      title: "Beyond haulage and materials",
+      body: "Environmental services, water, steel tanks, civil engineering, supply, catering, technical equipment, rental and logistics.",
+      image: { src: i.divisionsCrew, alt: "Site crew in hard hats standing on a concrete deck beside rebar mats" },
+      link: "Explore the divisions",
+    },
+    cta: {
+      kicker: "One order, one invoice",
+      title: "Combine trucks, materials, equipment and site services.",
+      body: "Under a single ABAFCO purchase order and a single point of contact.",
+    } satisfies Intro,
+  },
+
+  about: {
+    hero: {
+      over: "Who we are",
+      title: "We handle the groundwork that every project depends on",
+      lead: "Aswar Bawabat Alfiha Company (ABAFCO) is a Saudi limited liability company based in Al Khobar.",
+      image: { src: i.whoTrucks, alt: "Tipper truck and water tanker parked on a desert road" },
+    },
+    story: [
+      "We supply the trucks, materials and site services that keep road and construction work on programme: dump truck haulage, fine sand, aggregates and base course, sewerage works, and reliable delivery to site.",
+      "Alongside this core, we support projects with civil works, waste and sewage removal, water supply, equipment rental and general site supply, so a contractor can cover several needs through one accountable partner.",
+      "ABAFCO is registered with the Ministry of Investment and draws on the supplier network of an established trading group, combined with the speed of a local Eastern Province operator.",
+      "Our clients are main contractors, subcontractors, developers and facility owners who need materials on site on the day promised, in the quantity ordered, with paperwork that stands up to audit.",
+    ],
+    vision: "To be the first call for contractors in the Eastern Province when a project needs material moved, supplied or removed.",
+    mission: "To deliver every load, service and document on time, safely, and exactly as agreed with the client.",
+    values: ["Safety on every site", "Doing what we say", "Clear pricing and paperwork", "Respect for the environment", "Long-term partnerships"],
+    vmImage: { src: i.towerCranes, alt: "Building under construction wrapped in green safety netting with tower cranes" },
+    glance: {
+      over: "Company at a glance",
+      rows: [
+        ["Legal name", "Aswar Bawabat Alfiha Company"],
+        ["Legal form", "Limited Liability Company (single shareholder)"],
+        ["Commercial Registration", "7051534308"],
+        ["Registered capital", "SAR 7,000,000"],
+        ["Head office", "Ath Thuqbah District, Al Khobar"],
+        ["Licensed by", "Ministry of Commerce and Ministry of Investment (MISA)"],
+      ] as [string, string][],
+    },
+    where: {
+      over: "Where we work",
+      title: "Based in Al Khobar, working across the Kingdom",
+      body: "Our office and yard are in Al Khobar, close to the quarries, ports and main highways of the Eastern Province. This puts our trucks and crews within short reach of project sites in the region and gives us direct routes to projects further afield.",
+      note: "Registered and operating in the Kingdom of Saudi Arabia",
+      image: { src: i.khobarCoast, alt: "Al Khobar waterfront at sunset with city lights along the shore" },
+      image2: { src: i.khobarFlyover, alt: "Red truck crossing a highway flyover" },
+    },
+    how: {
+      over: "How we work",
+      title: "A simple way of working that clients can check at every step.",
+      steps: [
+        { title: "Understand", text: "Site visit or call to confirm quantities, access, timing and specification." },
+        { title: "Quote", text: "An itemised price with schedule and terms, and no hidden extras." },
+        { title: "Mobilise and deliver", text: "Trucks, crews and materials on site to plan, with progress reported daily." },
+        { title: "Document and close", text: "Delivery notes, trip records and VAT-compliant invoices that match the order." },
+      ] satisfies Step[],
+      hse: { title: "Health, safety and environment", items: ["PPE and toolbox talks on every site", "Pre-shift vehicle inspections", "Speed and load control on haul routes", "Spill kits carried on all tankers", "Waste and sewage taken only to authorised facilities"] },
+      sectors: { title: "Sectors we serve", items: ["Roads and infrastructure", "Construction and real estate", "Oil, gas and industrial", "Municipal and government", "Commercial and facility management", "Camps and remote sites"] },
+      vision2030: "Our work supports the infrastructure and construction programmes driving Saudi Vision 2030.",
+    },
+    registration: {
+      over: "Registration and compliance",
+      title: "Fully registered and ready to contract.",
+      body: "ABAFCO holds the registrations Saudi clients ask for at vendor onboarding. Copies of all certificates are available on request.",
+      cols: ["Registration", "Number", "Issued by"],
+      rows: [
+        ["Commercial Registration", "7051534308", "Ministry of Commerce"],
+        ["Investment Registration", "24925234634", "Ministry of Investment (MISA)"],
+        ["VAT Registration", "314204090200003", "Zakat, Tax and Customs Authority"],
+        ["Chamber of Commerce membership", "1133640", "Chamber of Commerce, Eastern Province"],
+        ["Social Insurance registration", "656936142", "GOSI"],
+        ["National Address", "EEDB3761", "Saudi Post (SPL)"],
+      ],
+      address: { label: "Registered address", text: "Building 3761, Al Ishreen Street, Ath Thuqbah District, Al Khobar 34624, Kingdom of Saudi Arabia" },
+    },
+    certs: {
+      over: "Official certificates",
+      title: "Original registration certificates.",
+      body: "Each certificate is issued by the relevant Saudi authority and carries its own QR code, so any client can scan and confirm its validity directly with the issuer.",
+      items: [
+        { title: "Commercial Registration", ar: "السجل التجاري", number: "CR 7051534308", image: { src: i.certCommercialRegistration, alt: "Commercial Registration certificate with QR code, Ministry of Commerce" } },
+        { title: "VAT Registration", ar: "شهادة ضريبة القيمة المضافة", number: "VAT 314204090200003", image: { src: i.certVat, alt: "VAT Registration certificate, Zakat, Tax and Customs Authority" } },
+        { title: "Zakat Certificate (ZATCA)", ar: "شهادة الزكاة", number: "No. 60001067746", image: { src: i.certZakat, alt: "Zakat certificate issued by ZATCA" } },
+        { title: "Investment Registration (MISA)", ar: "شهادة تسجيل الاستثمار", number: "IR 24925234634", image: { src: i.certMisa, alt: "Investment Registration certificate, Ministry of Investment" } },
+        { title: "Chamber of Commerce Membership", ar: "شهادة اشتراك الغرفة التجارية", number: "Membership 1133640", image: { src: i.certChamber, alt: "Chamber of Commerce membership certificate" } },
+        { title: "GOSI Certificate", ar: "شهادة التأمينات الاجتماعية", number: "Code 104065655", image: { src: i.certGosi, alt: "GOSI social insurance certificate" } },
+      ],
+    },
+  },
+
+  services: {
+    hero: {
+      kicker: "Core services",
+      title: "Trucks, materials and site services that keep work on programme.",
+      body: "Materials and haulage lead our offer. The other lines let clients add services without bringing in another supplier.",
+    } satisfies Intro,
+    items: services,
+  },
+
+  capabilities: {
+    hero: {
+      over: "Specialist divisions",
+      title: "The full range of ABAFCO capabilities",
+      body: "Environmental services, water, steel tanks, civil engineering, supply, catering, technical equipment, rental and logistics: the full range of ABAFCO capabilities across the region.",
+      image: { src: i.divisionsCrew, alt: "Site crew in hard hats standing on a concrete deck beside rebar mats" },
+    },
+    items: divisions,
+  },
+
+  projects: {
+    hero: {
+      kicker: "Track record",
+      title: "Contracts and purchase orders from leading operators.",
+      body: "A selection of awarded contracts and purchase orders for sewage collection, septic tank management and related services. Each document reflects the trust major operators place in ABAFCO to deliver critical environmental services on schedule.",
+    } satisfies Intro,
+    docs: [
+      {
+        over: "Our projects",
+        title: "Awarded contracts and purchase orders",
+        body: "An award of contract for sewage collection and septic tank management, alongside purchase orders from industrial and contracting clients.",
+        image: { src: i.trackContracts, alt: "Award of contract for sewage collection and septic tank management, and purchase orders from Arabian Gulf Industrial Supplies, Desert Star, Gulf North and Green North" },
+      },
+      {
+        over: "Recognition",
+        title: "Recognised by industry and government",
+        body: "Industrial purchase orders alongside certificates of recognition and appreciation, including recognition from SK Engineering and Construction and a certificate of appreciation from the Saudi Ministry of Health for our contribution to its health employment programme.",
+        image: { src: i.trackRecognition, alt: "SK Engineering and Construction certificate of recognition, MSC Shipping notice to award, and Ministry of Health certificate of appreciation" },
+      },
+    ],
+    gallery: {
+      over: "Operations in pictures",
+      title: "Haulage, loading and material handling in operation.",
+      items: [
+        { caption: "Unloading at the quarry", image: { src: i.opsQuarryUnload, alt: "White dump truck tipping its load at a quarry" } },
+        { caption: "Excavator loading on site", image: { src: i.opsExcavator, alt: "Excavator and articulated dump truck on an earthworks site" } },
+        { caption: "Sand delivery to stockpile", image: { src: i.opsSandDelivery, alt: "Tipper truck unloading sand beside a worker in red coveralls" } },
+        { caption: "Heavy haulage on quarry roads", image: { src: i.opsHaulRoad, alt: "Large haul truck on a quarry road" } },
+        { caption: "Sand processing and stockpiles", image: { src: i.opsSandProcessing, alt: "Conveyor and sand stockpiles at a processing plant" } },
+      ],
+    },
+    clients: {
+      over: "Our valued clients",
+      title: "Trusted by government bodies and global corporations.",
+      body: "Over the years ABAFCO has earned the trust of a diverse client base across many sectors and regions. These relationships reflect our consistent delivery of quality, safety and reliability, and our ability to serve organisations with complex, large-scale and mission-critical needs.",
+      names: ["OilServ", "JGC", "77 Group", "Lukoil", "Samsung Engineering", "Gazprom", "Halliburton", "Shell", "S.O.C.", "ExxonMobil", "Hyundai Engineering & Construction", "Fluor", "ALMCO", "Chemie-Tech", "PetroChina", "Daewoo E&C", "Eni", "Schlumberger"],
+    },
+  },
+
+  contactPage: {
+    hero: quote,
+    image: { src: i.contactTruck, alt: "Truck on an open highway under a blue sky" },
+    office: {
+      over: "Office",
+      title: "Visit us in Al Khobar",
+      image: { src: i.contactSite, alt: "Articulated dump truck, tanker and excavator on a hillside site" },
+    },
+  },
+};
+
+export type KsaContent = typeof content;

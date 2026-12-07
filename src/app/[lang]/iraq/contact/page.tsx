@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
-import { PageHero } from "@/components/sections/PageHero";
-import { ContactDetails } from "@/components/sections/ContactDetails";
+import { HeroContact } from "@/components/site/blocks";
+import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/iraq/contact">): Promise<Metadata> {
   const { lang } = await params;
@@ -21,12 +21,12 @@ export default async function IraqContact({ params }: PageProps<"/[lang]/iraq/co
 
   return (
     <>
-      <PageHero intro={c.contactIntro} pendingLabel={t.pendingLabel} image={c.hero.image} illustrative={t.illustrative} />
-      <section className="py-24 sm:py-32">
-        <div className="container-site">
-          <ContactDetails contact={c.contact} t={t} />
-        </div>
-      </section>
+      <HeroContact
+        intro={c.contactIntro}
+        contact={c.contact}
+        t={t}
+      />
+      <Motion />
     </>
   );
 }

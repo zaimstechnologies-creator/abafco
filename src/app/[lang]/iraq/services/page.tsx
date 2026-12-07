@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
-import { PageHero } from "@/components/sections/PageHero";
-import { ServiceDetails } from "@/components/sections/ServiceDetails";
-import { ContactBand } from "@/components/sections/ContactBand";
+import { Cta, HeroServices, Section } from "@/components/site/blocks";
+import { ServiceRows, TextCards } from "@/components/site/rows";
+import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/iraq/services">): Promise<Metadata> {
   const { lang } = await params;
@@ -19,16 +19,28 @@ export default async function IraqServices({ params }: PageProps<"/[lang]/iraq/s
   if (!hasLocale(lang)) notFound();
   const c = getIraq(lang);
   const t = getShared(lang);
+  const base = `/${lang}/iraq`;
+  const withImage = c.services.items.filter((s) => s.image);
+  const textOnly = c.services.items.filter((s) => !s.image);
 
   return (
     <>
-      <PageHero intro={c.services.intro} pendingLabel={t.pendingLabel} illustrative={t.illustrative} />
-      <section className="py-24 sm:py-32">
-        <div className="container-site">
-          <ServiceDetails items={c.services.items} t={t} />
-        </div>
-      </section>
-      <ContactBand intro={c.contactIntro} contact={c.contact} t={t} />
+      <HeroServices
+        intro={c.services.intro}
+        jump={c.services.items.map((s) => ({ id: s.id, label: s.title }))}
+        t={t}
+      />
+
+      <Section>
+        <ServiceRows items={withImage} cta={{ href: `${base}/contact`, label: c.heroCtas.contact }} t={t} />
+      </Section>
+
+      <Section tone="surface">
+        <TextCards items={textOnly} t={t} start={withImage.length} />
+      </Section>
+
+      <Cta intro={c.contactIntro} contact={c.contact} t={t} />
+      <Motion />
     </>
   );
 }

@@ -8,7 +8,7 @@ export default async function KsaLayout({ children, params }: LayoutProps<"/[lan
   if (!hasLocale(lang)) notFound();
   const c = getKsa(lang);
   return (
-    <RegionShell lang={lang} region="ksa" nav={c.nav} contact={c.contact} footerNote={c.footerNote}>
+    <RegionShell lang={lang} region="ksa" nav={c.nav} contact={c.contact} footerNote={c.footerNote} footerText={c.footer}>
       {children}
     </RegionShell>
   );

@@ -17,10 +17,6 @@ const paths = [
   "/iraq/services",
   "/iraq/reach",
   "/iraq/contact",
-  "/uae",
-  "/uae/about",
-  "/uae/services",
-  "/uae/contact",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

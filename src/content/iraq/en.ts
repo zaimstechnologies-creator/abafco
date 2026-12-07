@@ -5,7 +5,7 @@ import { images } from "@/components/assets/images";
  * Iraq — English. Sources: the previous Iraq page (docs/content-inventory.md) and
  * the 2026 company profile PDF (head office Basra): intro, vision, mission, the
  * service scopes, the added services, clients, "Why ABAFCO" and the address.
- * Milestone figures, catering capacity, pipeline scope and water supply are
+ * Milestones and catering capacity come from abaf.co (checked 2026-12-07). Pipeline scope and water supply are
  * unverified (the profile itself says so for the last two), so they are pending.
  */
 export const content: IraqContent = {
@@ -44,8 +44,16 @@ export const content: IraqContent = {
   hero: {
     kicker: "Engineering · Logistics · Infrastructure",
     title: "Infrastructure, logistics & industrial support services.",
-    body: "From tank construction to camps, catering and fuel, ABAFCO serves oil & gas, construction, infrastructure and defense operations — in urban and remote locations.",
+    body: "From tank construction to camps, catering and fuel, ABAFCO serves oil & gas, construction, infrastructure and defense operations in urban and remote locations.",
     image: { src: images.iraq.heroCampAerial.src, alt: "Top-down aerial view of a remote support camp in the desert" },
+  },
+  place: "Basra",
+  heroCtas: { services: "Explore services", contact: "Contact the Iraq team" },
+  heroServices: {
+    tanks: "API 650 / 620 / 653",
+    camps: "Turnkey life support",
+    catering: "HACCP-compliant kitchens",
+    fuel: "Supply and dispensing",
   },
   about: {
     intro: {
@@ -68,7 +76,7 @@ export const content: IraqContent = {
       {
         id: "tanks",
         title: "Steel Tank Construction",
-        summary: "Design, fabrication and erection of aboveground storage tanks for oil, gas and water — fixed cone, dome and floating roof tanks to API 650, 620 and 653.",
+        summary: "Design, fabrication and erection of aboveground storage tanks for oil, gas and water: fixed cone, dome and floating roof tanks to API 650, 620 and 653.",
         image: { src: images.iraq.tanks.src, alt: "Large white aboveground storage tanks at golden hour" },
       },
       {
@@ -100,7 +108,7 @@ export const content: IraqContent = {
         id: "catering",
         title: "Catering Services",
         summary: "Large-scale catering for industrial and remote sites from HACCP-compliant kitchens, with diverse, nutritious meals.",
-        scope: [pending("Daily meal capacity")],
+        scope: ["Capacity of up to 25,000 meals per day"],
         image: { src: images.iraq.catering.src, alt: "Industrial catering kitchen with chefs preparing trays of food" },
       },
       {
@@ -195,14 +203,12 @@ export const content: IraqContent = {
   figures: {
     intro: {
       kicker: "Milestones",
-      title: "Our track record.",
-      body: pending("Figures to be confirmed by ABAFCO before publication"),
+      title: "Key milestones.",
     },
     items: [
-      { value: pending("Number of countries"), label: "Countries" },
-      { value: pending("Major projects completed"), label: "Major projects completed" },
-      { value: pending("Fleet size"), label: "Fleet service units" },
-      { value: pending("Skilled staff deployed"), label: "Skilled staff deployed" },
+      { value: "50+", label: "Major projects completed" },
+      { value: "150+", label: "Fleet service units" },
+      { value: "500+", label: "Skilled staff deployed" },
     ],
   },
   reach: {
@@ -211,8 +217,8 @@ export const content: IraqContent = {
       title: "Serving key markets across the region.",
       body: "Our operations span a broad geographical network, so we can serve complex projects in both urban and remote areas.",
     },
-    countries: ["Iraq", "Saudi Arabia", "United Arab Emirates", "Oman", "Qatar"],
-    note: "Markets as listed on ABAFCO's previous website. Offices and hubs in each country are pending confirmation.",
+    countries: ["Iraq", "Saudi Arabia", "Oman", "Qatar"],
+    note: "Serving key markets with dedicated regional offices and operational hubs.",
   },
   clients: {
     intro: {

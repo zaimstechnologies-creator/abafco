@@ -3,11 +3,9 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
-import { PageHero } from "@/components/sections/PageHero";
-import { ReachList } from "@/components/sections/ReachList";
-import { SectionHead } from "@/components/sections/SectionHead";
-import { FactsGrid } from "@/components/sections/FactsGrid";
-import { ContactBand } from "@/components/sections/ContactBand";
+import { Cta, Facts, HeroDark, Section } from "@/components/site/blocks";
+import { Head, num } from "@/components/site/ui";
+import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/iraq/reach">): Promise<Metadata> {
   const { lang } = await params;
@@ -24,19 +22,25 @@ export default async function IraqReach({ params }: PageProps<"/[lang]/iraq/reac
 
   return (
     <>
-      <PageHero intro={c.reach.intro} pendingLabel={t.pendingLabel} image={c.services.items[8].image} illustrative={t.illustrative} />
-      <section className="bg-night py-24 text-paper sm:py-32">
-        <div className="container-site">
-          <ReachList reach={c.reach} />
-        </div>
-      </section>
-      <section className="bg-night-2 py-24 text-paper sm:py-32">
-        <div className="container-site">
-          <SectionHead intro={c.figures.intro} pendingLabel={t.pendingLabel} tone="dark" className="mb-14" />
-          <FactsGrid items={c.figures.items} pendingLabel={t.pendingLabel} tone="dark" />
-        </div>
-      </section>
-      <ContactBand intro={c.contactIntro} contact={c.contact} t={t} />
+      <HeroDark intro={c.reach.intro} t={t}>
+        <ul className="countries" data-fx="kids">
+          {c.reach.countries.map((name, i) => (
+            <li key={name}>
+              <i>{num(i)}</i>
+              <b>{name}</b>
+            </li>
+          ))}
+        </ul>
+        <p className="reach-note">{c.reach.note}</p>
+      </HeroDark>
+
+      <Section>
+        <Head over={c.figures.intro.kicker} title={c.figures.intro.title} lead={c.figures.intro.body} pendingLabel={t.pendingLabel} />
+        <Facts items={c.figures.items} t={t} four />
+      </Section>
+
+      <Cta intro={c.contactIntro} contact={c.contact} t={t} />
+      <Motion />
     </>
   );
 }

@@ -10,9 +10,8 @@ export const shared: Shared = {
   regionNames: {
     ksa: "المملكة العربية السعودية",
     iraq: "العراق",
-    uae: "الإمارات العربية المتحدة",
   },
-  regionShort: { ksa: "السعودية", iraq: "العراق", uae: "الإمارات" },
+  regionShort: { ksa: "السعودية", iraq: "العراق" },
   requestQuote: "اطلب عرض سعر",
   whatsapp: "واتساب",
   email: "البريد الإلكتروني",
@@ -34,6 +33,11 @@ export const shared: Shared = {
   status: "الحالة",
   segment: "القطاع",
   serviceLine: "خط الخدمة",
+  pause: "إيقاف العرض",
+  play: "تشغيل العرض",
+  serviceLines: "خطوط الخدمة",
+  onlineForm: "نموذج إلكتروني",
+  company: "الشركة",
   notFoundTitle: "الصفحة غير موجودة",
   notFoundBody: "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
   selector: {
@@ -44,7 +48,6 @@ export const shared: Shared = {
     sectors: {
       ksa: "توريد · قوى عاملة · بحري · لوجستيات",
       iraq: "خزانات · مخيمات · تموين · وقود · لوجستيات",
-      uae: "حضور إقليمي",
     },
     scrollCue: "مرّر للاستكشاف",
   },

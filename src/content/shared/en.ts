@@ -10,9 +10,8 @@ export const shared: Shared = {
   regionNames: {
     ksa: "Saudi Arabia",
     iraq: "Iraq",
-    uae: "United Arab Emirates",
   },
-  regionShort: { ksa: "KSA", iraq: "Iraq", uae: "UAE" },
+  regionShort: { ksa: "KSA", iraq: "Iraq" },
   requestQuote: "Request a quote",
   whatsapp: "WhatsApp",
   email: "Email",
@@ -34,6 +33,11 @@ export const shared: Shared = {
   status: "Status",
   segment: "Segment",
   serviceLine: "Service line",
+  pause: "Pause slideshow",
+  play: "Play slideshow",
+  serviceLines: "Service lines",
+  onlineForm: "Online form",
+  company: "Company",
   notFoundTitle: "Page not found",
   notFoundBody: "The page you are looking for does not exist or has moved.",
   selector: {
@@ -44,7 +48,6 @@ export const shared: Shared = {
     sectors: {
       ksa: "Supply · Manpower · Marine · Logistics",
       iraq: "Tanks · Camps · Catering · Fuel · Logistics",
-      uae: "Regional presence",
     },
     scrollCue: "Scroll to explore",
   },
