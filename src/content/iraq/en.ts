@@ -480,6 +480,7 @@ export const content: IraqContent = {
         title: "Equipment Rental Services",
         summary:
           "ABAFCO offers a broad and modern fleet of industrial and construction equipment available for short-term and long-term rental. Our Equipment Rental Division is structured to support a wide range of projects across oil & gas, infrastructure, utilities, and remote area developments, enabling clients to scale operations quickly and efficiently without the burden of ownership.",
+        image: { src: i.rentalEquipment.src, alt: "Yellow excavator working at a construction site" },
         cards: [
           { title: "Earthmoving Equipment", text: "Excavators, Bulldozers, Graders, Backhoe Loaders", image: { src: i.rentalEarthmoving.src, alt: "Yellow backhoe loader on a dirt mound" } },
           { title: "Lifting Equipment", text: "Mobile Cranes (25–200 tons), Boom Trucks, Forklifts, Telehandlers", image: { src: i.rentalLifting.src, alt: "Row of mobile cranes with booms raised" } },

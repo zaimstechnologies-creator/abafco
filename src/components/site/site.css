@@ -1560,12 +1560,15 @@
   }
   .service-card-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
+    align-items: stretch;
   }
   .service-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-width: 0;
     background: #fff;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -1645,6 +1648,7 @@
   }
   .service-card__summary {
     margin-top: 0.75rem;
+    margin-bottom: 1rem;
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
@@ -1652,7 +1656,7 @@
   }
   .service-card__scope {
     width: 100%;
-    margin-top: 1rem;
+    margin-top: 0;
     padding-top: 0.875rem;
     border-top: 1px solid var(--line);
   }
@@ -1669,8 +1673,9 @@
     font-size: 0.875rem;
   }
   .service-card__details-button {
-    width: 100%;
+    width: auto;
     margin-top: auto;
+    align-self: flex-start;
   }
   .service-card__toggle {
     display: grid;
@@ -1694,7 +1699,7 @@
   .service-card__contact {
     width: 100%;
     justify-content: center;
-    margin-top: 0.75rem;
+    margin-top: 1rem;
   }
   .service-card.no-image {
     grid-template-columns: minmax(0, 1fr);
@@ -1762,6 +1767,9 @@
     padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
     overflow-y: auto;
     overscroll-behavior: contain;
+    overflow-anchor: none;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
   }
   .service-dialog__summary {
     margin: 0 0 1.5rem;
@@ -1890,10 +1898,13 @@
   }
   @media (max-width: 1000px) {
     .service-card-grid {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 560px) {
+    .service-card-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .service-card {
       grid-template-columns: minmax(0, 1fr);
     }

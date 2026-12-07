@@ -23,6 +23,8 @@ import iraqFuelStation from "./iraq/fuel-station.jpg";
 import iraqHeroSkyline from "./iraq/hero-skyline.jpg";
 import iraqRentalCompaction from "./iraq/rental-compaction.jpg";
 import iraqRentalEarthmoving from "./iraq/rental-earthmoving.jpg";
+// Unsplash photo by user user: https://unsplash.com/photos/yellow-excavator-digging-dirt-against-a-blue-sky-OyI1n2iR52c
+import iraqRentalEquipment from "./iraq/rental-equipment-unsplash.jpg";
 import iraqRentalLifting from "./iraq/rental-lifting.jpg";
 import iraqRentalLighting from "./iraq/rental-lighting.jpg";
 import iraqRentalPower from "./iraq/rental-power.jpg";
@@ -71,6 +73,7 @@ export const images = {
     heroSkyline: iraqHeroSkyline,
     rentalCompaction: iraqRentalCompaction,
     rentalEarthmoving: iraqRentalEarthmoving,
+    rentalEquipment: iraqRentalEquipment,
     rentalLifting: iraqRentalLifting,
     rentalLighting: iraqRentalLighting,
     rentalPower: iraqRentalPower,

@@ -6,12 +6,20 @@ import { A, Arrow, Checks, h, num, Photo, T } from "./ui";
 
 export function IraqServiceCards({ items, cta, t, start = 0 }: { items: Service[]; cta: { href: string; label: string }; t: Shared; start?: number }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const summaryId = useId();
   const [activeService, setActiveService] = useState<Service | null>(null);
 
   useEffect(() => {
-    if (activeService && !dialogRef.current?.open) dialogRef.current?.showModal();
+    if (!activeService) return;
+    if (!dialogRef.current?.open) dialogRef.current?.showModal();
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    return () => {
+      document.documentElement.style.overflow = previousOverflow;
+    };
   }, [activeService]);
 
   const closeDialog = () => dialogRef.current?.close();
@@ -64,6 +72,7 @@ export function IraqServiceCards({ items, cta, t, start = 0 }: { items: Service[
       <dialog
         ref={dialogRef}
         className="service-dialog"
+        data-lenis-prevent
         aria-labelledby={titleId}
         aria-describedby={summaryId}
         onClose={() => setActiveService(null)}
@@ -92,7 +101,7 @@ export function IraqServiceCards({ items, cta, t, start = 0 }: { items: Service[
                 <span aria-hidden="true">×</span>
               </button>
             </header>
-            <div className="service-dialog__scroll">
+            <div ref={scrollRef} className="service-dialog__scroll" data-lenis-prevent>
               <p id={summaryId} className="service-dialog__summary">
                 <T v={activeService.summary} label={t.pendingLabel} />
               </p>
