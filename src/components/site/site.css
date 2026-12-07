@@ -1592,6 +1592,131 @@
   .srow .btn {
     margin-top: 2rem;
   }
+  .srow.solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .srow.solo > div:first-child {
+    max-width: 48rem;
+  }
+  /* Detail under a service row, full width (Iraq services, from the company profile) */
+  .sdetail {
+    grid-column: 1 / -1;
+    order: 3;
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    padding-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+  .sdetail-text {
+    columns: 2 22rem;
+    column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+  }
+  .sdetail-text p {
+    margin: 0 0 1rem;
+    break-inside: avoid;
+    color: var(--text);
+  }
+  .sdetail .lists {
+    margin-top: 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: 2rem 2.5rem;
+  }
+  .sdetail .lists h3 {
+    color: var(--navy);
+  }
+  .sdetail .lists b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .snote {
+    margin: 0;
+    max-width: 52rem;
+    font-style: italic;
+    color: var(--ink);
+    border-inline-start: 3px solid var(--gold);
+    padding-inline-start: 1.125rem;
+  }
+  .scards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 100%), 1fr));
+    gap: 1rem;
+  }
+  .scards li {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+  .scards .pic {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 0.375rem;
+  }
+  .scards .pic img {
+    object-fit: cover;
+  }
+  .scards b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .stable h3 {
+    font-size: 1rem;
+    color: var(--navy);
+  }
+  .stable .scroll {
+    margin-top: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .stable table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .stable th,
+  .stable td {
+    text-align: start;
+    padding: 0.875rem 1.125rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .stable thead th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+  }
+  .stable tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .stable tbody th {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sgallery {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+    gap: 1rem;
+  }
+  .sgallery li {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .sgallery img {
+    object-fit: cover;
+  }
   @media (max-width: 900px) {
     .srow {
       grid-template-columns: 1fr;

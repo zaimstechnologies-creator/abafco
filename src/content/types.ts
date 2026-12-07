@@ -36,6 +36,12 @@ export type Service = {
   applications?: Text[];
   note?: string;
   image?: Img;
+  /** Detail from the company profile: titled lists, a table, photo cards and extra photos */
+  paragraphs?: string[];
+  groups?: { title: string; items: Item[] }[];
+  table?: { title: string; cols: string[]; rows: string[][] };
+  cards?: { title: string; text: string; image: Img }[];
+  gallery?: Img[];
 };
 
 export type Figure = { value: Text; label: string };
@@ -95,12 +101,14 @@ export type IraqContent = RegionBase<"home" | "about" | "services" | "reach" | "
     mission: string;
     values: string[];
     labels: { vision: string; mission: string; values: string };
+    image: Img;
   };
-  services: { intro: Intro; items: Service[] };
+  /** `more`: the profile's second services paragraph, shown above the rows */
+  services: { intro: Intro; more: string; items: Service[] };
   figures: { intro: Intro; items: Figure[] };
   reach: { intro: Intro; countries: string[]; note: string };
-  /** From the 2026 company profile (PDF): client references and "Why ABAFCO" */
-  clients: { intro: Intro; names: string[]; whyLabel: string; why: string[] };
+  /** From the 2026 company profile (PDF): client references */
+  clients: { intro: Intro; names: string[] };
 };
 
 /** UI strings shared by all regions */

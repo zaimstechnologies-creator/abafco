@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/iraq/reach
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const c = getIraq(lang);
-  return pageMeta(lang, c.meta.reach, "/iraq/reach", c.services.items[8].image?.src);
+  return pageMeta(lang, c.meta.reach, "/iraq/reach", c.hero.image.src);
 }
 
 export default async function IraqReach({ params }: PageProps<"/[lang]/iraq/reach">) {

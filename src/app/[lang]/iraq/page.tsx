@@ -7,7 +7,7 @@ import type { Img } from "@/content/types";
 import { IqHero } from "@/components/site/IqHero";
 import { Cta, HeadRow, Section, ServiceCards } from "@/components/site/blocks";
 import { Names, VisionMission } from "@/components/site/rows";
-import { Checks, Head, h, More, Over, T } from "@/components/site/ui";
+import { Head, h, More, Over, T } from "@/components/site/ui";
 import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/iraq">): Promise<Metadata> {
@@ -67,10 +67,6 @@ export default async function IraqHome({ params }: PageProps<"/[lang]/iraq">) {
       <Section tone="surface">
         <Head over={c.clients.intro.kicker} title={c.clients.intro.title} lead={c.clients.intro.body} pendingLabel={t.pendingLabel} />
         <Names names={c.clients.names} />
-        <div className="split top" style={{ marginTop: "clamp(3rem, 2rem + 3vw, 4.5rem)" }}>
-          <h3 className="t-h3">{c.clients.whyLabel}</h3>
-          <Checks items={c.clients.why} pendingLabel={t.pendingLabel} />
-        </div>
       </Section>
 
       <Cta intro={c.contactIntro} contact={c.contact} t={t} />
