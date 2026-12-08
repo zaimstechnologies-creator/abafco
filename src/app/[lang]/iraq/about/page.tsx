@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
-import { Cta, HeroAbout, Section } from "@/components/site/blocks";
+import { Cta, Section } from "@/components/site/blocks";
+import { IqAboutHero, ItemCards } from "@/components/site/pages";
 import { Names, VisionMission } from "@/components/site/rows";
 import { Head } from "@/components/site/ui";
 import { Motion } from "@/components/site/Motion";
@@ -23,7 +24,7 @@ export default async function IraqAbout({ params }: PageProps<"/[lang]/iraq/abou
 
   return (
     <>
-      <HeroAbout intro={c.about.intro} image={c.about.image} t={t} />
+      <IqAboutHero intro={c.about.intro} image={c.about.image} t={t} />
 
       <section className="section">
         <div className="wrap">
@@ -32,18 +33,16 @@ export default async function IraqAbout({ params }: PageProps<"/[lang]/iraq/abou
             <h2 className="t-h3" data-fx="">
               {c.about.labels.values}
             </h2>
-            <ul className="pills" data-fx="kids">
-              {c.about.values.map((v) => (
-                <li key={v}>{v}</li>
-              ))}
-            </ul>
+            <ItemCards items={c.about.values} />
           </div>
         </div>
       </section>
 
       <Section tone="surface">
         <Head over={c.clients.intro.kicker} title={c.clients.intro.title} lead={c.clients.intro.body} pendingLabel={t.pendingLabel} />
-        <Names names={c.clients.names} />
+        <div className="pg-panel" data-fx="">
+          <Names names={c.clients.names} />
+        </div>
       </Section>
 
       <Cta intro={c.contactIntro} contact={c.contact} t={t} />

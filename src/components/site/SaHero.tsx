@@ -63,7 +63,7 @@ export function SaHero({ over, title, lead, quote, second, slides }: Props) {
   return (
     <section ref={root} className="hero-sa on-dark" data-hero="sa">
       <div className="sa-bg">
-        <Image src={slides[0].image.src} alt={slides[0].image.alt} fill sizes="100vw" priority quality={88} />
+        <Image src={slides[0].image.src} alt={slides[0].image.alt} fill sizes="100vw" priority />
       </div>
       <div className="wrap sa-inner">
         <div className="sa-copy">

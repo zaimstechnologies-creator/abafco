@@ -145,9 +145,22 @@ export type Shared = {
   /** KSA hero slideshow controls */
   pause: string;
   play: string;
+  previous: string;
+  next: string;
+  of: string;
   serviceLines: string;
   onlineForm: string;
   company: string;
+  /** Contact page enquiry form; sending opens WhatsApp with the message filled in */
+  enquiry: {
+    over: string;
+    title: string;
+    body: string;
+    name: string;
+    summary: string;
+    send: string;
+    heading: string;
+  };
   notFoundTitle: string;
   notFoundBody: string;
   selector: {

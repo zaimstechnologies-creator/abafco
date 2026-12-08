@@ -6,8 +6,9 @@ import { pageMeta } from "@/lib/meta";
 import { getKsa, getShared } from "@/content";
 import { Section } from "@/components/site/blocks";
 import { h, Over } from "@/components/site/ui";
-import { KsContactCard, KsSplit } from "@/components/ksa/blocks";
+import { KsContactHero } from "@/components/ksa/blocks";
 import { Motion } from "@/components/site/Motion";
+import { EnquiryForm } from "@/components/site/EnquiryForm";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ksa/contact">): Promise<Metadata> {
   const { lang } = await params;
@@ -26,39 +27,34 @@ export default async function KsaContact({ params }: PageProps<"/[lang]/ksa/cont
 
   return (
     <>
-      <section className="ks-cohero">
-        <div className="wrap">
-          <div className="ks-cohero-head">
-            <div>
-              <Over>{c.labels.contact}</Over>
-              <h1 className="t-h1 ks-display">{h(cp.hero.title)}</h1>
-            </div>
-            <div>
-              <p className="t-lead" data-fx="">
-                {cp.hero.body as string}
-              </p>
-              <p className="addr" data-fx="">
-                {c.contact.location as string}
-              </p>
-            </div>
-          </div>
-          <div className="ks-cohero-stage">
-            <div className="ks-cohero-img" data-fx="img">
-              <Image src={cp.image.src} alt={cp.image.alt} fill sizes="(max-width: 1320px) 100vw, 1240px" priority placeholder="blur" />
-            </div>
-            <KsContactCard contact={c.contact} extraEmail={c.extraEmail} t={t} />
-          </div>
-        </div>
-      </section>
+      <KsContactHero
+        over={c.labels.contact}
+        title={cp.hero.title}
+        lead={cp.hero.body as string}
+        address={c.contact.location as string}
+        image={cp.image}
+        contact={c.contact}
+        extraEmail={c.extraEmail}
+        t={t}
+      />
 
       <Section>
-        <KsSplit image={cp.office.image} reverse>
-          <div className="ks-office">
-            <Over>{cp.office.over}</Over>
-            <h2 className="t-h2">{h(cp.office.title)}</h2>
-            <p className="t-lead" data-fx="" style={{ marginTop: "1rem" }}>
-              {cp.office.thanks}
-            </p>
+        <EnquiryForm to={phone} t={t} />
+      </Section>
+
+      <Section tone="surface">
+        <div className="ks-office">
+          <div className="ks-office-head" data-fx="">
+            <div>
+              <Over>{cp.office.over}</Over>
+              <h2 className="t-h2">{h(cp.office.title)}</h2>
+            </div>
+            <p className="t-lead">{cp.office.thanks}</p>
+          </div>
+          <div className="ks-office-grid">
+            <div className="ks-office-img" data-fx="img">
+              <Image src={cp.office.image!.src} alt={cp.office.image!.alt} fill sizes="(max-width: 900px) 100vw, 560px" placeholder="blur" />
+            </div>
             <dl data-fx="kids">
               <div>
                 <dt>{c.labels.address}</dt>
@@ -94,7 +90,7 @@ export default async function KsaContact({ params }: PageProps<"/[lang]/ksa/cont
               </div>
             </dl>
           </div>
-        </KsSplit>
+        </div>
       </Section>
       <Motion />
     </>

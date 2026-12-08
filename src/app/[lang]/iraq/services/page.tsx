@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
-import { Cta, HeroServices, Section } from "@/components/site/blocks";
+import { Cta, Section } from "@/components/site/blocks";
+import { IqServicesHero } from "@/components/site/pages";
 import { IraqServiceCards } from "@/components/site/IraqServiceCards";
 import { Motion } from "@/components/site/Motion";
 
@@ -23,16 +24,12 @@ export default async function IraqServices({ params }: PageProps<"/[lang]/iraq/s
 
   return (
     <>
-      <HeroServices
-        intro={c.services.intro}
-        jump={c.services.items.map((s) => ({ id: s.id, label: s.title }))}
-        t={t}
-      />
+      <IqServicesHero intro={c.services.intro} items={c.services.items} t={t} />
 
       <Section tone="surface">
-        <p className="service-page-lead t-lead" data-fx="">
-          {c.services.more}
-        </p>
+        <div className="pg-intro-card" data-fx="">
+          <p className="t-lead">{c.services.more}</p>
+        </div>
         <IraqServiceCards items={c.services.items} cta={{ href: `${base}/contact`, label: c.heroCtas.contact }} t={t} />
       </Section>
 

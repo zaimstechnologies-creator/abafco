@@ -51,6 +51,7 @@ export function KsDocGrid({ items, labels }: { items: TrackDoc[]; labels: Labels
             <span className="ks-dcard-meta">
               <small>{it.kind}</small>
               <b>{it.issuer}</b>
+              <em aria-hidden="true">{labels.open}</em>
             </span>
           </button>
         ))}

@@ -138,13 +138,13 @@ export default async function KsaAbout({ params }: PageProps<"/[lang]/ksa/about"
       </Section>
 
       <Section tone="surface">
-        <div className="head">
-          <Over>{a.registration.over}</Over>
-          <h2 className="t-h2">{h(a.registration.title)}</h2>
-          <p className="t-lead" data-fx="">
-            {a.registration.body}
-          </p>
-          <A href={`/${lang}/ksa/compliance`} className="btn btn-accent" data-fx="">
+        <div className="ks-reg on-dark" data-fx="">
+          <div>
+            <Over>{a.registration.over}</Over>
+            <h2 className="t-h2">{h(a.registration.title)}</h2>
+            <p className="t-lead">{a.registration.body}</p>
+          </div>
+          <A href={`/${lang}/ksa/compliance`} className="btn btn-accent">
             {a.registration.over}
             <Arrow />
           </A>

@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
-import type { Img } from "@/content/types";
+import { isPending, type Img } from "@/content/types";
 import { IqHero } from "@/components/site/IqHero";
-import { Cta, HeadRow, Section, ServiceCards } from "@/components/site/blocks";
+import { Cta, HeadRow, Section } from "@/components/site/blocks";
+import { Story } from "@/components/site/story";
 import { Names, VisionMission } from "@/components/site/rows";
 import { Head, h, More, Over, T } from "@/components/site/ui";
 import { Motion } from "@/components/site/Motion";
@@ -33,10 +34,11 @@ export default async function IraqHome({ params }: PageProps<"/[lang]/iraq">) {
         title={h(c.hero.title)}
         lead={c.hero.body}
         image={c.hero.image}
-       
         primary={{ href: `${base}/services`, label: c.heroCtas.services }}
         second={{ href: `${base}/contact`, label: c.heroCtas.contact }}
         services={featured.map((s) => ({ href: `${base}/services#${s.id}`, title: s.title, note: c.heroServices[s.id], image: s.image }))}
+        figures={c.figures.items.flatMap((f) => (isPending(f.value) ? [] : [{ value: f.value, label: f.label }]))}
+        labels={{ previous: t.previous, next: t.next, of: t.of }}
       />
 
       <section className="section surface">
@@ -61,7 +63,10 @@ export default async function IraqHome({ params }: PageProps<"/[lang]/iraq">) {
 
       <Section>
         <HeadRow over={c.services.intro.kicker} title={c.services.intro.title} action={{ href: `${base}/services`, label: t.viewAll }} />
-        <ServiceCards items={withImage} href={(s) => `${base}/services#${s.id}`} t={t} />
+        <Story
+          more={t.readMore}
+          items={withImage.map((s) => ({ id: s.id, title: s.title, body: <T v={s.summary} label={t.pendingLabel} />, image: { ...s.image, alt: "" }, href: `${base}/services#${s.id}` }))}
+        />
       </Section>
 
       <Section tone="surface">

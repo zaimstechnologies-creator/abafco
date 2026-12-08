@@ -5,7 +5,8 @@ import { pageMeta } from "@/lib/meta";
 import { getKsa, getShared } from "@/content";
 import { Cta, HeadRow, Section } from "@/components/site/blocks";
 import { h, Over } from "@/components/site/ui";
-import { KsBanner, KsCards, KsLines, KsSplit, KsStats } from "@/components/ksa/blocks";
+import { KsBand, KsBanner, KsCards, KsLogoStrip, KsSplit } from "@/components/ksa/blocks";
+import { Story } from "@/components/site/story";
 import { SaHero } from "@/components/site/SaHero";
 import { Motion } from "@/components/site/Motion";
 
@@ -43,6 +44,8 @@ export default async function KsaHome({ params }: PageProps<"/[lang]/ksa">) {
         labels={{ pause: t.pause, play: t.play, tablist: t.serviceLines }}
       />
 
+      <KsLogoStrip label={c.projects.clients.over} names={c.projects.clients.names} />
+
       <Section>
         <KsSplit image={home.who.image}>
           <Over>{home.who.over}</Over>
@@ -50,9 +53,10 @@ export default async function KsaHome({ params }: PageProps<"/[lang]/ksa">) {
           <p className="t-lead" data-fx="">
             {home.who.body}
           </p>
-          <KsStats items={home.figures} t={t} />
         </KsSplit>
       </Section>
+
+      <KsBand items={home.figures} t={t} />
 
       <Section tone="surface">
         <div className="head">
@@ -62,7 +66,17 @@ export default async function KsaHome({ params }: PageProps<"/[lang]/ksa">) {
             {home.lines.body}
           </p>
         </div>
-        <KsLines items={home.lines.items.map((l) => ({ ...l, href: base + l.href }))} />
+        <Story
+          more={t.moreDetails}
+          items={home.lines.items.map((l, k) => ({
+            id: l.href,
+            kicker: l.kicker,
+            title: l.title,
+            chips: l.items,
+            image: c.services.items.find((x) => l.href.endsWith(`#${x.id}`))?.image ?? slides[k].image,
+            href: base + l.href,
+          }))}
+        />
       </Section>
 
       <Section>

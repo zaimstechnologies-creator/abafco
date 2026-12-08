@@ -4,6 +4,7 @@ import type { Block, Contact, Figure, Group, KImg, Line, Shared, Step } from "@/
 import { A, Arrow, h, T } from "@/components/site/ui";
 import { clientLogos } from "@/components/assets/images/ksa/clients";
 import "./ksa.css";
+import "../site/pages.css";
 
 /* KSA site building blocks. No numbered labels anywhere: order is shown by layout, lines and arrows. */
 
@@ -129,28 +130,6 @@ export function KsStats({ items, t, dark = false }: { items: Figure[]; t: Shared
         </div>
       ))}
     </dl>
-  );
-}
-
-/** The four service lines: one card each, the core line set apart in navy */
-export function KsLines({ items }: { items: { kicker: string; title: string; items: string[]; href: string }[] }) {
-  return (
-    <div className="ks-lines" data-fx="kids">
-      {items.map((l, k) => (
-        <Link key={l.title} href={l.href} className={`ks-line${k === 0 ? " core" : ""}`}>
-          <span className="kick">{l.kicker}</span>
-          <h3>{l.title}</h3>
-          <ul>
-            {l.items.map((it) => (
-              <li key={it}>{it}</li>
-            ))}
-          </ul>
-          <span className="go" aria-hidden="true">
-            <Arrow />
-          </span>
-        </Link>
-      ))}
-    </div>
   );
 }
 
@@ -336,8 +315,10 @@ export function KsGallery({ items }: { items: { caption: string; image?: KImg }[
   return (
     <div className="ks-gallery">
       {items.map((g, k) => (
-        <figure key={g.caption} className={k === 0 ? "tall" : undefined} data-fx="img">
-          <Pic img={g.image} sizes={k === 0 ? "(max-width: 900px) 100vw, 520px" : "(max-width: 900px) 50vw, 360px"} />
+        <figure key={g.caption} className={k === 0 ? "tall" : undefined} data-fx="">
+          <div className="ks-gallery-img" data-fx="img">
+            <Pic img={g.image} sizes={k === 0 ? "(max-width: 900px) 100vw, 520px" : "(max-width: 900px) 50vw, 360px"} />
+          </div>
           <figcaption>{g.caption}</figcaption>
         </figure>
       ))}
@@ -345,31 +326,59 @@ export function KsGallery({ items }: { items: { caption: string; image?: KImg }[
   );
 }
 
-/** Track record hero: light page, the real documents laid out like papers on a desk, each linking to its section */
-export function KsDocsHero({ over, title, lead, docs }: { over: string; title: string; lead: string; docs: { id: string; label: string; image?: KImg }[] }) {
+/** Projects hero: a navy wall of the real document scans drifting in columns, beside the title and the three record folders as cards */
+export function KsWorkHero({
+  over,
+  title,
+  lead,
+  wall,
+  docs,
+}: {
+  over: string;
+  title: string;
+  lead: string;
+  wall: KImg[];
+  docs: { id: string; over: string; label: string; count: number; image?: KImg }[];
+}) {
   return (
-    <section className="ks-dhero">
-      <div className="wrap ks-dhero-in">
-        <div className="ks-dhero-text">
-          <span className="t-over">{over}</span>
-          <h1 className="t-h1 ks-display">{h(title)}</h1>
-          <p className="t-lead" data-fx="">
-            {lead}
-          </p>
+    <section className="ks-whero">
+      <div className="ks-whero-wall" aria-hidden="true">
+        <div className="ks-whero-cols">
+          {[0, 1, 2].map((c) => {
+            const col = wall.filter((_, k) => k % 3 === c);
+            return (
+              <div key={c} className="ks-whero-col">
+                {/* listed twice so the drift loops without a seam */}
+                {[...col, ...col].map((im, k) => (
+                  <span key={k} className="sheet">
+                    <Image src={im.src} alt="" sizes="200px" />
+                  </span>
+                ))}
+              </div>
+            );
+          })}
         </div>
-        <div className="ks-dhero-desk" data-fx="kids">
+      </div>
+      <div className="ks-whero-text">
+        <span className="t-over">{over}</span>
+        <h1 className="t-h1 ks-display">{h(title)}</h1>
+        <p className="t-lead" data-fx="">
+          {lead}
+        </p>
+        <nav className="ks-whero-docs" aria-label={over} data-fx="kids">
           {docs.map((d) => (
-            <a key={d.id} href={`#${d.id}`} className="ks-dhero-doc">
-              <span className="paper">
-                {d.image ? <Image src={d.image.src} alt={d.image.alt} sizes="(max-width: 900px) 60vw, 340px" placeholder="blur" priority /> : <span className="ks-blank" aria-hidden="true" />}
+            <a key={d.id} href={`#${d.id}`}>
+              <span className="thumb" aria-hidden="true">
+                {d.image && <Image src={d.image.src} alt="" sizes="64px" />}
               </span>
-              <span className="tag">
+              <span className="txt">
+                <small>{d.over}</small>
                 {d.label}
-                <Arrow />
               </span>
+              <b>{d.count}</b>
             </a>
           ))}
-        </div>
+        </nav>
       </div>
     </section>
   );
@@ -406,25 +415,76 @@ export function KsLogos({ names }: { names: string[] }) {
   );
 }
 
-/** Clients hero: brand navy editorial page, wide headline over a gold rule, lead beside an index of the sectors served */
-export function KsClientsHero({ over, title, lead, sectors }: { over: string; title: string; lead: string; sectors: { title: string; items: string[] } }) {
+/** Clients page: every client on its own card, logo above the name */
+export function KsClientWall({ names }: { names: string[] }) {
   return (
-    <section className="ks-chero on-dark">
+    <ul className="ks-cwall" data-fx="kids">
+      {names.map((n) => (
+        <li key={n}>
+          <span className="ks-cwall-logo">
+            <ClientLogo name={n} sizes="180px" />
+          </span>
+          {clientLogos[n] && <bdi aria-hidden="true">{n}</bdi>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Home: one quiet row of client logos under the hero, scrolling on its own */
+export function KsLogoStrip({ label, names }: { label: string; names: string[] }) {
+  return (
+    <section className="ks-strip" aria-label={label}>
       <div className="wrap">
-        <span className="t-over">{over}</span>
-        <h1 className="t-h1 ks-display">{h(title)}</h1>
-        <div className="ks-chero-foot">
-          <p className="t-lead" data-fx="">
-            {lead}
-          </p>
-          <div data-fx="">
-            <h2 className="ks-chero-label">{sectors.title}</h2>
-            <ul className="ks-chero-index">
-              {sectors.items.map((s) => (
-                <li key={s}>{s}</li>
+        <p data-fx="">{label}</p>
+      </div>
+      <div className="ks-marquee" dir="ltr">
+        <div className="ks-marquee-row">
+          {[0, 1].map((copy) => (
+            <ul className="ks-logos" key={copy} aria-hidden={copy === 1 || undefined}>
+              {names.map((n) => (
+                <li key={n}>
+                  <ClientLogo name={n} sizes="160px" />
+                </li>
               ))}
             </ul>
-          </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Navy figures band that widens to the full page as it arrives (Motion.tsx) */
+export function KsBand({ items, t }: { items: Figure[]; t: Shared }) {
+  return (
+    <section className="ks-band">
+      <div className="wrap">
+        <KsStats items={items} t={t} dark />
+      </div>
+    </section>
+  );
+}
+
+/** Clients hero: a bento of cards, title, lead and the sectors served */
+export function KsClientsHero({ over, title, lead, sectors }: { over: string; title: string; lead: string; sectors: { title: string; items: string[] } }) {
+  return (
+    <section className="ks-bhero">
+      <div className="wrap ks-bento">
+        <div className="ks-bento-title">
+          <span className="t-over">{over}</span>
+          <h1 className="t-h1 ks-display">{h(title)}</h1>
+        </div>
+        <div className="ks-bento-lead" data-fx="">
+          <p className="t-lead">{lead}</p>
+        </div>
+        <div className="ks-bento-sectors on-dark" data-fx="">
+          <h2>{sectors.title}</h2>
+          <ul>
+            {sectors.items.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -490,23 +550,6 @@ export function KsRecordHero({
 }
 
 /** A scanned document shown whole on a white card */
-export function KsDoc({ image, media, children, reverse = false, id }: { image?: KImg; media?: React.ReactNode; children: React.ReactNode; reverse?: boolean; id?: string }) {
-  return (
-    <div id={id} className={`ks-doc${reverse ? " reverse" : ""}`}>
-      <div>{children}</div>
-      <figure data-fx="">
-        {media ? (
-          media
-        ) : image ? (
-          <Image src={image.src} alt={image.alt} sizes="(max-width: 900px) 100vw, 560px" placeholder="blur" style={{ width: "100%", height: "auto" }} />
-        ) : (
-          <div className="ks-blank" aria-hidden="true" />
-        )}
-      </figure>
-    </div>
-  );
-}
-
 /* ---------------- Contact ---------------- */
 const icon = (d: React.ReactNode) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -539,5 +582,31 @@ export function KsContactCard({ contact, extraEmail, t }: { contact: Contact; ex
         </A>
       ))}
     </div>
+  );
+}
+
+/** Contact hero: wide photo banner, then one card overlapping it with the title on one side and every way to reach us on the other */
+export function KsContactHero({ over, title, lead, address, image, contact, extraEmail, t }: { over: string; title: string; lead: string; address: string; image: KImg; contact: Contact; extraEmail?: string; t: Shared }) {
+  return (
+    <section className="ks-kohero">
+      <div className="ks-kohero-img" data-fx="img">
+        <Pic img={image} sizes="100vw" priority />
+      </div>
+      <div className="wrap">
+        <div className="ks-kohero-card">
+          <div className="ks-kohero-text">
+            <span className="t-over">{over}</span>
+            <h1 className="t-h1 ks-display">{h(title)}</h1>
+            <p className="t-lead" data-fx="">
+              {lead}
+            </p>
+            <p className="addr" data-fx="">
+              {address}
+            </p>
+          </div>
+          <KsContactCard contact={contact} extraEmail={extraEmail} t={t} />
+        </div>
+      </div>
+    </section>
   );
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { isPending, type Contact, type Figure, type Img, type Intro, type Service, type Shared } from "@/content/types";
+import { isPending, type Contact, type Figure, type Intro, type Service, type Shared } from "@/content/types";
 import { images } from "@/components/assets/images";
 import { A, Arrow, Btn, h, Over, Photo, T, num } from "./ui";
 
@@ -94,30 +94,6 @@ export function Facts({ items, t, four = false, fx = true }: { items: Figure[]; 
 
 /* ---------------- Inner-page heroes ---------------- */
 
-/** About: title beside the lead, wide photo below */
-export function HeroAbout({ intro, image, t }: { intro: Intro; image: Img; t: Shared }) {
-  return (
-    <section className="ph-about">
-      <div className="wrap">
-        <div className="row">
-          <div>
-            <Over>{intro.kicker}</Over>
-            <h1 className="t-h1">{h(intro.title)}</h1>
-          </div>
-          {intro.body && (
-            <p className="t-lead" data-fx="">
-              <T v={intro.body} label={t.pendingLabel} />
-            </p>
-          )}
-        </div>
-        <div className="wide" data-fx="img">
-          <Photo img={image} sizes="(max-width: 1320px) 100vw, 1240px" priority />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /** Services: centred title with quick links to each service */
 export function HeroServices({ intro, jump, t }: { intro: Intro; jump: { id: string; label: string }[]; t: Shared }) {
   return (
@@ -142,26 +118,8 @@ export function HeroServices({ intro, jump, t }: { intro: Intro; jump: { id: str
   );
 }
 
-/** Dark band: title, lead and a row of columns as its base (projects, reach) */
-export function HeroDark({ intro, t, children }: { intro: Intro; t: Shared; children: React.ReactNode }) {
-  return (
-    <section className="ph-projects on-dark">
-      <div className="wrap">
-        <Over>{intro.kicker}</Over>
-        <h1 className="t-h1">{h(intro.title)}</h1>
-        {intro.body && (
-          <p className="t-lead" data-fx="">
-            <T v={intro.body} label={t.pendingLabel} />
-          </p>
-        )}
-        {children}
-      </div>
-    </section>
-  );
-}
-
-/** Contact: every way to reach the team in one card */
-export function HeroContact({ intro, contact, t }: { intro: Intro; contact: Contact; t: Shared }) {
+/** Every way to reach the team: quote form, WhatsApp, email, each phone */
+export function contactRows(contact: Contact, t: Shared) {
   const rows: { key: string; href: string; icon: React.ReactNode; title: string; note: React.ReactNode }[] = [];
   if (contact.quoteForm) rows.push({ key: "quote", href: contact.quoteForm, icon: <IconForm />, title: t.requestQuote, note: t.onlineForm });
   if (contact.whatsapp)
@@ -170,38 +128,7 @@ export function HeroContact({ intro, contact, t }: { intro: Intro; contact: Cont
   contact.phones.forEach((p, i) => {
     if (!isPending(p)) rows.push({ key: `phone${i}`, href: `tel:${p.replace(/\s/g, "")}`, icon: <IconPhone />, title: t.phone, note: <span dir="ltr">{p}</span> });
   });
-  return (
-    <section className="ph-contact">
-      <div className="wrap">
-        <div className="row">
-          <div>
-            <Over>{intro.kicker}</Over>
-            <h1 className="t-h1">{h(intro.title)}</h1>
-            {intro.body && (
-              <p className="t-lead" data-fx="" style={{ marginTop: "1.25rem" }}>
-                <T v={intro.body} label={t.pendingLabel} />
-              </p>
-            )}
-            <p className="t-small" data-fx="" style={{ marginTop: "1.5rem" }}>
-              <T v={contact.location} label={t.pendingLabel} />
-            </p>
-          </div>
-          <div className="ccard" data-fx="kids">
-            {rows.map((r) => (
-              <A key={r.key} href={r.href}>
-                <i aria-hidden="true">{r.icon}</i>
-                <span>
-                  <b>{r.title}</b>
-                  <small>{r.note}</small>
-                </span>
-                <Arrow className="go" />
-              </A>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return rows;
 }
 
 /* Small line icons for the contact card */

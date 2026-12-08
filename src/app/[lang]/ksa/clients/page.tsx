@@ -4,7 +4,7 @@ import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getKsa, getShared } from "@/content";
 import { Cta, Section } from "@/components/site/blocks";
-import { KsClientsHero, KsLogos } from "@/components/ksa/blocks";
+import { KsClientWall, KsClientsHero } from "@/components/ksa/blocks";
 import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ksa/clients">): Promise<Metadata> {
@@ -26,7 +26,7 @@ export default async function KsaClients({ params }: PageProps<"/[lang]/ksa/clie
       <KsClientsHero over={clients.over} title={clients.title} lead={clients.body} sectors={c.about.how.sectors} />
 
       <Section tone="surface">
-        <KsLogos names={clients.names} />
+        <KsClientWall names={clients.names} />
       </Section>
 
       <Cta intro={c.quote} contact={c.contact} t={t} />

@@ -2,9 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { Service, Shared } from "@/content/types";
-import { A, Arrow, Checks, h, num, Photo, T } from "./ui";
+import { A, Arrow, Checks, h, Photo, T } from "./ui";
 
-export function IraqServiceCards({ items, cta, t, start = 0 }: { items: Service[]; cta: { href: string; label: string }; t: Shared; start?: number }) {
+export function IraqServiceCards({ items, cta, t }: { items: Service[]; cta: { href: string; label: string }; t: Shared }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -27,18 +27,16 @@ export function IraqServiceCards({ items, cta, t, start = 0 }: { items: Service[
   return (
     <>
       <div className="service-card-grid">
-        {items.map((s, i) => (
+        {items.map((s) => (
           <article className={`service-card${s.image ? "" : " no-image"}`} id={s.id} data-fx="" key={s.id}>
             {s.image && (
               <div className="service-card__image" data-fx="img">
                 <Photo img={s.image} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 100vw, 50vw" />
-                <span className="service-card__index">{num(start + i)}</span>
               </div>
             )}
             <div className="service-card__body">
               <div className="service-card__topline">
                 <span className="service-card__eyebrow">{t.serviceLine}</span>
-                {!s.image && <span className="service-card__index">{num(start + i)}</span>}
               </div>
               <h2 className="t-h3">{h(s.title)}</h2>
               <p className="service-card__summary t-small">

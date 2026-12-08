@@ -1,0 +1,1429 @@
+/*
+ * Iraq inner pages (about, services, reach, contact) and card treatments
+ * for the KSA inner pages. Scoped under .site; builds on site.css tokens.
+ */
+.site {
+  /* ---------- Shared card look ---------- */
+  .pg-items li,
+  .pg-stats > div {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 2px rgb(15 27 42 / 0.04);
+    transition: box-shadow 0.4s var(--ease), translate 0.4s var(--ease), border-color 0.3s;
+  }
+  .pg-items li:hover,
+  .pg-stats > div:hover {
+    translate: 0 -3px;
+    border-color: transparent;
+    box-shadow: var(--shadow);
+  }
+
+  /* ---------- About hero: full-bleed photo, text card overlapping ---------- */
+  .pg-ahero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: min(78svh, 46rem);
+    display: grid;
+    align-items: end;
+    background: var(--navy-950);
+  }
+  .pg-ahero-img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .pg-ahero-img img {
+    object-fit: cover;
+  }
+  .pg-ahero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(7 28 46 / 0.7) 0%, rgb(7 28 46 / 0.2) 60%),
+      linear-gradient(180deg, rgb(7 28 46 / 0.25) 0%, rgb(7 28 46 / 0.45) 45%, rgb(7 28 46 / 0.92) 100%);
+  }
+  .pg-ahero:dir(rtl)::before {
+    background:
+      linear-gradient(270deg, rgb(7 28 46 / 0.7) 0%, rgb(7 28 46 / 0.2) 60%),
+      linear-gradient(180deg, rgb(7 28 46 / 0.25) 0%, rgb(7 28 46 / 0.45) 45%, rgb(7 28 46 / 0.92) 100%);
+  }
+  .pg-ahero-in {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 6rem clamp(7rem, 5rem + 6vw, 10rem);
+  }
+  .pg-ahero h1 {
+    max-width: 18ch;
+    color: #fff;
+  }
+  .pg-ahero-card-wrap {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(-6rem, -3rem - 3vw, -4rem);
+  }
+  .pg-ahero-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 1.5rem clamp(2rem, 1rem + 4vw, 4.5rem);
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border-top: 4px solid var(--gold);
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    box-shadow: 0 30px 60px -28px rgb(7 28 46 / 0.4);
+  }
+  .pg-ahero-card p {
+    margin: 0;
+  }
+  .pg-ahero-first {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem);
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* ---------- Items as cards (values, sectors) ---------- */
+  .pg-items {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+  }
+  .pg-items li {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1.25rem 1.375rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .pg-items svg {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    background: var(--gold-100);
+    color: var(--navy);
+  }
+  .pg-items.dark li {
+    background: rgb(255 255 255 / 0.05);
+    border-color: rgb(255 255 255 / 0.14);
+    color: #fff;
+    box-shadow: none;
+  }
+  .pg-items.dark li:hover {
+    background: rgb(255 255 255 / 0.09);
+    border-color: rgb(255 255 255 / 0.24);
+  }
+  .pg-items.dark svg {
+    background: rgb(212 160 23 / 0.16);
+    color: var(--gold);
+  }
+
+  /* Card holding a section block (values, client logos) */
+  .pg-panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  }
+  .pg-panel .names {
+    border: 0;
+    border-radius: var(--radius);
+  }
+  /* ---------- Services hero: split with photo mosaic ---------- */
+  .pg-shero {
+    background: linear-gradient(180deg, #fff 0%, var(--surface) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .pg-shero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 1rem + 5vw, 5.5rem);
+    padding-block: clamp(3.5rem, 2rem + 4vw, 6rem);
+  }
+  .pg-shero-text {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .pg-shero h1 {
+    max-width: 16ch;
+  }
+  .pg-shero-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .pg-shero-jump a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .pg-shero-jump a:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .pg-shero-mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: clamp(9rem, 6rem + 8vw, 14rem);
+    gap: 0.875rem;
+  }
+  .pg-shero-mosaic > :nth-child(1) {
+    grid-row: span 2;
+  }
+  .pg-shero-mosaic > :nth-child(4) {
+    grid-column: 1 / -1;
+  }
+  .pg-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--navy-950);
+    text-decoration: none;
+  }
+  .pg-tile img {
+    object-fit: cover;
+    transition: scale 0.9s var(--ease);
+  }
+  .pg-tile:hover img {
+    scale: 1.06;
+  }
+  .pg-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgb(7 28 46 / 0.85) 100%);
+  }
+  .pg-tile span {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 1rem;
+    bottom: 0.875rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    color: #fff;
+  }
+  .pg-intro-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--gold);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .pg-intro-card p {
+    margin: 0;
+  }
+
+  /* ---------- Reach hero: navy, country cards on a route line ---------- */
+  .pg-rhero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(50rem 30rem at 90% 20%, rgb(11 70 119 / 0.7), transparent 70%),
+      var(--navy-950);
+    padding-block: clamp(3.5rem, 2rem + 5vw, 6rem) clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+  .pg-rhero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.5px) 0 0 / 26px 26px;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+    pointer-events: none;
+  }
+  .pg-rhero:dir(rtl)::before {
+    mask-image: linear-gradient(270deg, transparent 0%, #000 60%);
+  }
+  .pg-rhero-in {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+    align-items: center;
+  }
+  .pg-rhero-text {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .pg-rhero h1 {
+    max-width: 16ch;
+  }
+  .pg-route {
+    --pin: 2.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+  }
+  /* The route: a dashed gold line through every pin, drawn by Motion via --route */
+  .pg-route::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(1rem + var(--pin) / 2 - 1px);
+    top: 1.75rem;
+    bottom: 1.75rem;
+    border-inline-start: 2px dashed rgb(212 160 23 / 0.6);
+    transform: scaleY(var(--route, 1));
+    transform-origin: top;
+  }
+  .pg-route li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 1.25rem 0.875rem 1rem;
+    border-radius: var(--radius-lg);
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.3s, border-color 0.3s, translate 0.4s var(--ease);
+  }
+  .pg-route li:hover {
+    background: rgb(255 255 255 / 0.11);
+    border-color: rgb(212 160 23 / 0.5);
+    translate: 0.375rem 0;
+  }
+  .pg-route li:dir(rtl):hover {
+    translate: -0.375rem 0;
+  }
+  .pg-route i {
+    flex: none;
+    width: var(--pin);
+    height: var(--pin);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: var(--navy-950);
+  }
+  .pg-route i svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .pg-route b {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+    color: #fff;
+  }
+  .pg-rhero-note {
+    position: relative;
+    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-inline-start: 4px solid var(--gold);
+    background: rgb(255 255 255 / 0.05);
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  /* ---------- Stat cards ---------- */
+  .pg-stats {
+    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .pg-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    border-top: 4px solid var(--gold);
+  }
+  .pg-stats dd {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 1.7rem + 2vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+  .pg-stats dt {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  /* ---------- Contact hero: navy split with large contact cards ---------- */
+  .pg-cthero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-950) 70%);
+    padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+  }
+  .pg-cthero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+    align-items: center;
+  }
+  .pg-cthero-text {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .pg-cthero h1 {
+    max-width: 16ch;
+  }
+  .pg-ways {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .pg-ways a {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.125rem;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.5);
+    transition: translate 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .pg-ways a:hover {
+    translate: 0 -3px;
+    box-shadow: 0 26px 50px -22px rgb(0 0 0 / 0.6);
+  }
+  .pg-ways i {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--gold-100);
+    color: var(--navy);
+  }
+  .pg-ways i svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+  .pg-ways span {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+  .pg-ways b {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .pg-ways small {
+    font-family: var(--font-head);
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    font-weight: 700;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .pg-ways .go {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--navy);
+    transition: translate 0.3s var(--ease);
+  }
+  .pg-ways a:hover .go {
+    translate: 4px 0;
+  }
+  .pg-ways a:dir(rtl) .go {
+    scale: -1 1;
+  }
+  .pg-ways a:dir(rtl):hover .go {
+    translate: -4px 0;
+  }
+
+  /* Office: navy address card beside a photo */
+  .pg-office {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1rem;
+  }
+  .pg-office-card {
+    background: var(--navy);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+  .pg-office-card i {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: var(--navy-950);
+  }
+  .pg-office-card i svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .pg-office-card p {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem);
+    line-height: 1.4;
+    color: #fff;
+  }
+  .pg-office-img {
+    position: relative;
+    min-height: 20rem;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+  .pg-office-img img {
+    object-fit: cover;
+  }
+
+  /* Arabic: no letter-spacing on display type */
+  .pg-ahero h1:lang(ar),
+  .pg-stats dd:lang(ar) {
+    letter-spacing: 0;
+  }
+
+  /* ================= KSA inner pages: content set in cards ================= */
+
+  /* About: the story as cards, the first one a navy lead card */
+  .ks-story p {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    box-shadow: 0 1px 2px rgb(15 27 42 / 0.04);
+  }
+  .ks-story p:first-child {
+    margin-bottom: 0;
+    max-width: none;
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+    border-inline-start: 5px solid var(--gold);
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+  }
+
+  /* Vision, mission, values, reach: four cards */
+  .ks-vm {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .ks-vm > div,
+  .ks-vm > div + div {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  }
+  .ks-vm > div:first-child {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .ks-vm > div:first-child p {
+    color: #fff;
+  }
+  .ks-vm p {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  }
+  .ks-vm > div:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+  .ks-vm .pills li {
+    background: var(--surface);
+  }
+
+  /* At a glance: the fact list on a glass card */
+  .ks-glance dl {
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: var(--radius-lg);
+    padding: 0.5rem clamp(1.25rem, 1rem + 1vw, 2rem);
+  }
+  .ks-glance dl > div:first-child {
+    border-top: 0;
+  }
+  .ks-glance dl > div:last-child {
+    border-bottom: 0;
+  }
+
+  /* Steps: each step a card; the gold line shows between them */
+  .ks-flow li {
+    padding: 3.75rem 1.5rem 1.5rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 2px rgb(15 27 42 / 0.04);
+  }
+  .ks-flow::before {
+    top: calc(1.5rem + 0.6875rem);
+  }
+  .ks-flow .dot {
+    top: 1.5rem;
+    inset-inline-start: 1.5rem;
+  }
+  .ks-flow.dark li {
+    background: rgb(255 255 255 / 0.05);
+    border-color: rgb(255 255 255 / 0.14);
+    box-shadow: none;
+  }
+
+  /* Registration: a navy call-out card */
+  .ks-reg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem clamp(2rem, 1rem + 4vw, 5rem);
+    background: var(--navy);
+    border-radius: var(--radius-lg);
+    border-top: 4px solid var(--gold);
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  }
+  .ks-reg h2 {
+    margin-top: 1rem;
+  }
+  .ks-reg .t-lead {
+    margin: 1rem 0 0;
+    max-width: 44rem;
+  }
+
+  /* Services: groups, points, figures and sub-blocks as cards */
+  .ks-groups {
+    gap: 1rem;
+  }
+  .ks-groups > div,
+  .ks-points > div {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    box-shadow: 0 1px 2px rgb(15 27 42 / 0.04);
+  }
+  .ks-groups .ks-gt {
+    border-bottom-width: 1px;
+    border-color: var(--line);
+    color: var(--navy);
+  }
+  .ks-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .ks-list li {
+    position: relative;
+    padding-inline-start: 1.125rem;
+  }
+  .ks-list li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 1.25rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .ks-points {
+    gap: 1rem;
+  }
+  .ks-points > div {
+    border-top: 4px solid var(--gold);
+  }
+  .ks-row .ks-stats {
+    gap: 1rem;
+  }
+  .ks-row .ks-stats > div {
+    background: var(--surface);
+    border: 0;
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.375rem;
+  }
+  .ks-more {
+    background: var(--surface);
+    border: 0;
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+  .ks-more .ks-stats > div {
+    background: #fff;
+  }
+
+  /* Services hero (KSA): the jump links as cards */
+  .ph-services .jump {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.75rem;
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+  .ph-services .jump a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    text-align: start;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgb(15 27 42 / 0.04);
+  }
+  .ph-services .jump a::after {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-inline-end: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    rotate: 45deg;
+    translate: 0 -2px;
+  }
+  .ph-services .jump a:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+
+  /* Projects: each record group as one large card */
+  .ks-rsec {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.38fr) minmax(0, 1fr);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    scroll-margin-top: 96px;
+    box-shadow: 0 1px 2px rgb(15 27 42 / 0.04);
+  }
+  .ks-rsec + .ks-rsec {
+    margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  }
+  .ks-rsec-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1.25rem;
+    background: linear-gradient(165deg, var(--navy) 0%, var(--navy-950) 100%);
+    border-top: 4px solid var(--gold);
+    padding: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+  }
+  .ks-rsec-head h2 {
+    margin-top: 0.75rem;
+  }
+  .ks-rsec-head h2 {
+    font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
+  }
+  .ks-rsec-head .t-lead {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.78);
+  }
+  .ks-rsec-body {
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+  }
+  .ks-rsec .ks-dgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .ks-rsec .ks-dcard-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .ks-rsec .ks-dcard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 0.75rem 1rem;
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.4s var(--ease), translate 0.4s var(--ease);
+  }
+  .ks-rsec .ks-dcard-img {
+    background: #fff;
+  }
+  .ks-rsec .ks-dcard:is(:hover, :focus-visible) {
+    background: #fff;
+    border-color: transparent;
+    box-shadow: var(--shadow);
+    translate: 0 -3px;
+  }
+  .ks-rsec .ks-dcard:is(:hover, :focus-visible) .ks-dcard-img {
+    box-shadow: none;
+    translate: none;
+    border-color: var(--line);
+  }
+  .ks-dcard-meta em {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-style: normal;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Operations gallery: each photo a card with its caption underneath */
+  .ks-gallery figure {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 0.625rem;
+  }
+  .ks-gallery-img {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .ks-gallery figcaption {
+    position: static;
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-head);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    padding: 0.875rem 0.375rem 0.25rem;
+    border-radius: 0;
+  }
+
+  /* Clients: a wall of logo cards */
+  .ks-cwall {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .ks-cwall li {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 0.875rem;
+    padding: 1.25rem 1rem 1rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transition: translate 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s;
+  }
+  .ks-cwall li:hover {
+    translate: 0 -4px;
+    border-color: transparent;
+    box-shadow: var(--shadow);
+  }
+  .ks-cwall-logo {
+    height: 5rem;
+    display: grid;
+    place-items: center;
+  }
+  .ks-cwall-logo img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 4.5rem;
+    object-fit: contain;
+    transition: scale 0.4s var(--ease);
+  }
+  .ks-cwall li:hover img {
+    scale: 1.06;
+  }
+  .ks-cwall bdi {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+
+  /* ---------- KSA Projects hero: half-bleed photo, title and record folder cards ---------- */
+  .ks-whero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: min(46rem, calc(100svh - 4rem));
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .ks-whero-wall {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 30% 20%, var(--navy) 0%, var(--navy-950) 70%);
+  }
+  .ks-whero-wall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--navy-950) 0%, rgb(7 28 46 / 0) 18%, rgb(7 28 46 / 0) 82%, var(--navy-950) 100%);
+    pointer-events: none;
+  }
+  .ks-whero-cols {
+    position: absolute;
+    inset: -12% -8%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    rotate: -8deg;
+  }
+  .ks-whero-col {
+    display: flex;
+    flex-direction: column;
+    animation: ks-wall 48s linear infinite;
+  }
+  .ks-whero-col:nth-child(2) {
+    animation-direction: reverse;
+    animation-duration: 56s;
+  }
+  .ks-whero-col:nth-child(3) {
+    animation-duration: 42s;
+  }
+  .ks-whero-col .sheet {
+    display: block;
+    padding-bottom: 1.25rem;
+  }
+  .ks-whero-col img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    padding: 0.5rem;
+    box-shadow: 0 24px 40px -18px rgb(0 0 0 / 0.6);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ks-whero-col {
+      animation: none;
+    }
+  }
+  .ks-whero-text {
+    display: grid;
+    align-content: center;
+    gap: 1.25rem;
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+    padding-inline: clamp(2rem, 1rem + 4vw, 5rem) max(var(--gutter), calc((100vw - var(--container)) / 2));
+  }
+  .ks-whero .ks-display {
+    color: var(--navy-950);
+    max-width: 20ch;
+    font-size: clamp(2.25rem, 1.5rem + 2vw, 3.5rem);
+  }
+  .ks-whero .t-lead {
+    margin: 0;
+    max-width: 34rem;
+  }
+  .ks-whero-docs {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    max-width: 34rem;
+  }
+  .ks-whero-docs a {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem 0.75rem 0.75rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--ink);
+    transition: translate 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s;
+  }
+  .ks-whero-docs a:dir(rtl) {
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+  }
+  .ks-whero-docs a:hover,
+  .ks-whero-docs a:focus-visible {
+    translate: 0 -3px;
+    border-color: var(--gold);
+    box-shadow: var(--shadow);
+  }
+  .ks-whero-docs .thumb {
+    position: relative;
+    display: block;
+    height: 4rem;
+    border-radius: 6px;
+    background: var(--surface);
+    overflow: hidden;
+    padding: 0.25rem;
+  }
+  .ks-whero-docs .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .ks-whero-docs .txt {
+    display: grid;
+    gap: 0.125rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .ks-whero-docs small {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .ks-whero-docs b {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--navy);
+    color: #fff;
+    font-size: 1rem;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .ks-whero-docs a:hover b {
+    background: var(--gold);
+    color: var(--navy-950);
+  }
+
+  /* ---------- KSA Clients hero: bento of cards ---------- */
+  .ks-bhero {
+    background: var(--surface);
+    padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .ks-bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+  .ks-bento > div {
+    border-radius: var(--radius-lg);
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3.25rem);
+  }
+  .ks-bento-title {
+    grid-column: 1 / span 7;
+    background: #fff;
+    border: 1px solid var(--line);
+    display: grid;
+    align-content: end;
+    gap: 1.25rem;
+    min-height: 20rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .ks-bento-title::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 5px;
+    background: var(--gold);
+  }
+  .ks-bento-title .ks-display {
+    color: var(--navy-950);
+    max-width: 18ch;
+  }
+  .ks-bento-lead {
+    grid-column: 1 / span 7;
+    background: var(--gold-100);
+    display: grid;
+    align-items: center;
+  }
+  .ks-bento-lead .t-lead {
+    margin: 0;
+    color: var(--navy-950);
+  }
+  .ks-bento-sectors {
+    grid-column: 8 / -1;
+    grid-row: 1 / span 2;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-950) 100%);
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+  .ks-bento-sectors h2 {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+    font-weight: 700;
+    color: #fff;
+  }
+  .ks-bento-sectors ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.625rem;
+  }
+  .ks-bento-sectors li {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 1.125rem;
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.07);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    color: #fff;
+    font-weight: 500;
+    transition: background-color 0.3s, border-color 0.3s, translate 0.4s var(--ease);
+  }
+  .ks-bento-sectors li::before {
+    content: "";
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 3px;
+    background: var(--gold);
+    rotate: 45deg;
+  }
+  .ks-bento-sectors li:hover {
+    background: rgb(255 255 255 / 0.12);
+    border-color: rgb(212 160 23 / 0.55);
+    translate: 4px 0;
+  }
+  .ks-bento-sectors li:dir(rtl):hover {
+    translate: -4px 0;
+  }
+
+  /* ---------- KSA Contact hero: photo banner, one card overlapping it ---------- */
+  .ks-kohero {
+    background: var(--surface);
+    padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .ks-kohero-img {
+    position: relative;
+    height: clamp(16rem, 10rem + 20vw, 28rem);
+    overflow: hidden;
+    background: var(--navy-950);
+  }
+  .ks-kohero-img img {
+    object-fit: cover;
+  }
+  .ks-kohero-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(7 28 46 / 0.15), rgb(7 28 46 / 0.55));
+  }
+  .ks-kohero-card {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(-10rem, -4rem - 6vw, -5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+    align-items: center;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border-top: 5px solid var(--gold);
+    box-shadow: 0 40px 80px -32px rgb(7 28 46 / 0.4);
+  }
+  .ks-kohero-text {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .ks-kohero .ks-display {
+    color: var(--navy-950);
+  }
+  .ks-kohero .t-lead {
+    margin: 0;
+  }
+  .ks-kohero .addr {
+    margin: 0;
+    display: flex;
+    gap: 0.75rem;
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+  .ks-kohero .addr::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 0.5em;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .ks-kohero .ccard {
+    box-shadow: none;
+    background: var(--surface);
+  }
+
+  /* Contact: office section, heading row then photo beside the detail cards */
+  .ks-office-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: end;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .ks-office-head .t-lead {
+    margin: 0;
+  }
+  .ks-office-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1rem;
+  }
+  .ks-office-img {
+    position: relative;
+    min-height: 22rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--navy-950);
+  }
+  .ks-office-img img {
+    object-fit: cover;
+  }
+  .ks-office .ks-office-grid dl {
+    margin: 0;
+  }
+
+  /* Contact: enquiry form that hands off to WhatsApp */
+  .pg-enq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .pg-enq-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: linear-gradient(165deg, var(--navy) 0%, var(--navy-950) 100%);
+    border-top: 4px solid var(--gold);
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+  }
+  .pg-enq-intro h2,
+  .pg-enq-intro p {
+    margin: 0;
+  }
+  .pg-enq-intro p {
+    color: rgb(255 255 255 / 0.8);
+    line-height: 1.6;
+  }
+  .pg-enq-to {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    align-self: flex-start;
+    padding: 0.625rem 1rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    font-weight: 600;
+  }
+  .pg-enq-to svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--gold);
+  }
+  .pg-enq-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+  }
+  .pg-enq-form .full {
+    grid-column: 1 / -1;
+  }
+  .pg-enq-form label {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .pg-enq-form label span {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .pg-enq-form input,
+  .pg-enq-form textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .pg-enq-form textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+  .pg-enq-form input:focus,
+  .pg-enq-form textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgb(11 47 79 / 0.15);
+  }
+  .pg-enq-form .btn {
+    justify-self: start;
+  }
+  @media (max-width: 900px) {
+    .pg-enq,
+    .pg-enq-form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pg-enq-form .btn {
+      justify-self: stretch;
+    }
+  }
+
+  /* Contact: office details as a grid of cards */
+  .ks-office dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .ks-office dl > div,
+  .ks-office dl > div:first-child {
+    grid-template-columns: 1fr;
+    gap: 0.375rem;
+    align-content: start;
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(15 27 42 / 0.04);
+  }
+  .ks-office dl > div:first-child {
+    grid-column: 1 / -1;
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .ks-office dl > div:first-child dt {
+    color: var(--gold);
+  }
+  .ks-office dl > div:first-child dd {
+    color: #fff;
+  }
+  .ks-office dl > div:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+  .ks-office dt {
+    font-size: 0.8125rem;
+  }
+  .ks-office dd {
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1000px) {
+    .pg-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ks-cwall {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 900px) {
+    .pg-ahero-card,
+    .pg-shero-in,
+    .pg-rhero-in,
+    .pg-cthero-in,
+    .pg-office,
+    .ks-rsec,
+    .ks-rsec-head,
+    .ks-reg,
+    .ks-whero,
+    .ks-kohero-card,
+    .ks-office-head,
+    .ks-office-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ks-reg .btn {
+      justify-self: start;
+    }
+    .ks-whero-wall {
+      min-height: 20rem;
+    }
+    .ks-whero-text {
+      padding-inline: var(--gutter);
+    }
+    .ks-bento-title,
+    .ks-bento-lead,
+    .ks-bento-sectors {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .ks-bento-title {
+      min-height: 0;
+    }
+    .ks-office-img {
+      min-height: 16rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .pg-ahero {
+      min-height: 30rem;
+    }
+    .pg-shero-mosaic {
+      grid-auto-rows: 8.5rem;
+      gap: 0.625rem;
+    }
+    .pg-tile span {
+      font-size: 0.8125rem;
+      inset-inline: 0.75rem;
+      bottom: 0.625rem;
+    }
+    .pg-ways a {
+      grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+      padding: 1rem 1.125rem;
+      gap: 0.875rem;
+    }
+    .pg-ways i {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .ks-cwall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ks-rsec .ks-dgrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ks-vm,
+    .ks-office dl {
+      grid-template-columns: 1fr;
+    }
+    .ks-flow li {
+      padding: 1.25rem;
+    }
+    .ks-flow .dot {
+      top: 1.25rem;
+      inset-inline-start: -2.25rem;
+    }
+    .ks-flow::before {
+      top: 1.9rem;
+    }
+  }
+}

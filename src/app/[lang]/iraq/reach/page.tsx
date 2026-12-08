@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
-import { Cta, Facts, HeroDark, Section } from "@/components/site/blocks";
-import { Head, num } from "@/components/site/ui";
+import { Cta, Section } from "@/components/site/blocks";
+import { IqReachHero, StatCards } from "@/components/site/pages";
+import { Head } from "@/components/site/ui";
 import { Motion } from "@/components/site/Motion";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/iraq/reach">): Promise<Metadata> {
@@ -22,21 +23,11 @@ export default async function IraqReach({ params }: PageProps<"/[lang]/iraq/reac
 
   return (
     <>
-      <HeroDark intro={c.reach.intro} t={t}>
-        <ul className="countries" data-fx="kids">
-          {c.reach.countries.map((name, i) => (
-            <li key={name}>
-              <i>{num(i)}</i>
-              <b>{name}</b>
-            </li>
-          ))}
-        </ul>
-        <p className="reach-note">{c.reach.note}</p>
-      </HeroDark>
+      <IqReachHero intro={c.reach.intro} countries={c.reach.countries} note={c.reach.note} t={t} />
 
-      <Section>
+      <Section tone="surface">
         <Head over={c.figures.intro.kicker} title={c.figures.intro.title} lead={c.figures.intro.body} pendingLabel={t.pendingLabel} />
-        <Facts items={c.figures.items} t={t} four />
+        <StatCards items={c.figures.items} t={t} />
       </Section>
 
       <Cta intro={c.contactIntro} contact={c.contact} t={t} />
