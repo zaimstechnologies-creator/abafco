@@ -379,19 +379,30 @@ export function KsDocsHero({ over, title, lead, docs }: { over: string; title: s
 function ClientLogo({ name, sizes }: { name: string; sizes: string }) {
   const logo = clientLogos[name];
   if (!logo) return <bdi className="ks-logo-name">{name}</bdi>;
-  return <Image src={logo} alt={name} sizes={sizes} />;
+  return <Image src={logo} alt={name} sizes={sizes} loading="eager" />;
 }
 
-/** Client logos in a grid of white tiles */
+/** Client logos as two auto-scrolling rows of white tiles, moving in opposite directions.
+ *  Each row's list is rendered twice so the loop is seamless; the copy is hidden from screen readers. */
 export function KsLogos({ names }: { names: string[] }) {
+  const half = Math.ceil(names.length / 2);
+  const rows = [names.slice(0, half), names.slice(half)];
   return (
-    <ul className="ks-logos" data-fx="kids">
-      {names.map((n) => (
-        <li key={n}>
-          <ClientLogo name={n} sizes="200px" />
-        </li>
+    <div className="ks-marquee" data-fx="" dir="ltr">
+      {rows.map((row, r) => (
+        <div className="ks-marquee-row" key={r}>
+          {[0, 1].map((copy) => (
+            <ul className="ks-logos" key={copy} aria-hidden={copy === 1 || undefined}>
+              {row.map((n) => (
+                <li key={n}>
+                  <ClientLogo name={n} sizes="200px" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
