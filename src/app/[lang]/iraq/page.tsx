@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { getIraq, getShared } from "@/content";
+import { images } from "@/components/assets/images";
 import { isPending, type Img } from "@/content/types";
 import { IqHero } from "@/components/site/IqHero";
 import { Cta, HeadRow, Section } from "@/components/site/blocks";
@@ -33,7 +34,7 @@ export default async function IraqHome({ params }: PageProps<"/[lang]/iraq">) {
         over={`${c.name} · ${c.place}`}
         title={h(c.hero.title)}
         lead={c.hero.body}
-        image={c.hero.image}
+        image={{ src: images.iraq.sunsetStructure.src, alt: "" }}
         primary={{ href: `${base}/services`, label: c.heroCtas.services }}
         second={{ href: `${base}/contact`, label: c.heroCtas.contact }}
         services={featured.map((s) => ({ href: `${base}/services#${s.id}`, title: s.title, note: c.heroServices[s.id], image: s.image }))}

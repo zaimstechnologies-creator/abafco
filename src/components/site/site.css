@@ -744,7 +744,8 @@
     padding-block: clamp(2.5rem, 1.5rem + 3vh, 4rem) clamp(2.5rem, 1.5rem + 3vh, 4rem);
     overflow: hidden;
     isolation: isolate;
-    background: #fff;
+    background: var(--navy-950);
+    color: rgb(255 255 255 / 0.85);
   }
   .iq-bg {
     position: absolute;
@@ -754,20 +755,33 @@
   }
   .iq-bg img {
     object-fit: cover;
-    object-position: 60% 40%;
+    object-position: 50% 55%;
   }
+  /* one even navy overlay across the whole photo */
   .iq-bg::after {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(90deg, rgb(255 255 255 / 0.97) 0%, rgb(255 255 255 / 0.9) 38%, rgb(255 255 255 / 0.35) 68%, rgb(255 255 255 / 0.15) 100%),
-      linear-gradient(0deg, #fff 0%, rgb(255 255 255 / 0) 22%);
+    background: rgb(7 28 46 / 0.6);
   }
-  .iq-bg:dir(rtl)::after {
-    background:
-      linear-gradient(270deg, rgb(255 255 255 / 0.97) 0%, rgb(255 255 255 / 0.9) 38%, rgb(255 255 255 / 0.35) 68%, rgb(255 255 255 / 0.15) 100%),
-      linear-gradient(0deg, #fff 0%, rgb(255 255 255 / 0) 22%);
+  .hero-iq h1,
+  .hero-iq .iq-figs dd {
+    color: #fff;
+  }
+  .hero-iq .iq-figs dt,
+  .hero-iq .iq-num {
+    color: rgb(255 255 255 / 0.75);
+  }
+  .hero-iq .iq-figs,
+  .hero-iq .iq-badge {
+    border-color: rgb(255 255 255 / 0.2);
+  }
+  .hero-iq .iq-badge {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+  }
+  .hero-iq .iq-pg {
+    background: rgb(255 255 255 / 0.25);
   }
   .iq-grid {
     display: grid;
@@ -981,10 +995,6 @@
       display: block;
       min-height: 0;
       padding-block: 3rem 4rem;
-    }
-    .iq-bg::after,
-    .iq-bg:dir(rtl)::after {
-      background: linear-gradient(180deg, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.88) 55%, rgb(255 255 255 / 0.4) 80%, #fff 100%);
     }
     .iq-grid {
       grid-template-columns: minmax(0, 1fr);

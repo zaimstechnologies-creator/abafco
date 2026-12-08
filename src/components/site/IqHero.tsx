@@ -26,7 +26,7 @@ type Props = {
   labels: { previous: string; next: string; of: string };
 };
 
-/** Iraq home hero: skyline behind a white wash, headline and figures, and a stacked deck of service photos that turns on its own. */
+/** Iraq home hero: photo under an even navy overlay, headline and figures, and a stacked deck of service photos that turns on its own. */
 export function IqHero({ over, title, lead, image, primary, second, services, figures, labels }: Props) {
   const root = useRef<HTMLElement>(null);
 
@@ -183,11 +183,11 @@ export function IqHero({ over, title, lead, image, primary, second, services, fi
             {lead}
           </p>
           <div className="iq-ctas hi" data-h="">
-            <Link className="btn btn-primary" href={primary.href}>
+            <Link className="btn btn-accent" href={primary.href}>
               {primary.label}
               <Arrow />
             </Link>
-            <Link className="btn btn-outline" href={second.href}>
+            <Link className="btn btn-ghost-light" href={second.href}>
               {second.label}
             </Link>
           </div>
