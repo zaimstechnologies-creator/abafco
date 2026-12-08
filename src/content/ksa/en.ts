@@ -653,13 +653,6 @@ export const content = {
           },
           {
             kind: "Purchase order",
-            issuer: "Gulf North",
-            title: "Supply of construction materials",
-            rows: [],
-            image: { src: i.docPoGulfNorth, alt: "Purchase order from Gulf North for construction materials" },
-          },
-          {
-            kind: "Purchase order",
             issuer: "Green North Supply Co.",
             title: "Purchase order",
             rows: [],

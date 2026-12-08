@@ -652,13 +652,6 @@ export const content: KsaContent = {
           },
           {
             kind: "أمر شراء",
-            issuer: "Gulf North",
-            title: "توريد مواد البناء",
-            rows: [],
-            image: { src: i.docPoGulfNorth, alt: "أمر شراء من Gulf North لمواد البناء" },
-          },
-          {
-            kind: "أمر شراء",
             issuer: "Green North Supply Co.",
             title: "أمر شراء",
             rows: [],

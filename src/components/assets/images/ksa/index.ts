@@ -122,7 +122,6 @@ export const ksaImages = {
   docAwardGulfHorizon: improvedGulfHorizon,
   docPoArabianGulf: improvedProfessionalPurchase,
   docPoDesertStar: improvedDesertStar,
-  docPoGulfNorth: trackContracts,
   docPoGreenNorth: improvedGreenNorth,
   docCertSkEc: trackRecognition,
   docAwardMsc: trackRecognition,
