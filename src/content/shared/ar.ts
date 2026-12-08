@@ -22,9 +22,6 @@ export const shared: Shared = {
   readMore: "اقرأ المزيد",
   moreDetails: "مزيد من التفاصيل",
   pendingLabel: "محتوى بانتظار التأكيد",
-  illustrative: "صورة توضيحية",
-  imageryNote:
-    "الصور في هذا الموقع توضيحية ومولَّدة بالذكاء الاصطناعي، ولا تُظهر مشاريع أو مواقع أو موظفين فعليين لأبافكو.",
   rights: "جميع الحقوق محفوظة.",
   companyName: "شركة أسوار بوابة الفيحاء",
   backToRegions: "كل المناطق",

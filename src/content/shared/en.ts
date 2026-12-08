@@ -22,9 +22,6 @@ export const shared: Shared = {
   readMore: "Read more",
   moreDetails: "More details",
   pendingLabel: "Content pending confirmation",
-  illustrative: "Illustrative image",
-  imageryNote:
-    "Photographs on this site are illustrative and AI-generated. They do not show actual ABAFCO projects, sites or staff.",
   rights: "All rights reserved.",
   companyName: "Aswar Bawabat Al-Fayhaa Co.",
   backToRegions: "All regions",

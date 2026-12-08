@@ -441,8 +441,8 @@ export const content = {
   contact,
   extraEmail: "ksa@abaf.co",
   footerNote: "Haulage, materials and infrastructure services for projects across the Kingdom.",
-  /** Footer: legal name from the PDF; no "AI imagery" notice, the photos are the company's own */
-  footer: { companyName: "Aswar Bawabat Alfiha Company", imageryNote: "" },
+  /** Footer: legal name from the PDF */
+  footer: { companyName: "Aswar Bawabat Alfiha Company" },
   labels: {
     ourServices: "Our services",
     vision: "Vision",

@@ -442,7 +442,7 @@ export const content: KsaContent = {
   contact,
   extraEmail: "ksa@abaf.co",
   footerNote: "النقل والمواد وخدمات البنية التحتية للمشاريع في أنحاء المملكة.",
-  footer: { companyName: "شركة أسوار بوابة الفيحاء", imageryNote: "" },
+  footer: { companyName: "شركة أسوار بوابة الفيحاء" },
   labels: {
     ourServices: "خدماتنا",
     vision: "الرؤية",

@@ -13,7 +13,7 @@ export const isPending = (v: unknown): v is Pending =>
 
 export type Img = {
   src: string;
-  /** Describes the scene. Every AI image is labelled illustrative where it is used. */
+  /** Describes the scene. */
   alt: string;
 };
 
@@ -131,8 +131,6 @@ export type Shared = {
   readMore: string;
   moreDetails: string;
   pendingLabel: string;
-  illustrative: string;
-  imageryNote: string;
   rights: string;
   companyName: string;
   backToRegions: string;

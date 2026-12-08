@@ -85,7 +85,6 @@ export function Footer({
             <span>
               © {year} ABAFCO, {t.companyName}. {t.rights}
             </span>
-            {t.imageryNote && <span>{t.imageryNote}</span>}
           </div>
         </div>
       </div>
